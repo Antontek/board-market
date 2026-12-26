@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "lego.nxt",
+  "version": "1.0.0",
+  "app": ">=1.4.0",
+  "author": "O Bricks",
+  "name": "LEGO NXT",
+  "samples": 1,
+  "thumbnail": "thumbnail.jpg",
+  "boards": [
+    {
+      "id": "lego.nxt",
+      "name": "LEGO MINDSTORMS NXT",
+      "desc": {
+        "zh-hant": "LEGO MINDSTORMS NXT 主機，透過藍牙或 USB 下載執行",
+        "zh-hans": "LEGO MINDSTORMS NXT 主机，通过蓝牙或 USB 下载运行",
+        "en": "LEGO MINDSTORMS NXT brick, downloads and runs over Bluetooth or USB",
+        "ja": "LEGO MINDSTORMS NXT 本体。Bluetooth か USB でダウンロードして実行します"
+      },
+      "codeTypes": [
+        "nxt-nxc"
+      ],
+      "transports": [
+        "serial",
+        "webusb"
+      ],
+      "serialKind": "bluetooth"
+    }
+  ]
+}

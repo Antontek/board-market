@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.0.0",
+    "app": ">=1.4.0",
+    "repo": "Antontek/board-lego-nxt",
+    "tag": "v1.0.0",
+    "commit": "a89a41fb58018dd3d50bffe249417497cf1d691a",
+    "release": "https://github.com/Antontek/board-lego-nxt/releases/tag/v1.0.0",
+    "asset": "https://github.com/Antontek/board-lego-nxt/releases/download/v1.0.0/lego.nxt-1.0.0.zip",
+    "size": 98394,
+    "sha256": "a970e1f329ee0c0c207f58e8e3f17b083ebcefcb2ab1b9f0f0d335c749ebe20b",
+    "notes": [
+      "第一版"
+    ]
+  }
+]
