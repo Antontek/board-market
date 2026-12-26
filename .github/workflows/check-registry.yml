@@ -1,0 +1,23 @@
+# 檢查修改登記清單的 PR：registry.json 的格式、新的廠商名稱、新登記套件最新的 Release。
+# 結果在 PR 的「Checks」頁。通過也不會自動合併：廠商名稱與 repo 須由維護者確認後合併。
+# 第一次開 PR 的帳號，須由維護者按「Approve and run」才會執行（公開 repo 的預設）
+name: 檢查登記
+on:
+  pull_request:
+    paths: [registry.json]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: 檢查
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-registry.mjs --base-ref "origin/${{ github.base_ref }}" --summary "$GITHUB_STEP_SUMMARY"

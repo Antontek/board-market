@@ -1,0 +1,6 @@
+node_modules/
+out/
+previous/
+status-out/
+previous-status/
+.DS_Store

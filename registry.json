@@ -1,0 +1,12 @@
+{
+  "vendors": {
+    "obricks": ["Antontek"],
+    "lego": ["Antontek"]
+  },
+  "packages": [
+    { "id": "obricks.classic", "repo": "Antontek/board-obricks" },
+    { "id": "lego.ev3", "repo": "Antontek/board-lego-ev3" },
+    { "id": "lego.nxt", "repo": "Antontek/board-lego-nxt" },
+    { "id": "lego.spike", "repo": "Antontek/board-lego-spike" }
+  ]
+}

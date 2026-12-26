@@ -1,0 +1,39 @@
+# 產生開發板商店：審核 PR 合併（packages/** 變更）或登記清單變更後，依已核准的版本產生 index 分支（網站讀取此分支）。
+# 也可在 Actions 頁手動執行。有版本未能上架時，其他套件照常更新，但這次執行會顯示為失敗。
+name: 產生開發板商店
+on:
+  push:
+    branches: [main]
+    paths: [registry.json, 'packages/**', 'scripts/**', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-index
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: 讀取目前的 index 分支
+        run: |
+          if git fetch --depth 1 origin index; then git worktree add --detach previous FETCH_HEAD; else mkdir previous; fi
+      - id: build
+        run: node scripts/build-index.mjs --previous previous --out out
+      # index 分支每次整個替換、只保留一個 commit：存放多個版本的 zip，git 歷史也不會持續變大
+      - name: 推送到 index 分支
+        if: ${{ !cancelled() && steps.build.outputs.changed == 'true' }}
+        working-directory: out
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b index
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "開發板商店 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" index
