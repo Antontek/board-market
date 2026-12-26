@@ -1,0 +1,404 @@
+{
+  "format": "obricks",
+  "version": 1,
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ob_start",
+          "icons": {
+            "comment": {
+              "text": "把車架起來讓輪子懸空再量；兩顆相差太多時，換一顆馬達或調整速度",
+              "pinned": false,
+              "height": 60,
+              "width": 220
+            }
+          },
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_display",
+              "inputs": {
+                "T": {
+                  "shadow": {
+                    "type": "text",
+                    "fields": {
+                      "TEXT": "量測 B"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "variables_set",
+                  "fields": {
+                    "VAR": {
+                      "id": "v_started"
+                    }
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "ob_timer"
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ob_motor_turn",
+                      "fields": {
+                        "P": "B"
+                      },
+                      "inputs": {
+                        "V": {
+                          "shadow": {
+                            "type": "math_number",
+                            "fields": {
+                              "NUM": 1800
+                            }
+                          }
+                        }
+                      },
+                      "icons": {
+                        "comment": {
+                          "text": "轉 5 圈（1800 度），轉完才往下",
+                          "pinned": false,
+                          "height": 60,
+                          "width": 220
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "variables_set",
+                          "fields": {
+                            "VAR": {
+                              "id": "v_rpm_b"
+                            }
+                          },
+                          "inputs": {
+                            "VALUE": {
+                              "block": {
+                                "type": "math_arithmetic",
+                                "fields": {
+                                  "OP": "DIVIDE"
+                                },
+                                "inputs": {
+                                  "A": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "fields": {
+                                        "NUM": 300
+                                      }
+                                    }
+                                  },
+                                  "B": {
+                                    "block": {
+                                      "type": "math_arithmetic",
+                                      "fields": {
+                                        "OP": "MINUS"
+                                      },
+                                      "inputs": {
+                                        "A": {
+                                          "block": {
+                                            "type": "ob_timer"
+                                          }
+                                        },
+                                        "B": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "v_started"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "每分鐘轉速 = 5 圈 × 60 秒 ÷ 花的秒數",
+                              "pinned": false,
+                              "height": 60,
+                              "width": 220
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "ob_print",
+                              "inputs": {
+                                "T": {
+                                  "block": {
+                                    "type": "text_join",
+                                    "inputs": {
+                                      "ADD0": {
+                                        "shadow": {
+                                          "type": "text",
+                                          "fields": {
+                                            "TEXT": "B 馬達 RPM："
+                                          }
+                                        }
+                                      },
+                                      "ADD1": {
+                                        "block": {
+                                          "type": "variables_get",
+                                          "fields": {
+                                            "VAR": {
+                                              "id": "v_rpm_b"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "extraState": {
+                                      "itemCount": 2
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "ob_display",
+                                  "inputs": {
+                                    "T": {
+                                      "shadow": {
+                                        "type": "text",
+                                        "fields": {
+                                          "TEXT": "量測 C"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "variables_set",
+                                      "fields": {
+                                        "VAR": {
+                                          "id": "v_started"
+                                        }
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "block": {
+                                            "type": "ob_timer"
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "ob_motor_turn",
+                                          "fields": {
+                                            "P": "C"
+                                          },
+                                          "inputs": {
+                                            "V": {
+                                              "shadow": {
+                                                "type": "math_number",
+                                                "fields": {
+                                                  "NUM": 1800
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "variables_set",
+                                              "fields": {
+                                                "VAR": {
+                                                  "id": "v_rpm_c"
+                                                }
+                                              },
+                                              "inputs": {
+                                                "VALUE": {
+                                                  "block": {
+                                                    "type": "math_arithmetic",
+                                                    "fields": {
+                                                      "OP": "DIVIDE"
+                                                    },
+                                                    "inputs": {
+                                                      "A": {
+                                                        "shadow": {
+                                                          "type": "math_number",
+                                                          "fields": {
+                                                            "NUM": 300
+                                                          }
+                                                        }
+                                                      },
+                                                      "B": {
+                                                        "block": {
+                                                          "type": "math_arithmetic",
+                                                          "fields": {
+                                                            "OP": "MINUS"
+                                                          },
+                                                          "inputs": {
+                                                            "A": {
+                                                              "block": {
+                                                                "type": "ob_timer"
+                                                              }
+                                                            },
+                                                            "B": {
+                                                              "block": {
+                                                                "type": "variables_get",
+                                                                "fields": {
+                                                                  "VAR": {
+                                                                    "id": "v_started"
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "ob_print",
+                                                  "inputs": {
+                                                    "T": {
+                                                      "block": {
+                                                        "type": "text_join",
+                                                        "inputs": {
+                                                          "ADD0": {
+                                                            "shadow": {
+                                                              "type": "text",
+                                                              "fields": {
+                                                                "TEXT": "C 馬達 RPM："
+                                                              }
+                                                            }
+                                                          },
+                                                          "ADD1": {
+                                                            "block": {
+                                                              "type": "variables_get",
+                                                              "fields": {
+                                                                "VAR": {
+                                                                  "id": "v_rpm_c"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "extraState": {
+                                                          "itemCount": 2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "ob_print",
+                                                      "inputs": {
+                                                        "T": {
+                                                          "block": {
+                                                            "type": "text_join",
+                                                            "inputs": {
+                                                              "ADD0": {
+                                                                "shadow": {
+                                                                  "type": "text",
+                                                                  "fields": {
+                                                                    "TEXT": "相差："
+                                                                  }
+                                                                }
+                                                              },
+                                                              "ADD1": {
+                                                                "block": {
+                                                                  "type": "math_arithmetic",
+                                                                  "fields": {
+                                                                    "OP": "MINUS"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "A": {
+                                                                      "block": {
+                                                                        "type": "variables_get",
+                                                                        "fields": {
+                                                                          "VAR": {
+                                                                            "id": "v_rpm_b"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "B": {
+                                                                      "block": {
+                                                                        "type": "variables_get",
+                                                                        "fields": {
+                                                                          "VAR": {
+                                                                            "id": "v_rpm_c"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "extraState": {
+                                                              "itemCount": 2
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "ob_display",
+                                                          "inputs": {
+                                                            "T": {
+                                                              "shadow": {
+                                                                "type": "text",
+                                                                "fields": {
+                                                                  "TEXT": "完成，結果在主控台"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "variables": [
+      {
+        "name": "started",
+        "id": "v_started"
+      },
+      {
+        "name": "rpm_b",
+        "id": "v_rpm_b"
+      },
+      {
+        "name": "rpm_c",
+        "id": "v_rpm_c"
+      }
+    ]
+  }
+}

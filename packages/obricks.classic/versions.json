@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.4.0",
+    "app": ">=1.6.0",
+    "repo": "Antontek/board-obricks",
+    "tag": "v1.4.0",
+    "commit": "262ecab670f3d83ebe087190f0fc822bb4912c89",
+    "release": "https://github.com/Antontek/board-obricks/releases/tag/v1.4.0",
+    "asset": "https://github.com/Antontek/board-obricks/releases/download/v1.4.0/obricks.classic-1.4.0.zip",
+    "size": 543039,
+    "sha256": "074d8166296d23f826283722e96e4c1ecf0f1b408a2e103482acd934d1b1b2cc",
+    "notes": [
+      "第一版"
+    ]
+  }
+]
