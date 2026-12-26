@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.0.1",
+    "app": ">=1.4.0",
+    "repo": "Antontek/board-lego-spike",
+    "tag": "v1.0.1",
+    "commit": "32b5cbd9efe6f7cc1c89017f878c397f9473ac90",
+    "release": "https://github.com/Antontek/board-lego-spike/releases/tag/v1.0.1",
+    "asset": "https://github.com/Antontek/board-lego-spike/releases/download/v1.0.1/lego.spike-1.0.1.zip",
+    "size": 199128,
+    "sha256": "6eea0b05ea94915a135b03c9da78253801de3dff72a1de59f2f7832f7f2a8775",
+    "notes": [
+      "第一版"
+    ]
+  }
+]
