@@ -1,0 +1,302 @@
+{
+  "format": "obricks",
+  "version": 1,
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ob_start",
+          "icons": {
+            "comment": {
+              "text": "夾爪接在馬達 A",
+              "pinned": false,
+              "height": 60,
+              "width": 220
+            }
+          },
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_motor_run",
+              "fields": {
+                "P": "A"
+              },
+              "inputs": {
+                "V": {
+                  "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                      "NUM": -30
+                    }
+                  }
+                }
+              },
+              "icons": {
+                "comment": {
+                  "text": "歸零：以低功率往張開的方向轉到底",
+                  "pinned": false,
+                  "height": 60,
+                  "width": 220
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "ob_wait",
+                  "inputs": {
+                    "S": {
+                      "shadow": {
+                        "type": "math_number",
+                        "fields": {
+                          "NUM": 0.8
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ob_motor_stop",
+                      "fields": {
+                        "P": "A"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ob_display",
+                          "inputs": {
+                            "T": {
+                              "shadow": {
+                                "type": "text",
+                                "fields": {
+                                  "TEXT": "夾爪就緒"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "controls_repeat_ext",
+                              "inputs": {
+                                "TIMES": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "fields": {
+                                      "NUM": 3
+                                    }
+                                  }
+                                },
+                                "DO": {
+                                  "block": {
+                                    "type": "ob_display",
+                                    "inputs": {
+                                      "T": {
+                                        "shadow": {
+                                          "type": "text",
+                                          "fields": {
+                                            "TEXT": "夾取"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "ob_motor_run",
+                                        "fields": {
+                                          "P": "A"
+                                        },
+                                        "inputs": {
+                                          "V": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "fields": {
+                                                "NUM": 35
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "icons": {
+                                          "comment": {
+                                            "text": "夾緊",
+                                            "pinned": false,
+                                            "height": 60,
+                                            "width": 220
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "ob_wait",
+                                            "inputs": {
+                                              "S": {
+                                                "shadow": {
+                                                  "type": "math_number",
+                                                  "fields": {
+                                                    "NUM": 0.5
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "ob_motor_run",
+                                                "fields": {
+                                                  "P": "A"
+                                                },
+                                                "inputs": {
+                                                  "V": {
+                                                    "shadow": {
+                                                      "type": "math_number",
+                                                      "fields": {
+                                                        "NUM": 15
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "icons": {
+                                                  "comment": {
+                                                    "text": "保持夾住：功率 15%，限制夾持的力量",
+                                                    "pinned": false,
+                                                    "height": 60,
+                                                    "width": 220
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "ob_tone",
+                                                    "inputs": {
+                                                      "F": {
+                                                        "shadow": {
+                                                          "type": "math_number",
+                                                          "fields": {
+                                                            "NUM": 660
+                                                          }
+                                                        }
+                                                      },
+                                                      "D": {
+                                                        "shadow": {
+                                                          "type": "math_number",
+                                                          "fields": {
+                                                            "NUM": 0.2
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "ob_wait",
+                                                        "inputs": {
+                                                          "S": {
+                                                            "shadow": {
+                                                              "type": "math_number",
+                                                              "fields": {
+                                                                "NUM": 2
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "ob_display",
+                                                            "inputs": {
+                                                              "T": {
+                                                                "shadow": {
+                                                                  "type": "text",
+                                                                  "fields": {
+                                                                    "TEXT": "放開"
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "next": {
+                                                              "block": {
+                                                                "type": "ob_motor_turn",
+                                                                "fields": {
+                                                                  "P": "A"
+                                                                },
+                                                                "inputs": {
+                                                                  "V": {
+                                                                    "shadow": {
+                                                                      "type": "math_number",
+                                                                      "fields": {
+                                                                        "NUM": -90
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "icons": {
+                                                                  "comment": {
+                                                                    "text": "張開 90 度",
+                                                                    "pinned": false,
+                                                                    "height": 60,
+                                                                    "width": 220
+                                                                  }
+                                                                },
+                                                                "next": {
+                                                                  "block": {
+                                                                    "type": "ob_motor_stop",
+                                                                    "fields": {
+                                                                      "P": "A"
+                                                                    },
+                                                                    "next": {
+                                                                      "block": {
+                                                                        "type": "ob_wait",
+                                                                        "inputs": {
+                                                                          "S": {
+                                                                            "shadow": {
+                                                                              "type": "math_number",
+                                                                              "fields": {
+                                                                                "NUM": 1
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "ob_display",
+                                  "inputs": {
+                                    "T": {
+                                      "shadow": {
+                                        "type": "text",
+                                        "fields": {
+                                          "TEXT": "完成"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

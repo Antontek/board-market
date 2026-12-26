@@ -1,0 +1,894 @@
+{
+  "format": "obricks",
+  "version": 1,
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ob_start",
+          "icons": {
+            "comment": {
+              "text": "左右各一個光感測器（S1 左、S2 右）跨在黑線兩側",
+              "pinned": false,
+              "height": 60,
+              "width": 220
+            }
+          },
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_drive_motors",
+              "fields": {
+                "L": "B",
+                "R": "C"
+              },
+              "next": {
+                "block": {
+                  "type": "variables_set",
+                  "fields": {
+                    "VAR": {
+                      "id": "v_kp"
+                    }
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "shadow": {
+                        "type": "math_number",
+                        "fields": {
+                          "NUM": 0.6
+                        }
+                      }
+                    }
+                  },
+                  "icons": {
+                    "comment": {
+                      "text": "比例：誤差越大，轉得越多",
+                      "pinned": false,
+                      "height": 60,
+                      "width": 220
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "variables_set",
+                      "fields": {
+                        "VAR": {
+                          "id": "v_ki"
+                        }
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "shadow": {
+                            "type": "math_number",
+                            "fields": {
+                              "NUM": 0.01
+                            }
+                          }
+                        }
+                      },
+                      "icons": {
+                        "comment": {
+                          "text": "積分：修正長時間偏向同一邊；每次先乘 0.9，舊的誤差慢慢淡掉，不會越積越大",
+                          "pinned": false,
+                          "height": 60,
+                          "width": 220
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "variables_set",
+                          "fields": {
+                            "VAR": {
+                              "id": "v_kd"
+                            }
+                          },
+                          "inputs": {
+                            "VALUE": {
+                              "shadow": {
+                                "type": "math_number",
+                                "fields": {
+                                  "NUM": 3
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "微分：抑制左右擺動",
+                              "pinned": false,
+                              "height": 60,
+                              "width": 220
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "variables_set",
+                              "fields": {
+                                "VAR": {
+                                  "id": "v_integral"
+                                }
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "fields": {
+                                      "NUM": 0
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "variables_set",
+                                  "fields": {
+                                    "VAR": {
+                                      "id": "v_last_error"
+                                    }
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "fields": {
+                                          "NUM": 0
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "variables_set",
+                                      "fields": {
+                                        "VAR": {
+                                          "id": "v_junctions"
+                                        }
+                                      },
+                                      "inputs": {
+                                        "VALUE": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "fields": {
+                                              "NUM": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "ob_forever",
+                                          "inputs": {
+                                            "DO": {
+                                              "block": {
+                                                "type": "variables_set",
+                                                "fields": {
+                                                  "VAR": {
+                                                    "id": "v_left"
+                                                  }
+                                                },
+                                                "inputs": {
+                                                  "VALUE": {
+                                                    "block": {
+                                                      "type": "ob_reflect",
+                                                      "fields": {
+                                                        "P": "1"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "variables_set",
+                                                    "fields": {
+                                                      "VAR": {
+                                                        "id": "v_right"
+                                                      }
+                                                    },
+                                                    "inputs": {
+                                                      "VALUE": {
+                                                        "block": {
+                                                          "type": "ob_reflect",
+                                                          "fields": {
+                                                            "P": "2"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "controls_if",
+                                                        "inputs": {
+                                                          "IF0": {
+                                                            "block": {
+                                                              "type": "logic_operation",
+                                                              "fields": {
+                                                                "OP": "AND"
+                                                              },
+                                                              "inputs": {
+                                                                "A": {
+                                                                  "block": {
+                                                                    "type": "logic_compare",
+                                                                    "fields": {
+                                                                      "OP": "LT"
+                                                                    },
+                                                                    "inputs": {
+                                                                      "A": {
+                                                                        "block": {
+                                                                          "type": "variables_get",
+                                                                          "fields": {
+                                                                            "VAR": {
+                                                                              "id": "v_left"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "B": {
+                                                                        "shadow": {
+                                                                          "type": "math_number",
+                                                                          "fields": {
+                                                                            "NUM": 20
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "B": {
+                                                                  "block": {
+                                                                    "type": "logic_compare",
+                                                                    "fields": {
+                                                                      "OP": "LT"
+                                                                    },
+                                                                    "inputs": {
+                                                                      "A": {
+                                                                        "block": {
+                                                                          "type": "variables_get",
+                                                                          "fields": {
+                                                                            "VAR": {
+                                                                              "id": "v_right"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "B": {
+                                                                        "shadow": {
+                                                                          "type": "math_number",
+                                                                          "fields": {
+                                                                            "NUM": 20
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "DO0": {
+                                                            "block": {
+                                                              "type": "math_change",
+                                                              "fields": {
+                                                                "VAR": {
+                                                                  "id": "v_junctions"
+                                                                }
+                                                              },
+                                                              "inputs": {
+                                                                "DELTA": {
+                                                                  "shadow": {
+                                                                    "type": "math_number",
+                                                                    "fields": {
+                                                                      "NUM": 1
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "ob_move_stop",
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "ob_tone",
+                                                                      "inputs": {
+                                                                        "F": {
+                                                                          "shadow": {
+                                                                            "type": "math_number",
+                                                                            "fields": {
+                                                                              "NUM": 880
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "D": {
+                                                                          "shadow": {
+                                                                            "type": "math_number",
+                                                                            "fields": {
+                                                                              "NUM": 0.1
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "ob_display",
+                                                                          "inputs": {
+                                                                            "T": {
+                                                                              "block": {
+                                                                                "type": "text_join",
+                                                                                "inputs": {
+                                                                                  "ADD0": {
+                                                                                    "shadow": {
+                                                                                      "type": "text",
+                                                                                      "fields": {
+                                                                                        "TEXT": "路口 "
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "ADD1": {
+                                                                                    "block": {
+                                                                                      "type": "variables_get",
+                                                                                      "fields": {
+                                                                                        "VAR": {
+                                                                                          "id": "v_junctions"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "extraState": {
+                                                                                  "itemCount": 2
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "ob_tank",
+                                                                              "inputs": {
+                                                                                "L": {
+                                                                                  "shadow": {
+                                                                                    "type": "math_number",
+                                                                                    "fields": {
+                                                                                      "NUM": 40
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "R": {
+                                                                                  "shadow": {
+                                                                                    "type": "math_number",
+                                                                                    "fields": {
+                                                                                      "NUM": 40
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "icons": {
+                                                                                "comment": {
+                                                                                  "text": "先往前，讓車身中心到路口",
+                                                                                  "pinned": false,
+                                                                                  "height": 60,
+                                                                                  "width": 220
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "ob_wait",
+                                                                                  "inputs": {
+                                                                                    "S": {
+                                                                                      "shadow": {
+                                                                                        "type": "math_number",
+                                                                                        "fields": {
+                                                                                          "NUM": 0.3
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "ob_tank",
+                                                                                      "inputs": {
+                                                                                        "L": {
+                                                                                          "shadow": {
+                                                                                            "type": "math_number",
+                                                                                            "fields": {
+                                                                                              "NUM": 40
+                                                                                            }
+                                                                                          }
+                                                                                        },
+                                                                                        "R": {
+                                                                                          "shadow": {
+                                                                                            "type": "math_number",
+                                                                                            "fields": {
+                                                                                              "NUM": -40
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      },
+                                                                                      "icons": {
+                                                                                        "comment": {
+                                                                                          "text": "原地右轉；時間依車子調整",
+                                                                                          "pinned": false,
+                                                                                          "height": 60,
+                                                                                          "width": 220
+                                                                                        }
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "ob_wait",
+                                                                                          "inputs": {
+                                                                                            "S": {
+                                                                                              "shadow": {
+                                                                                                "type": "math_number",
+                                                                                                "fields": {
+                                                                                                  "NUM": 0.45
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "variables_set",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_integral"
+                                                                                                }
+                                                                                              },
+                                                                                              "inputs": {
+                                                                                                "VALUE": {
+                                                                                                  "shadow": {
+                                                                                                    "type": "math_number",
+                                                                                                    "fields": {
+                                                                                                      "NUM": 0
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              },
+                                                                                              "next": {
+                                                                                                "block": {
+                                                                                                  "type": "variables_set",
+                                                                                                  "fields": {
+                                                                                                    "VAR": {
+                                                                                                      "id": "v_last_error"
+                                                                                                    }
+                                                                                                  },
+                                                                                                  "inputs": {
+                                                                                                    "VALUE": {
+                                                                                                      "shadow": {
+                                                                                                        "type": "math_number",
+                                                                                                        "fields": {
+                                                                                                          "NUM": 0
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "ELSE": {
+                                                            "block": {
+                                                              "type": "variables_set",
+                                                              "fields": {
+                                                                "VAR": {
+                                                                  "id": "v_error"
+                                                                }
+                                                              },
+                                                              "inputs": {
+                                                                "VALUE": {
+                                                                  "block": {
+                                                                    "type": "math_arithmetic",
+                                                                    "fields": {
+                                                                      "OP": "MINUS"
+                                                                    },
+                                                                    "inputs": {
+                                                                      "A": {
+                                                                        "block": {
+                                                                          "type": "variables_get",
+                                                                          "fields": {
+                                                                            "VAR": {
+                                                                              "id": "v_left"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "B": {
+                                                                        "block": {
+                                                                          "type": "variables_get",
+                                                                          "fields": {
+                                                                            "VAR": {
+                                                                              "id": "v_right"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "variables_set",
+                                                                  "fields": {
+                                                                    "VAR": {
+                                                                      "id": "v_integral"
+                                                                    }
+                                                                  },
+                                                                  "inputs": {
+                                                                    "VALUE": {
+                                                                      "block": {
+                                                                        "type": "math_arithmetic",
+                                                                        "fields": {
+                                                                          "OP": "ADD"
+                                                                        },
+                                                                        "inputs": {
+                                                                          "A": {
+                                                                            "block": {
+                                                                              "type": "math_arithmetic",
+                                                                              "fields": {
+                                                                                "OP": "MULTIPLY"
+                                                                              },
+                                                                              "inputs": {
+                                                                                "A": {
+                                                                                  "block": {
+                                                                                    "type": "variables_get",
+                                                                                    "fields": {
+                                                                                      "VAR": {
+                                                                                        "id": "v_integral"
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "B": {
+                                                                                  "shadow": {
+                                                                                    "type": "math_number",
+                                                                                    "fields": {
+                                                                                      "NUM": 0.9
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "B": {
+                                                                            "block": {
+                                                                              "type": "variables_get",
+                                                                              "fields": {
+                                                                                "VAR": {
+                                                                                  "id": "v_error"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "variables_set",
+                                                                      "fields": {
+                                                                        "VAR": {
+                                                                          "id": "v_turn"
+                                                                        }
+                                                                      },
+                                                                      "inputs": {
+                                                                        "VALUE": {
+                                                                          "block": {
+                                                                            "type": "math_arithmetic",
+                                                                            "fields": {
+                                                                              "OP": "ADD"
+                                                                            },
+                                                                            "inputs": {
+                                                                              "A": {
+                                                                                "block": {
+                                                                                  "type": "math_arithmetic",
+                                                                                  "fields": {
+                                                                                    "OP": "ADD"
+                                                                                  },
+                                                                                  "inputs": {
+                                                                                    "A": {
+                                                                                      "block": {
+                                                                                        "type": "math_arithmetic",
+                                                                                        "fields": {
+                                                                                          "OP": "MULTIPLY"
+                                                                                        },
+                                                                                        "inputs": {
+                                                                                          "A": {
+                                                                                            "block": {
+                                                                                              "type": "variables_get",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_error"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "B": {
+                                                                                            "block": {
+                                                                                              "type": "variables_get",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_kp"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "B": {
+                                                                                      "block": {
+                                                                                        "type": "math_arithmetic",
+                                                                                        "fields": {
+                                                                                          "OP": "MULTIPLY"
+                                                                                        },
+                                                                                        "inputs": {
+                                                                                          "A": {
+                                                                                            "block": {
+                                                                                              "type": "variables_get",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_integral"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "B": {
+                                                                                            "block": {
+                                                                                              "type": "variables_get",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_ki"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "B": {
+                                                                                "block": {
+                                                                                  "type": "math_arithmetic",
+                                                                                  "fields": {
+                                                                                    "OP": "MULTIPLY"
+                                                                                  },
+                                                                                  "inputs": {
+                                                                                    "A": {
+                                                                                      "block": {
+                                                                                        "type": "math_arithmetic",
+                                                                                        "fields": {
+                                                                                          "OP": "MINUS"
+                                                                                        },
+                                                                                        "inputs": {
+                                                                                          "A": {
+                                                                                            "block": {
+                                                                                              "type": "variables_get",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_error"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "B": {
+                                                                                            "block": {
+                                                                                              "type": "variables_get",
+                                                                                              "fields": {
+                                                                                                "VAR": {
+                                                                                                  "id": "v_last_error"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "B": {
+                                                                                      "block": {
+                                                                                        "type": "variables_get",
+                                                                                        "fields": {
+                                                                                          "VAR": {
+                                                                                            "id": "v_kd"
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "ob_tank",
+                                                                          "inputs": {
+                                                                            "L": {
+                                                                              "block": {
+                                                                                "type": "math_arithmetic",
+                                                                                "fields": {
+                                                                                  "OP": "ADD"
+                                                                                },
+                                                                                "inputs": {
+                                                                                  "A": {
+                                                                                    "shadow": {
+                                                                                      "type": "math_number",
+                                                                                      "fields": {
+                                                                                        "NUM": 40
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "B": {
+                                                                                    "block": {
+                                                                                      "type": "variables_get",
+                                                                                      "fields": {
+                                                                                        "VAR": {
+                                                                                          "id": "v_turn"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "R": {
+                                                                              "block": {
+                                                                                "type": "math_arithmetic",
+                                                                                "fields": {
+                                                                                  "OP": "MINUS"
+                                                                                },
+                                                                                "inputs": {
+                                                                                  "A": {
+                                                                                    "shadow": {
+                                                                                      "type": "math_number",
+                                                                                      "fields": {
+                                                                                        "NUM": 40
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "B": {
+                                                                                    "block": {
+                                                                                      "type": "variables_get",
+                                                                                      "fields": {
+                                                                                        "VAR": {
+                                                                                          "id": "v_turn"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "variables_set",
+                                                                              "fields": {
+                                                                                "VAR": {
+                                                                                  "id": "v_last_error"
+                                                                                }
+                                                                              },
+                                                                              "inputs": {
+                                                                                "VALUE": {
+                                                                                  "block": {
+                                                                                    "type": "variables_get",
+                                                                                    "fields": {
+                                                                                      "VAR": {
+                                                                                        "id": "v_error"
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "icons": {
+                                                          "comment": {
+                                                            "text": "兩個感測器都看到黑線（反射光小於 20）：T 字或十字路口",
+                                                            "pinned": false,
+                                                            "height": 60,
+                                                            "width": 220
+                                                          }
+                                                        },
+                                                        "extraState": {
+                                                          "hasElse": true
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "variables": [
+      {
+        "name": "kp",
+        "id": "v_kp"
+      },
+      {
+        "name": "ki",
+        "id": "v_ki"
+      },
+      {
+        "name": "kd",
+        "id": "v_kd"
+      },
+      {
+        "name": "left",
+        "id": "v_left"
+      },
+      {
+        "name": "right",
+        "id": "v_right"
+      },
+      {
+        "name": "error",
+        "id": "v_error"
+      },
+      {
+        "name": "integral",
+        "id": "v_integral"
+      },
+      {
+        "name": "last_error",
+        "id": "v_last_error"
+      },
+      {
+        "name": "turn",
+        "id": "v_turn"
+      },
+      {
+        "name": "junctions",
+        "id": "v_junctions"
+      }
+    ]
+  }
+}
