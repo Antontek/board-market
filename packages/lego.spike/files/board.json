@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "lego.spike",
+  "version": "1.0.1",
+  "app": ">=1.4.0",
+  "author": "O Bricks",
+  "name": "LEGO SPIKE",
+  "samples": 0,
+  "thumbnail": "thumbnail.jpg",
+  "boards": [
+    {
+      "id": "lego.spike",
+      "name": "LEGO SPIKE",
+      "desc": {
+        "zh-hant": "LEGO Education SPIKE Prime 主機（Pybricks 韌體）：埠 A～F，內建 5×5 光點矩陣、喇叭與陀螺儀",
+        "zh-hans": "LEGO Education SPIKE Prime 主机（Pybricks 固件）：端口 A～F，内置 5×5 光点矩阵、扬声器与陀螺仪",
+        "en": "LEGO Education SPIKE Prime hub (Pybricks firmware): ports A–F, built-in 5×5 light matrix, speaker and gyro",
+        "ja": "LEGO Education SPIKE プライム ハブ（Pybricks ファームウェア）：ポート A～F、5×5 ライトマトリクス、スピーカー、ジャイロ内蔵"
+      },
+      "codeTypes": [
+        "pybricks"
+      ],
+      "transports": [
+        "bluetooth",
+        "serial"
+      ]
+    }
+  ]
+}
