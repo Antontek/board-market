@@ -1,12 +1,18 @@
 {
   "vendors": {
     "obricks": ["Antontek"],
-    "lego": ["Antontek"]
+    "lego": ["Antontek"],
+    "raspberrypi": ["Antontek"],
+    "espressif": ["Antontek"],
+    "arduino": ["Antontek"]
   },
   "packages": [
     { "id": "obricks.classic", "repo": "Antontek/board-obricks" },
     { "id": "lego.ev3", "repo": "Antontek/board-lego-ev3" },
     { "id": "lego.nxt", "repo": "Antontek/board-lego-nxt" },
-    { "id": "lego.spike", "repo": "Antontek/board-lego-spike" }
+    { "id": "lego.spike", "repo": "Antontek/board-lego-spike" },
+    { "id": "raspberrypi.pico", "repo": "Antontek/board-raspberrypi" },
+    { "id": "espressif.esp32", "repo": "Antontek/board-espressif" },
+    { "id": "arduino.avr", "repo": "Antontek/board-arduino" }
   ]
 }
