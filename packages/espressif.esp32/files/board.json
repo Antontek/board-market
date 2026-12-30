@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "espressif.esp32",
+  "version": "1.0.0",
+  "app": ">=1.6.0",
+  "author": "O Bricks",
+  "name": "Espressif ESP32",
+  "samples": 0,
+  "thumbnail": "thumbnail.jpg",
+  "boards": [
+    {
+      "id": "espressif.esp32",
+      "name": "ESP32",
+      "desc": {
+        "zh-hant": "ESP32 系列（內建藍牙）",
+        "zh-hans": "ESP32 系列（内置蓝牙）",
+        "en": "ESP32 series (built-in Bluetooth)",
+        "ja": "ESP32 シリーズ（Bluetooth 内蔵）"
+      },
+      "codeTypes": [
+        "micropython"
+      ],
+      "transports": [
+        "serial",
+        "bluetooth"
+      ]
+    }
+  ]
+}
