@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "arduino.avr",
+  "version": "1.0.0",
+  "app": ">=1.6.0",
+  "author": "O Bricks",
+  "name": "Arduino",
+  "samples": 10,
+  "thumbnail": "thumbnail.jpg",
+  "boards": [
+    {
+      "id": "arduino.uno",
+      "name": "Arduino Uno R3",
+      "desc": {
+        "zh-hant": "Arduino Uno R3（ATmega328P）：數位腳位 D2～D13（PWM：3、5、6、9、10、11）、類比輸入 A0～A5",
+        "zh-hans": "Arduino Uno R3（ATmega328P）：数字引脚 D2～D13（PWM：3、5、6、9、10、11）、模拟输入 A0～A5",
+        "en": "Arduino Uno R3 (ATmega328P): digital pins D2–D13 (PWM: 3, 5, 6, 9, 10, 11), analog inputs A0–A5",
+        "ja": "Arduino Uno R3（ATmega328P）：デジタルピン D2～D13（PWM：3、5、6、9、10、11）、アナログ入力 A0～A5"
+      },
+      "codeTypes": [
+        "cpp"
+      ],
+      "transports": [
+        "serial"
+      ]
+    }
+  ]
+}

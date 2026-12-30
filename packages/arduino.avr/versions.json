@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.0.0",
+    "app": ">=1.6.0",
+    "repo": "Antontek/board-arduino",
+    "tag": "v1.0.0",
+    "commit": "ad9f5ade2f989e7acba4ada71b954cb6c787103f",
+    "release": "https://github.com/Antontek/board-arduino/releases/tag/v1.0.0",
+    "asset": "https://github.com/Antontek/board-arduino/releases/download/v1.0.0/arduino.avr-1.0.0.zip",
+    "size": 264129,
+    "sha256": "bd1f22e53ef4cc1395657053db1668877f5d019aae07678d63a3041d81ca4733",
+    "notes": [
+      "第一版"
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "format": "obricks",
+  "version": 1,
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "ob_start",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "arduino_pin_mode",
+              "fields": {
+                "PIN": "2",
+                "MODE": "INPUT_PULLUP"
+              },
+              "next": {
+                "block": {
+                  "type": "arduino_pin_mode",
+                  "fields": {
+                    "PIN": "13",
+                    "MODE": "OUTPUT"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ob_forever",
+                      "inputs": {
+                        "DO": {
+                          "block": {
+                            "type": "controls_if",
+                            "extraState": {
+                              "hasElse": true
+                            },
+                            "inputs": {
+                              "IF0": {
+                                "block": {
+                                  "type": "logic_compare",
+                                  "fields": {
+                                    "OP": "EQ"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "arduino_digital_read",
+                                        "fields": {
+                                          "PIN": "2"
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "fields": {
+                                          "NUM": 0
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "DO0": {
+                                "block": {
+                                  "type": "arduino_digital_write",
+                                  "fields": {
+                                    "PIN": "13",
+                                    "STATE": "HIGH"
+                                  }
+                                }
+                              },
+                              "ELSE": {
+                                "block": {
+                                  "type": "arduino_digital_write",
+                                  "fields": {
+                                    "PIN": "13",
+                                    "STATE": "LOW"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
