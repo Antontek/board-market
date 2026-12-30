@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "obricks.classic",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "app": ">=1.6.0",
   "author": "O Bricks",
   "name": "O Bricks",
@@ -9,40 +9,16 @@
   "thumbnail": "thumbnail.jpg",
   "boards": [
     {
-      "id": "obricks.rp2040",
-      "name": "RP2040",
-      "desc": "Raspberry Pi Pico / Pico W",
-      "codeTypes": [
-        "micropython"
-      ],
-      "transports": [
-        "serial",
-        "bluetooth"
-      ]
-    },
-    {
-      "id": "obricks.rp2350",
-      "name": "RP2350",
-      "desc": "Raspberry Pi Pico 2 / Pico 2 W",
-      "codeTypes": [
-        "micropython",
-        "cpp"
-      ],
-      "transports": [
-        "serial",
-        "bluetooth"
-      ]
-    },
-    {
-      "id": "obricks.esp32",
-      "name": "ESP32",
+      "id": "obricks.atk",
+      "name": "ATK",
       "desc": {
-        "zh-hant": "ESP32 系列（內建藍牙）",
-        "zh-hans": "ESP32 系列（内置蓝牙）",
-        "en": "ESP32 series (built-in Bluetooth)",
-        "ja": "ESP32 シリーズ（Bluetooth 内蔵）"
+        "zh-hant": "O Bricks 機器人開發板（O Bricks 韌體）：馬達 A～D、感測器 Port1～Port4，藍牙與 USB 連線",
+        "zh-hans": "O Bricks 机器人开发板（O Bricks 固件）：电机 A～D、传感器 Port1～Port4，蓝牙与 USB 连接",
+        "en": "O Bricks robot board (O Bricks firmware): motors A–D, sensors Port1–Port4, Bluetooth and USB",
+        "ja": "O Bricks ロボットボード（O Bricks ファームウェア）：モーター A～D、センサー Port1～Port4、Bluetooth と USB で接続"
       },
       "codeTypes": [
+        "micropython",
         "cpp"
       ],
       "transports": [

@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.0.0",
+    "app": ">=1.6.0",
+    "repo": "Antontek/board-obricks",
+    "tag": "v2.0.0",
+    "commit": "6a297fa8c602d8051106fbcd5ed29ae82fe9ee77",
+    "release": "https://github.com/Antontek/board-obricks/releases/tag/v2.0.0",
+    "asset": "https://github.com/Antontek/board-obricks/releases/download/v2.0.0/obricks.classic-2.0.0.zip",
+    "size": 359718,
+    "sha256": "e3fd9ed1ebaa403c37eec6f3d0593528513ec533fe84a531fdc43d6a48a7de43",
+    "notes": [
+      "只保留 ATK 開發板（原本的 RP2350）",
+      "RP2040、RP2350 改由 Raspberry Pi 套件提供，ESP32 改由 Espressif 套件提供"
+    ]
+  },
+  {
     "version": "1.4.0",
     "app": ">=1.6.0",
     "repo": "Antontek/board-obricks",
