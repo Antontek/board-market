@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.0.0",
+    "app": ">=1.6.0",
+    "repo": "Antontek/board-raspberrypi",
+    "tag": "v1.0.0",
+    "commit": "e148758f6340a57a6dd87c37b2bdd23ad7637681",
+    "release": "https://github.com/Antontek/board-raspberrypi/releases/tag/v1.0.0",
+    "asset": "https://github.com/Antontek/board-raspberrypi/releases/download/v1.0.0/raspberrypi.pico-1.0.0.zip",
+    "size": 424806,
+    "sha256": "f19848bf7890e13ae77f8013c9cf448afa80a492af9f64231d5667672e07880c",
+    "notes": [
+      "第一版"
+    ]
+  }
+]
