@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.0.0",
+    "app": ">=1.6.0",
+    "repo": "Antontek/board-espressif",
+    "tag": "v1.0.0",
+    "commit": "1c95ea2981dbcf5094793948d443218ea4e8c69a",
+    "release": "https://github.com/Antontek/board-espressif/releases/tag/v1.0.0",
+    "asset": "https://github.com/Antontek/board-espressif/releases/download/v1.0.0/espressif.esp32-1.0.0.zip",
+    "size": 172948,
+    "sha256": "374c7afff95c698fe14d42e11b8d790a5ad20f4085b32658b388ea833ebddfd6",
+    "notes": [
+      "第一版"
+    ]
+  }
+]
