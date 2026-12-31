@@ -1,4 +1,4 @@
-// arduino.avr 1.0.0：O Bricks 開發板套件（npm run pack 產生，請勿手動修改）
+// arduino.avr 1.0.1：O Bricks 開發板套件（npm run pack 產生，請勿手動修改）
 // 平台功能於網站載入時以 __platform 傳入：{ '@/…': 模組 }
 export default function (__platform) {
 var __board = (function(__lib_registry_define, __blockly_packs_helpers, __blockly_packs_folder) {
@@ -16,6 +16,19 @@ var __board = (function(__lib_registry_define, __blockly_packs_helpers, __blockl
 	// ../../obricks-board-arduino/blocks/definitions.json
 	var definitions_exports = /* @__PURE__ */ __exportAll({ default: () => definitions_default });
 	var definitions_default = [
+		{
+			"type": "arduino_builtin_led",
+			"message0": "%{BKY_ARDUINO_BUILTIN_LED}",
+			"args0": [{
+				"type": "field_dropdown",
+				"name": "STATE",
+				"options": [["%{BKY_ARDUINO_LED_ON}", "HIGH"], ["%{BKY_ARDUINO_LED_OFF}", "LOW"]]
+			}],
+			"inputsInline": true,
+			"previousStatement": null,
+			"nextStatement": null,
+			"tooltip": "%{BKY_ARDUINO_BUILTIN_LED_TOOLTIP}"
+		},
 		{
 			"type": "arduino_pin_mode",
 			"message0": "%{BKY_ARDUINO_PIN_MODE}",
@@ -189,18 +202,17 @@ var __board = (function(__lib_registry_define, __blockly_packs_helpers, __blockl
 		{
 			"type": "arduino_motor_setup",
 			"message0": "%{BKY_ARDUINO_MOTOR_SETUP}",
-			"args0": [{
-				"type": "field_dropdown",
-				"name": "MOTOR",
-				"options": [
-					["M1", "M1"],
-					["M2", "M2"],
-					["M3", "M3"],
-					["M4", "M4"]
-				]
-			}],
-			"message1": "%{BKY_ARDUINO_MOTOR_SETUP_PINS}",
-			"args1": [
+			"args0": [
+				{
+					"type": "field_dropdown",
+					"name": "MOTOR",
+					"options": [
+						["M1", "M1"],
+						["M2", "M2"],
+						["M3", "M3"],
+						["M4", "M4"]
+					]
+				},
 				{
 					"type": "field_port",
 					"name": "IN1",
@@ -231,40 +243,42 @@ var __board = (function(__lib_registry_define, __blockly_packs_helpers, __blockl
 		{
 			"type": "arduino_motor_setup_pwm",
 			"message0": "%{BKY_ARDUINO_MOTOR_SETUP_PWM}",
-			"args0": [{
-				"type": "field_dropdown",
-				"name": "MOTOR",
-				"options": [
-					["M1", "M1"],
-					["M2", "M2"],
-					["M3", "M3"],
-					["M4", "M4"]
-				]
-			}],
-			"message1": "%{BKY_ARDUINO_MOTOR_SETUP_PWM_PINS}",
-			"args1": [{
-				"type": "field_dropdown",
-				"name": "A",
-				"options": [
-					["~3", "3"],
-					["~5", "5"],
-					["~6", "6"],
-					["~9", "9"],
-					["~10", "10"],
-					["~11", "11"]
-				]
-			}, {
-				"type": "field_dropdown",
-				"name": "B",
-				"options": [
-					["~3", "3"],
-					["~5", "5"],
-					["~6", "6"],
-					["~9", "9"],
-					["~10", "10"],
-					["~11", "11"]
-				]
-			}],
+			"args0": [
+				{
+					"type": "field_dropdown",
+					"name": "MOTOR",
+					"options": [
+						["M1", "M1"],
+						["M2", "M2"],
+						["M3", "M3"],
+						["M4", "M4"]
+					]
+				},
+				{
+					"type": "field_dropdown",
+					"name": "A",
+					"options": [
+						["~3", "3"],
+						["~5", "5"],
+						["~6", "6"],
+						["~9", "9"],
+						["~10", "10"],
+						["~11", "11"]
+					]
+				},
+				{
+					"type": "field_dropdown",
+					"name": "B",
+					"options": [
+						["~3", "3"],
+						["~5", "5"],
+						["~6", "6"],
+						["~9", "9"],
+						["~10", "10"],
+						["~11", "11"]
+					]
+				}
+			],
 			"previousStatement": null,
 			"nextStatement": null,
 			"tooltip": "%{BKY_ARDUINO_MOTOR_SETUP_PWM_TOOLTIP}"
@@ -311,8 +325,7 @@ var __board = (function(__lib_registry_define, __blockly_packs_helpers, __blockl
 		{
 			"type": "arduino_ultrasonic",
 			"message0": "%{BKY_ARDUINO_ULTRASONIC}",
-			"message1": "%{BKY_ARDUINO_ULTRASONIC_PINS}",
-			"args1": [{
+			"args0": [{
 				"type": "field_port",
 				"name": "TRIG",
 				"kind": "gpio"
@@ -446,7 +459,12 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		arduino_motor_setup: (block) => ({ [motorKey(motorOf(block))]: "driver" }),
 		arduino_motor_setup_pwm: (block) => ({ [motorKey(motorOf(block))]: "pwm" })
 	};
+	var LED_PIN = "13";
 	var cpp_default = {
+		arduino_builtin_led: (block, generator) => {
+			if (!hasPinMode(block, LED_PIN)) generator.add("setup", `pinMode ${LED_PIN}`, "pinMode(LED_BUILTIN, OUTPUT);");
+			return `digitalWrite(LED_BUILTIN, ${block.getFieldValue("STATE")});\n`;
+		},
 		arduino_pin_mode: (block) => `pinMode(${pin(block)}, ${block.getFieldValue("MODE")});\n`,
 		arduino_digital_write: (block, generator) => {
 			const p = pin(block);
@@ -535,6 +553,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_ANALOG_READ_TOOLTIP: () => ARDUINO_ANALOG_READ_TOOLTIP$3,
 		ARDUINO_ANALOG_WRITE: () => ARDUINO_ANALOG_WRITE$3,
 		ARDUINO_ANALOG_WRITE_TOOLTIP: () => ARDUINO_ANALOG_WRITE_TOOLTIP$3,
+		ARDUINO_BUILTIN_LED: () => ARDUINO_BUILTIN_LED$3,
+		ARDUINO_BUILTIN_LED_TOOLTIP: () => ARDUINO_BUILTIN_LED_TOOLTIP$3,
 		ARDUINO_BUTTON: () => ARDUINO_BUTTON$3,
 		ARDUINO_BUTTON_CLICKED: () => ARDUINO_BUTTON_CLICKED$3,
 		ARDUINO_BUTTON_DOWN: () => ARDUINO_BUTTON_DOWN$3,
@@ -545,6 +565,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_DIGITAL_WRITE: () => ARDUINO_DIGITAL_WRITE$3,
 		ARDUINO_DIGITAL_WRITE_TOOLTIP: () => ARDUINO_DIGITAL_WRITE_TOOLTIP$3,
 		ARDUINO_HIGH: () => ARDUINO_HIGH$3,
+		ARDUINO_LED_OFF: () => "off",
+		ARDUINO_LED_ON: () => "on",
 		ARDUINO_LOW: () => "LOW",
 		ARDUINO_MAP: () => ARDUINO_MAP$3,
 		ARDUINO_MAP_TOOLTIP: () => ARDUINO_MAP_TOOLTIP$3,
@@ -556,9 +578,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_MOTOR_RUN: () => ARDUINO_MOTOR_RUN$3,
 		ARDUINO_MOTOR_RUN_TOOLTIP: () => ARDUINO_MOTOR_RUN_TOOLTIP$3,
 		ARDUINO_MOTOR_SETUP: () => ARDUINO_MOTOR_SETUP$3,
-		ARDUINO_MOTOR_SETUP_PINS: () => ARDUINO_MOTOR_SETUP_PINS$3,
 		ARDUINO_MOTOR_SETUP_PWM: () => ARDUINO_MOTOR_SETUP_PWM$3,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: () => ARDUINO_MOTOR_SETUP_PWM_PINS$3,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: () => ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$3,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: () => ARDUINO_MOTOR_SETUP_TOOLTIP$3,
 		ARDUINO_MOTOR_STOP: () => ARDUINO_MOTOR_STOP$3,
@@ -582,7 +602,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_TONE_NAME: () => ARDUINO_TONE_NAME$3,
 		ARDUINO_TONE_TOOLTIP: () => ARDUINO_TONE_TOOLTIP$3,
 		ARDUINO_ULTRASONIC: () => ARDUINO_ULTRASONIC$3,
-		ARDUINO_ULTRASONIC_PINS: () => ARDUINO_ULTRASONIC_PINS$3,
 		ARDUINO_ULTRASONIC_TOOLTIP: () => ARDUINO_ULTRASONIC_TOOLTIP$3,
 		CAT_ARDUINO_MOTORS: () => CAT_ARDUINO_MOTORS$3,
 		CAT_ARDUINO_PINS: () => CAT_ARDUINO_PINS$3,
@@ -592,6 +611,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	});
 	var CAT_ARDUINO_PINS$3 = "Pins";
 	var CAT_ARDUINO_SOUND$3 = "Sound";
+	var ARDUINO_BUILTIN_LED$3 = "turn built-in LED %1";
+	var ARDUINO_BUILTIN_LED_TOOLTIP$3 = "Turns the LED on the board (marked L, connected to D13) on or off: digitalWrite(LED_BUILTIN, HIGH/LOW). Same as \"digital write pin D13 (LED)\"";
 	var ARDUINO_PIN_MODE$3 = "set pin %1 to %2";
 	var ARDUINO_MODE_OUTPUT$3 = "output";
 	var ARDUINO_MODE_INPUT$3 = "input";
@@ -619,11 +640,9 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_SERVO_WRITE$3 = "servo on pin %1 to %2 degrees";
 	var ARDUINO_SERVO_WRITE_TOOLTIP$3 = "Servo (Servo library): turns to 0–180 degrees. Connect the signal wire to the pin and power to 5V and GND. While a servo is used, pins D9 and D10 cannot do PWM output (on the Uno the Servo library uses Timer1)";
 	var ARDUINO_SERVO$3 = "Servo";
-	var ARDUINO_MOTOR_SETUP$3 = "set up DC motor %1 L298N";
-	var ARDUINO_MOTOR_SETUP_PINS$3 = "IN1 %1 IN2 %2 EN %3";
+	var ARDUINO_MOTOR_SETUP$3 = "set up DC motor %1 L298N IN1 %2 IN2 %3 EN %4";
 	var ARDUINO_MOTOR_SETUP_TOOLTIP$3 = "For L298N, L293D, TB6612 and similar drivers, where IN1 and IN2 set the direction and EN sets the speed with PWM. DC motors need a driver board; Uno pins cannot drive a motor directly. Connect EN to a pin marked ~ (remove the EN jumper on an L298N); on a TB6612, connect STBY to 5V. Place under \"when program starts\"";
-	var ARDUINO_MOTOR_SETUP_PWM$3 = "set up DC motor %1 L9110S";
-	var ARDUINO_MOTOR_SETUP_PWM_PINS$3 = "A %1 B %2";
+	var ARDUINO_MOTOR_SETUP_PWM$3 = "set up DC motor %1 L9110S A %2 B %3";
 	var ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$3 = "For L9110S, DRV8833 and similar drivers, where both inputs use PWM to set direction and speed. DC motors need a driver board; Uno pins cannot drive a motor directly. Connect A and B to pins marked ~ (PWM). Place under \"when program starts\"";
 	var ARDUINO_MOTOR_RUN$3 = "DC motor %1 speed %2";
 	var ARDUINO_MOTOR_RUN_TOOLTIP$3 = "Speed from -255 to 255: positive turns forward, negative turns backward, 0 stops. Set up the pins first with \"set up DC motor\"";
@@ -632,8 +651,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_DC_MOTOR$3 = "DC motor";
 	var ARDUINO_PWM$3 = "PWM output";
 	var ARDUINO_TONE_NAME$3 = "Tone";
-	var ARDUINO_ULTRASONIC$3 = "ultrasonic distance (cm)";
-	var ARDUINO_ULTRASONIC_PINS$3 = "Trig %1 Echo %2";
+	var ARDUINO_ULTRASONIC$3 = "ultrasonic distance (cm) Trig %1 Echo %2";
 	var ARDUINO_ULTRASONIC_TOOLTIP$3 = "Distance measured by an ultrasonic sensor (HC-SR04) in centimeters; -1 when out of range (about 2–400 cm) or not connected. Connect VCC to 5V and GND to GND";
 	var ARDUINO_BUTTON$3 = "button %1 %2";
 	var ARDUINO_BUTTON_CLICKED$3 = "was clicked";
@@ -649,6 +667,10 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var en_default = {
 		CAT_ARDUINO_PINS: CAT_ARDUINO_PINS$3,
 		CAT_ARDUINO_SOUND: CAT_ARDUINO_SOUND$3,
+		ARDUINO_BUILTIN_LED: ARDUINO_BUILTIN_LED$3,
+		ARDUINO_LED_ON: "on",
+		ARDUINO_LED_OFF: "off",
+		ARDUINO_BUILTIN_LED_TOOLTIP: ARDUINO_BUILTIN_LED_TOOLTIP$3,
 		ARDUINO_PIN_MODE: ARDUINO_PIN_MODE$3,
 		ARDUINO_MODE_OUTPUT: ARDUINO_MODE_OUTPUT$3,
 		ARDUINO_MODE_INPUT: ARDUINO_MODE_INPUT$3,
@@ -678,10 +700,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_SERVO_WRITE_TOOLTIP: ARDUINO_SERVO_WRITE_TOOLTIP$3,
 		ARDUINO_SERVO: ARDUINO_SERVO$3,
 		ARDUINO_MOTOR_SETUP: ARDUINO_MOTOR_SETUP$3,
-		ARDUINO_MOTOR_SETUP_PINS: ARDUINO_MOTOR_SETUP_PINS$3,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: ARDUINO_MOTOR_SETUP_TOOLTIP$3,
 		ARDUINO_MOTOR_SETUP_PWM: ARDUINO_MOTOR_SETUP_PWM$3,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: ARDUINO_MOTOR_SETUP_PWM_PINS$3,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$3,
 		ARDUINO_MOTOR_RUN: ARDUINO_MOTOR_RUN$3,
 		ARDUINO_MOTOR_RUN_TOOLTIP: ARDUINO_MOTOR_RUN_TOOLTIP$3,
@@ -691,7 +711,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_PWM: ARDUINO_PWM$3,
 		ARDUINO_TONE_NAME: ARDUINO_TONE_NAME$3,
 		ARDUINO_ULTRASONIC: ARDUINO_ULTRASONIC$3,
-		ARDUINO_ULTRASONIC_PINS: ARDUINO_ULTRASONIC_PINS$3,
 		ARDUINO_ULTRASONIC_TOOLTIP: ARDUINO_ULTRASONIC_TOOLTIP$3,
 		ARDUINO_BUTTON: ARDUINO_BUTTON$3,
 		ARDUINO_BUTTON_CLICKED: ARDUINO_BUTTON_CLICKED$3,
@@ -711,6 +730,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_ANALOG_READ_TOOLTIP: () => ARDUINO_ANALOG_READ_TOOLTIP$2,
 		ARDUINO_ANALOG_WRITE: () => ARDUINO_ANALOG_WRITE$2,
 		ARDUINO_ANALOG_WRITE_TOOLTIP: () => ARDUINO_ANALOG_WRITE_TOOLTIP$2,
+		ARDUINO_BUILTIN_LED: () => ARDUINO_BUILTIN_LED$2,
+		ARDUINO_BUILTIN_LED_TOOLTIP: () => ARDUINO_BUILTIN_LED_TOOLTIP$2,
 		ARDUINO_BUTTON: () => ARDUINO_BUTTON$2,
 		ARDUINO_BUTTON_CLICKED: () => ARDUINO_BUTTON_CLICKED$2,
 		ARDUINO_BUTTON_DOWN: () => ARDUINO_BUTTON_DOWN$2,
@@ -721,6 +742,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_DIGITAL_WRITE: () => ARDUINO_DIGITAL_WRITE$2,
 		ARDUINO_DIGITAL_WRITE_TOOLTIP: () => ARDUINO_DIGITAL_WRITE_TOOLTIP$2,
 		ARDUINO_HIGH: () => ARDUINO_HIGH$2,
+		ARDUINO_LED_OFF: () => ARDUINO_LED_OFF$2,
+		ARDUINO_LED_ON: () => ARDUINO_LED_ON$2,
 		ARDUINO_LOW: () => ARDUINO_LOW$2,
 		ARDUINO_MAP: () => ARDUINO_MAP$2,
 		ARDUINO_MAP_TOOLTIP: () => ARDUINO_MAP_TOOLTIP$2,
@@ -732,9 +755,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_MOTOR_RUN: () => ARDUINO_MOTOR_RUN$2,
 		ARDUINO_MOTOR_RUN_TOOLTIP: () => ARDUINO_MOTOR_RUN_TOOLTIP$2,
 		ARDUINO_MOTOR_SETUP: () => ARDUINO_MOTOR_SETUP$2,
-		ARDUINO_MOTOR_SETUP_PINS: () => ARDUINO_MOTOR_SETUP_PINS$2,
 		ARDUINO_MOTOR_SETUP_PWM: () => ARDUINO_MOTOR_SETUP_PWM$2,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: () => ARDUINO_MOTOR_SETUP_PWM_PINS$2,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: () => ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$2,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: () => ARDUINO_MOTOR_SETUP_TOOLTIP$2,
 		ARDUINO_MOTOR_STOP: () => ARDUINO_MOTOR_STOP$2,
@@ -758,7 +779,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_TONE_NAME: () => ARDUINO_TONE_NAME$2,
 		ARDUINO_TONE_TOOLTIP: () => ARDUINO_TONE_TOOLTIP$2,
 		ARDUINO_ULTRASONIC: () => ARDUINO_ULTRASONIC$2,
-		ARDUINO_ULTRASONIC_PINS: () => ARDUINO_ULTRASONIC_PINS$2,
 		ARDUINO_ULTRASONIC_TOOLTIP: () => ARDUINO_ULTRASONIC_TOOLTIP$2,
 		CAT_ARDUINO_MOTORS: () => CAT_ARDUINO_MOTORS$2,
 		CAT_ARDUINO_PINS: () => CAT_ARDUINO_PINS$2,
@@ -768,6 +788,10 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	});
 	var CAT_ARDUINO_PINS$2 = "ピン";
 	var CAT_ARDUINO_SOUND$2 = "サウンド";
+	var ARDUINO_BUILTIN_LED$2 = "内蔵 LED を %1";
+	var ARDUINO_LED_ON$2 = "点灯する";
+	var ARDUINO_LED_OFF$2 = "消灯する";
+	var ARDUINO_BUILTIN_LED_TOOLTIP$2 = "ボード上の LED（L の表示、D13 に接続）を点灯・消灯します：digitalWrite(LED_BUILTIN, HIGH／LOW)。「デジタル出力 ピン D13 (LED)」と同じです";
 	var ARDUINO_PIN_MODE$2 = "ピン %1 を %2 にする";
 	var ARDUINO_MODE_OUTPUT$2 = "出力";
 	var ARDUINO_MODE_INPUT$2 = "入力";
@@ -796,11 +820,9 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_SERVO_WRITE$2 = "サーボ ピン %1 を %2 度にする";
 	var ARDUINO_SERVO_WRITE_TOOLTIP$2 = "サーボモーター（Servo ライブラリ）：0～180 度に回します。信号線をピンに、電源線を 5V と GND につなぎます。サーボを使うと D9、D10 では PWM 出力が使えなくなります（Uno の Servo ライブラリは Timer1 を使います）";
 	var ARDUINO_SERVO$2 = "サーボモーター";
-	var ARDUINO_MOTOR_SETUP$2 = "DC モーター %1 を設定 L298N";
-	var ARDUINO_MOTOR_SETUP_PINS$2 = "IN1 %1 IN2 %2 EN %3";
+	var ARDUINO_MOTOR_SETUP$2 = "DC モーター %1 を設定 L298N IN1 %2 IN2 %3 EN %4";
 	var ARDUINO_MOTOR_SETUP_TOOLTIP$2 = "L298N、L293D、TB6612 など、IN1、IN2 で回転方向、EN の PWM で速度を決めるドライバー用です。DC モーターにはドライバーボードが必要で、Uno のピンでは直接動かせません。EN は ~ の付いたピンにつなぎます（L298N は EN のジャンパーを外します）。TB6612 は STBY を 5V につなぎます。「プログラムが始まったとき」の下に置きます";
-	var ARDUINO_MOTOR_SETUP_PWM$2 = "DC モーター %1 を設定 L9110S";
-	var ARDUINO_MOTOR_SETUP_PWM_PINS$2 = "A %1 B %2";
+	var ARDUINO_MOTOR_SETUP_PWM$2 = "DC モーター %1 を設定 L9110S A %2 B %3";
 	var ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$2 = "L9110S、DRV8833 など、2 つの入力の PWM で回転方向と速度を決めるドライバー用です。DC モーターにはドライバーボードが必要で、Uno のピンでは直接動かせません。A、B は ~ の付いた（PWM）ピンにつなぎます。「プログラムが始まったとき」の下に置きます";
 	var ARDUINO_MOTOR_RUN$2 = "DC モーター %1 の速度を %2 にする";
 	var ARDUINO_MOTOR_RUN_TOOLTIP$2 = "速度は -255～255：正の数で正転、負の数で逆転、0 で停止します。先に「DC モーターを設定」でピンを設定してください";
@@ -809,8 +831,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_DC_MOTOR$2 = "DC モーター";
 	var ARDUINO_PWM$2 = "PWM 出力";
 	var ARDUINO_TONE_NAME$2 = "音（tone）";
-	var ARDUINO_ULTRASONIC$2 = "超音波の距離（cm）";
-	var ARDUINO_ULTRASONIC_PINS$2 = "Trig %1 Echo %2";
+	var ARDUINO_ULTRASONIC$2 = "超音波の距離（cm）Trig %1 Echo %2";
 	var ARDUINO_ULTRASONIC_TOOLTIP$2 = "超音波センサー（HC-SR04）で測った距離（cm）。範囲外（約 2～400 cm）や接続されていないときは -1。VCC を 5V、GND を GND につなぎます";
 	var ARDUINO_BUTTON$2 = "ボタン %1 が %2";
 	var ARDUINO_BUTTON_CLICKED$2 = "押された";
@@ -826,6 +847,10 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ja_default = {
 		CAT_ARDUINO_PINS: CAT_ARDUINO_PINS$2,
 		CAT_ARDUINO_SOUND: CAT_ARDUINO_SOUND$2,
+		ARDUINO_BUILTIN_LED: ARDUINO_BUILTIN_LED$2,
+		ARDUINO_LED_ON: ARDUINO_LED_ON$2,
+		ARDUINO_LED_OFF: ARDUINO_LED_OFF$2,
+		ARDUINO_BUILTIN_LED_TOOLTIP: ARDUINO_BUILTIN_LED_TOOLTIP$2,
 		ARDUINO_PIN_MODE: ARDUINO_PIN_MODE$2,
 		ARDUINO_MODE_OUTPUT: ARDUINO_MODE_OUTPUT$2,
 		ARDUINO_MODE_INPUT: ARDUINO_MODE_INPUT$2,
@@ -855,10 +880,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_SERVO_WRITE_TOOLTIP: ARDUINO_SERVO_WRITE_TOOLTIP$2,
 		ARDUINO_SERVO: ARDUINO_SERVO$2,
 		ARDUINO_MOTOR_SETUP: ARDUINO_MOTOR_SETUP$2,
-		ARDUINO_MOTOR_SETUP_PINS: ARDUINO_MOTOR_SETUP_PINS$2,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: ARDUINO_MOTOR_SETUP_TOOLTIP$2,
 		ARDUINO_MOTOR_SETUP_PWM: ARDUINO_MOTOR_SETUP_PWM$2,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: ARDUINO_MOTOR_SETUP_PWM_PINS$2,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$2,
 		ARDUINO_MOTOR_RUN: ARDUINO_MOTOR_RUN$2,
 		ARDUINO_MOTOR_RUN_TOOLTIP: ARDUINO_MOTOR_RUN_TOOLTIP$2,
@@ -868,7 +891,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_PWM: ARDUINO_PWM$2,
 		ARDUINO_TONE_NAME: ARDUINO_TONE_NAME$2,
 		ARDUINO_ULTRASONIC: ARDUINO_ULTRASONIC$2,
-		ARDUINO_ULTRASONIC_PINS: ARDUINO_ULTRASONIC_PINS$2,
 		ARDUINO_ULTRASONIC_TOOLTIP: ARDUINO_ULTRASONIC_TOOLTIP$2,
 		ARDUINO_BUTTON: ARDUINO_BUTTON$2,
 		ARDUINO_BUTTON_CLICKED: ARDUINO_BUTTON_CLICKED$2,
@@ -888,6 +910,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_ANALOG_READ_TOOLTIP: () => ARDUINO_ANALOG_READ_TOOLTIP$1,
 		ARDUINO_ANALOG_WRITE: () => ARDUINO_ANALOG_WRITE$1,
 		ARDUINO_ANALOG_WRITE_TOOLTIP: () => ARDUINO_ANALOG_WRITE_TOOLTIP$1,
+		ARDUINO_BUILTIN_LED: () => ARDUINO_BUILTIN_LED$1,
+		ARDUINO_BUILTIN_LED_TOOLTIP: () => ARDUINO_BUILTIN_LED_TOOLTIP$1,
 		ARDUINO_BUTTON: () => ARDUINO_BUTTON$1,
 		ARDUINO_BUTTON_CLICKED: () => ARDUINO_BUTTON_CLICKED$1,
 		ARDUINO_BUTTON_DOWN: () => ARDUINO_BUTTON_DOWN$1,
@@ -898,6 +922,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_DIGITAL_WRITE: () => ARDUINO_DIGITAL_WRITE$1,
 		ARDUINO_DIGITAL_WRITE_TOOLTIP: () => ARDUINO_DIGITAL_WRITE_TOOLTIP$1,
 		ARDUINO_HIGH: () => ARDUINO_HIGH$1,
+		ARDUINO_LED_OFF: () => ARDUINO_LED_OFF$1,
+		ARDUINO_LED_ON: () => "亮",
 		ARDUINO_LOW: () => ARDUINO_LOW$1,
 		ARDUINO_MAP: () => ARDUINO_MAP$1,
 		ARDUINO_MAP_TOOLTIP: () => ARDUINO_MAP_TOOLTIP$1,
@@ -909,9 +935,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_MOTOR_RUN: () => ARDUINO_MOTOR_RUN$1,
 		ARDUINO_MOTOR_RUN_TOOLTIP: () => ARDUINO_MOTOR_RUN_TOOLTIP$1,
 		ARDUINO_MOTOR_SETUP: () => ARDUINO_MOTOR_SETUP$1,
-		ARDUINO_MOTOR_SETUP_PINS: () => ARDUINO_MOTOR_SETUP_PINS$1,
 		ARDUINO_MOTOR_SETUP_PWM: () => ARDUINO_MOTOR_SETUP_PWM$1,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: () => ARDUINO_MOTOR_SETUP_PWM_PINS$1,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: () => ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$1,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: () => ARDUINO_MOTOR_SETUP_TOOLTIP$1,
 		ARDUINO_MOTOR_STOP: () => ARDUINO_MOTOR_STOP$1,
@@ -935,7 +959,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_TONE_NAME: () => ARDUINO_TONE_NAME$1,
 		ARDUINO_TONE_TOOLTIP: () => ARDUINO_TONE_TOOLTIP$1,
 		ARDUINO_ULTRASONIC: () => ARDUINO_ULTRASONIC$1,
-		ARDUINO_ULTRASONIC_PINS: () => ARDUINO_ULTRASONIC_PINS$1,
 		ARDUINO_ULTRASONIC_TOOLTIP: () => ARDUINO_ULTRASONIC_TOOLTIP$1,
 		CAT_ARDUINO_MOTORS: () => CAT_ARDUINO_MOTORS$1,
 		CAT_ARDUINO_PINS: () => CAT_ARDUINO_PINS$1,
@@ -945,6 +968,9 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	});
 	var CAT_ARDUINO_PINS$1 = "引脚";
 	var CAT_ARDUINO_SOUND$1 = "声音";
+	var ARDUINO_BUILTIN_LED$1 = "内置 LED %1";
+	var ARDUINO_LED_OFF$1 = "熄灭";
+	var ARDUINO_BUILTIN_LED_TOOLTIP$1 = "开发板上的 LED（标有 L，接在 D13）亮或熄灭：digitalWrite(LED_BUILTIN, HIGH／LOW)。与“数字输出 引脚 D13 (LED)”相同";
 	var ARDUINO_PIN_MODE$1 = "引脚 %1 设为 %2";
 	var ARDUINO_MODE_OUTPUT$1 = "输出";
 	var ARDUINO_MODE_INPUT$1 = "输入";
@@ -973,11 +999,9 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_SERVO_WRITE$1 = "舵机 引脚 %1 转到 %2 度";
 	var ARDUINO_SERVO_WRITE_TOOLTIP$1 = "舵机（Servo 库）：转到 0～180 度。信号线接引脚，电源线接 5V 与 GND。使用舵机时，D9、D10 不能再用 PWM 输出（Uno 的 Servo 库占用 Timer1）";
 	var ARDUINO_SERVO$1 = "舵机";
-	var ARDUINO_MOTOR_SETUP$1 = "设置直流电机 %1 L298N";
-	var ARDUINO_MOTOR_SETUP_PINS$1 = "IN1 %1 IN2 %2 EN %3";
+	var ARDUINO_MOTOR_SETUP$1 = "设置直流电机 %1 L298N IN1 %2 IN2 %3 EN %4";
 	var ARDUINO_MOTOR_SETUP_TOOLTIP$1 = "适用 L298N、L293D、TB6612 等以 IN1、IN2 控制方向、EN 以 PWM 控制速度的驱动板。直流电机要接驱动板，Uno 的引脚不能直接驱动电机。EN 接 ~ 开头的引脚（L298N 的 EN 跳线帽要拔掉）；TB6612 的 STBY 接 5V。放在“当程序开始时”下面";
-	var ARDUINO_MOTOR_SETUP_PWM$1 = "设置直流电机 %1 L9110S";
-	var ARDUINO_MOTOR_SETUP_PWM_PINS$1 = "A %1 B %2";
+	var ARDUINO_MOTOR_SETUP_PWM$1 = "设置直流电机 %1 L9110S A %2 B %3";
 	var ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$1 = "适用 L9110S、DRV8833 等两个输入都以 PWM 同时控制方向与速度的驱动板。直流电机要接驱动板，Uno 的引脚不能直接驱动电机。A、B 都接 ~ 开头（PWM）的引脚。放在“当程序开始时”下面";
 	var ARDUINO_MOTOR_RUN$1 = "直流电机 %1 速度 %2";
 	var ARDUINO_MOTOR_RUN_TOOLTIP$1 = "速度 -255～255：正数正转、负数反转、0 停止。要先用“设置直流电机”设置引脚";
@@ -986,8 +1010,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_DC_MOTOR$1 = "直流电机";
 	var ARDUINO_PWM$1 = "PWM 输出";
 	var ARDUINO_TONE_NAME$1 = "声音（tone）";
-	var ARDUINO_ULTRASONIC$1 = "超声波距离（厘米）";
-	var ARDUINO_ULTRASONIC_PINS$1 = "Trig %1 Echo %2";
+	var ARDUINO_ULTRASONIC$1 = "超声波距离（厘米）Trig %1 Echo %2";
 	var ARDUINO_ULTRASONIC_TOOLTIP$1 = "超声波传感器（HC-SR04）测到的距离，单位厘米；超出范围（约 2～400 厘米）或没有接好时为 -1。VCC 接 5V、GND 接 GND";
 	var ARDUINO_BUTTON$1 = "按钮 %1 %2";
 	var ARDUINO_BUTTON_CLICKED$1 = "被按了一下";
@@ -1003,6 +1026,10 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var zh_hans_default = {
 		CAT_ARDUINO_PINS: CAT_ARDUINO_PINS$1,
 		CAT_ARDUINO_SOUND: CAT_ARDUINO_SOUND$1,
+		ARDUINO_BUILTIN_LED: ARDUINO_BUILTIN_LED$1,
+		ARDUINO_LED_ON: "亮",
+		ARDUINO_LED_OFF: ARDUINO_LED_OFF$1,
+		ARDUINO_BUILTIN_LED_TOOLTIP: ARDUINO_BUILTIN_LED_TOOLTIP$1,
 		ARDUINO_PIN_MODE: ARDUINO_PIN_MODE$1,
 		ARDUINO_MODE_OUTPUT: ARDUINO_MODE_OUTPUT$1,
 		ARDUINO_MODE_INPUT: ARDUINO_MODE_INPUT$1,
@@ -1032,10 +1059,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_SERVO_WRITE_TOOLTIP: ARDUINO_SERVO_WRITE_TOOLTIP$1,
 		ARDUINO_SERVO: ARDUINO_SERVO$1,
 		ARDUINO_MOTOR_SETUP: ARDUINO_MOTOR_SETUP$1,
-		ARDUINO_MOTOR_SETUP_PINS: ARDUINO_MOTOR_SETUP_PINS$1,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: ARDUINO_MOTOR_SETUP_TOOLTIP$1,
 		ARDUINO_MOTOR_SETUP_PWM: ARDUINO_MOTOR_SETUP_PWM$1,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: ARDUINO_MOTOR_SETUP_PWM_PINS$1,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: ARDUINO_MOTOR_SETUP_PWM_TOOLTIP$1,
 		ARDUINO_MOTOR_RUN: ARDUINO_MOTOR_RUN$1,
 		ARDUINO_MOTOR_RUN_TOOLTIP: ARDUINO_MOTOR_RUN_TOOLTIP$1,
@@ -1045,7 +1070,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_PWM: ARDUINO_PWM$1,
 		ARDUINO_TONE_NAME: ARDUINO_TONE_NAME$1,
 		ARDUINO_ULTRASONIC: ARDUINO_ULTRASONIC$1,
-		ARDUINO_ULTRASONIC_PINS: ARDUINO_ULTRASONIC_PINS$1,
 		ARDUINO_ULTRASONIC_TOOLTIP: ARDUINO_ULTRASONIC_TOOLTIP$1,
 		ARDUINO_BUTTON: ARDUINO_BUTTON$1,
 		ARDUINO_BUTTON_CLICKED: ARDUINO_BUTTON_CLICKED$1,
@@ -1065,6 +1089,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_ANALOG_READ_TOOLTIP: () => ARDUINO_ANALOG_READ_TOOLTIP,
 		ARDUINO_ANALOG_WRITE: () => ARDUINO_ANALOG_WRITE,
 		ARDUINO_ANALOG_WRITE_TOOLTIP: () => ARDUINO_ANALOG_WRITE_TOOLTIP,
+		ARDUINO_BUILTIN_LED: () => ARDUINO_BUILTIN_LED,
+		ARDUINO_BUILTIN_LED_TOOLTIP: () => ARDUINO_BUILTIN_LED_TOOLTIP,
 		ARDUINO_BUTTON: () => ARDUINO_BUTTON,
 		ARDUINO_BUTTON_CLICKED: () => ARDUINO_BUTTON_CLICKED,
 		ARDUINO_BUTTON_DOWN: () => ARDUINO_BUTTON_DOWN,
@@ -1075,6 +1101,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_DIGITAL_WRITE: () => ARDUINO_DIGITAL_WRITE,
 		ARDUINO_DIGITAL_WRITE_TOOLTIP: () => ARDUINO_DIGITAL_WRITE_TOOLTIP,
 		ARDUINO_HIGH: () => ARDUINO_HIGH,
+		ARDUINO_LED_OFF: () => ARDUINO_LED_OFF,
+		ARDUINO_LED_ON: () => "亮",
 		ARDUINO_LOW: () => ARDUINO_LOW,
 		ARDUINO_MAP: () => ARDUINO_MAP,
 		ARDUINO_MAP_TOOLTIP: () => ARDUINO_MAP_TOOLTIP,
@@ -1086,9 +1114,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_MOTOR_RUN: () => ARDUINO_MOTOR_RUN,
 		ARDUINO_MOTOR_RUN_TOOLTIP: () => ARDUINO_MOTOR_RUN_TOOLTIP,
 		ARDUINO_MOTOR_SETUP: () => ARDUINO_MOTOR_SETUP,
-		ARDUINO_MOTOR_SETUP_PINS: () => ARDUINO_MOTOR_SETUP_PINS,
 		ARDUINO_MOTOR_SETUP_PWM: () => ARDUINO_MOTOR_SETUP_PWM,
-		ARDUINO_MOTOR_SETUP_PWM_PINS: () => ARDUINO_MOTOR_SETUP_PWM_PINS,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP: () => ARDUINO_MOTOR_SETUP_PWM_TOOLTIP,
 		ARDUINO_MOTOR_SETUP_TOOLTIP: () => ARDUINO_MOTOR_SETUP_TOOLTIP,
 		ARDUINO_MOTOR_STOP: () => ARDUINO_MOTOR_STOP,
@@ -1112,7 +1138,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_TONE_NAME: () => ARDUINO_TONE_NAME,
 		ARDUINO_TONE_TOOLTIP: () => ARDUINO_TONE_TOOLTIP,
 		ARDUINO_ULTRASONIC: () => ARDUINO_ULTRASONIC,
-		ARDUINO_ULTRASONIC_PINS: () => ARDUINO_ULTRASONIC_PINS,
 		ARDUINO_ULTRASONIC_TOOLTIP: () => ARDUINO_ULTRASONIC_TOOLTIP,
 		CAT_ARDUINO_MOTORS: () => CAT_ARDUINO_MOTORS,
 		CAT_ARDUINO_PINS: () => CAT_ARDUINO_PINS,
@@ -1122,6 +1147,9 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	});
 	var CAT_ARDUINO_PINS = "腳位";
 	var CAT_ARDUINO_SOUND = "聲音";
+	var ARDUINO_BUILTIN_LED = "內建 LED %1";
+	var ARDUINO_LED_OFF = "熄滅";
+	var ARDUINO_BUILTIN_LED_TOOLTIP = "開發板上的 LED（標示 L，接在 D13）亮或熄滅：digitalWrite(LED_BUILTIN, HIGH／LOW)。與「數位輸出 腳位 D13 (LED)」相同";
 	var ARDUINO_PIN_MODE = "腳位 %1 設為 %2";
 	var ARDUINO_MODE_OUTPUT = "輸出";
 	var ARDUINO_MODE_INPUT = "輸入";
@@ -1150,11 +1178,9 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_SERVO_WRITE = "伺服馬達 腳位 %1 轉到 %2 度";
 	var ARDUINO_SERVO_WRITE_TOOLTIP = "伺服馬達（Servo 函式庫）：轉到 0～180 度。訊號線接腳位，電源線接 5V 與 GND。使用伺服馬達時，D9、D10 不能再用 PWM 輸出（Uno 的 Servo 函式庫佔用 Timer1）";
 	var ARDUINO_SERVO = "伺服馬達";
-	var ARDUINO_MOTOR_SETUP = "設定直流馬達 %1 L298N";
-	var ARDUINO_MOTOR_SETUP_PINS = "IN1 %1 IN2 %2 EN %3";
+	var ARDUINO_MOTOR_SETUP = "設定直流馬達 %1 L298N IN1 %2 IN2 %3 EN %4";
 	var ARDUINO_MOTOR_SETUP_TOOLTIP = "適用 L298N、L293D、TB6612 等以 IN1、IN2 控制方向、EN 以 PWM 控制速度的驅動板。直流馬達要接驅動板，Uno 的腳位不能直接推動馬達。EN 接 ~ 開頭的腳位（L298N 的 EN 跳線帽要拔掉）；TB6612 的 STBY 接 5V。放在「當程式開始時」底下";
-	var ARDUINO_MOTOR_SETUP_PWM = "設定直流馬達 %1 L9110S";
-	var ARDUINO_MOTOR_SETUP_PWM_PINS = "A %1 B %2";
+	var ARDUINO_MOTOR_SETUP_PWM = "設定直流馬達 %1 L9110S A %2 B %3";
 	var ARDUINO_MOTOR_SETUP_PWM_TOOLTIP = "適用 L9110S、DRV8833 等兩個輸入都以 PWM 同時控制方向與速度的驅動板。直流馬達要接驅動板，Uno 的腳位不能直接推動馬達。A、B 都接 ~ 開頭（PWM）的腳位。放在「當程式開始時」底下";
 	var ARDUINO_MOTOR_RUN = "直流馬達 %1 速度 %2";
 	var ARDUINO_MOTOR_RUN_TOOLTIP = "速度 -255～255：正數正轉、負數反轉、0 停止。要先用「設定直流馬達」設定腳位";
@@ -1163,8 +1189,7 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var ARDUINO_DC_MOTOR = "直流馬達";
 	var ARDUINO_PWM = "PWM 輸出";
 	var ARDUINO_TONE_NAME = "聲音（tone）";
-	var ARDUINO_ULTRASONIC = "超音波距離（公分）";
-	var ARDUINO_ULTRASONIC_PINS = "Trig %1 Echo %2";
+	var ARDUINO_ULTRASONIC = "超音波距離（公分）Trig %1 Echo %2";
 	var ARDUINO_ULTRASONIC_TOOLTIP = "超音波感測器（HC-SR04）量到的距離，單位公分；超出範圍（約 2～400 公分）或沒有接好時為 -1。VCC 接 5V、GND 接 GND";
 	var ARDUINO_BUTTON = "按鈕 %1 %2";
 	var ARDUINO_BUTTON_CLICKED = "被按了一下";
@@ -1180,6 +1205,10 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 	var zh_hant_default = {
 		CAT_ARDUINO_PINS,
 		CAT_ARDUINO_SOUND,
+		ARDUINO_BUILTIN_LED,
+		ARDUINO_LED_ON: "亮",
+		ARDUINO_LED_OFF,
+		ARDUINO_BUILTIN_LED_TOOLTIP,
 		ARDUINO_PIN_MODE,
 		ARDUINO_MODE_OUTPUT,
 		ARDUINO_MODE_INPUT,
@@ -1209,10 +1238,8 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_SERVO_WRITE_TOOLTIP,
 		ARDUINO_SERVO,
 		ARDUINO_MOTOR_SETUP,
-		ARDUINO_MOTOR_SETUP_PINS,
 		ARDUINO_MOTOR_SETUP_TOOLTIP,
 		ARDUINO_MOTOR_SETUP_PWM,
-		ARDUINO_MOTOR_SETUP_PWM_PINS,
 		ARDUINO_MOTOR_SETUP_PWM_TOOLTIP,
 		ARDUINO_MOTOR_RUN,
 		ARDUINO_MOTOR_RUN_TOOLTIP,
@@ -1222,7 +1249,6 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 		ARDUINO_PWM,
 		ARDUINO_TONE_NAME,
 		ARDUINO_ULTRASONIC,
-		ARDUINO_ULTRASONIC_PINS,
 		ARDUINO_ULTRASONIC_TOOLTIP,
 		ARDUINO_BUTTON,
 		ARDUINO_BUTTON_CLICKED,
@@ -1245,6 +1271,15 @@ unsigned long buttonChangedAt[NUM_DIGITAL_PINS];`;
 			"color": "#00979D",
 			"order": 10,
 			"contents": [
+				{
+					"kind": "block",
+					"type": "arduino_builtin_led",
+					"fields": { "STATE": "HIGH" }
+				},
+				{
+					"kind": "sep",
+					"gap": "24"
+				},
 				{
 					"kind": "block",
 					"type": "arduino_pin_mode",

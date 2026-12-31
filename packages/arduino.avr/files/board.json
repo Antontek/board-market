@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "arduino.avr",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "app": ">=1.6.0",
   "author": "O Bricks",
   "name": "Arduino",
