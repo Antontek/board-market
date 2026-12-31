@@ -96,9 +96,13 @@ export async function tagCommit(repo, tag) {
 }
 
 /** 下載 Release 的檔案（file: 網址為本機測試）→ Buffer */
-export async function download(url, { maxBytes = 64 * 1024 * 1024 } = {}) {
+export async function download(url, { maxBytes = 64 * 1024 * 1024, timeout = TIMEOUT * 2 } = {}) {
+  if (FAKE && url.startsWith('https://github.com/')) {
+    const [, repo, name] = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\/download\/[^/]+\/([^/]+)$/.exec(url)
+    return readFile(join(FAKE, 'repos', repo, name))
+  }
   if (url.startsWith('file:')) return readFile(fileURLToPath(url))
-  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT * 2) })
+  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(timeout) })
   if (!res.ok) throw new Error(`下載失敗：HTTP ${res.status}`)
   const length = Number(res.headers.get('content-length') ?? 0)
   if (length > maxBytes) throw new Error(`檔案太大（${length} bytes）`)

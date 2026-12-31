@@ -56,10 +56,11 @@ PR 的「Checks」會檢查格式；repo 已有 Release 時，也會一併檢查
    ```bash
    npm run pack -- <套件資料夾>
    ```
-   產生 `dist/<套件 id>-<版本>.zip`（打包前會先執行 `npm run check`）。
+   產生 `dist/<套件 id>-<版本>.zip`；有編譯工具包的套件為 `dist/<套件 id>-<版本>-toolbox.zip`（打包前會先執行 `npm run check`）。
 2. 在自己的 repo 建立 GitHub Release：
    - tag 寫成 `v<版本>`（例如 `v1.0.1`），須與 `board.json` 的 `version` 相同。
    - 附加上一步產生的 zip，**檔名不可修改**。
+   - 編譯工具包有新版本時，一併附加（見下方「編譯工具包」）。
    - 說明欄寫這一版的更新內容，會顯示在網站的開發板管理（見下方「更新內容的寫法」）。
    - 不要勾選「Set as a pre-release」，也不要存成草稿（預先發布版與草稿不會上架）。
 3. 一小時內會自動檢查。通過後開立審核 PR，可在本 repo 的 Pull requests 查看；合併後網站幾分鐘內提供新版本。
@@ -83,6 +84,15 @@ Release 說明中以 `- ` 開頭的每一行為一個項目：
 ## en
 - Added ultrasonic sensor blocks
 ```
+
+### 編譯工具包
+
+C++ 等需要在電腦上編譯的套件，可附各作業系統的編譯工具包（Board Kit 的 `npm run pack:tools` 產生 `<套件 id>-<系統>-arduino-cli-<工具包版本>.zip`）：
+
+- 工具包附加在登記的 repo 的 Release，網址須與 `toolchain.json` 的 `release` 相同。開立審核 PR 前會下載並比對 sha256；尚未上傳或檔案不符時，每小時重試。
+- 工具包沒有變更時，新的 Release 不需再附加；內容有變更時須遞增工具包的版本。
+- 工具包留在廠商的 Release，不會複製到開發板商店。**仍在使用的工具包所在的 Release 不可刪除**，否則新的使用者無法安裝。
+- `board.json` 的 `app` 須為 `">=1.7.0"` 以上。
 
 ### 規則
 
@@ -112,6 +122,7 @@ Release 說明中以 `- ` 開頭的每一行為一個項目：
 審核 PR 的說明列出：來源 Release 與原始碼差異的連結、需要的平台版本、開發板（新增、移除）、更新內容、檔案變動，以及 `board.js` 中需要留意的寫法（網路連線、動態執行程式、瀏覽器儲存等，並標出比上一版增加的項目與新出現的網址）。
 
 - 「Files changed」的 `packages/<套件 id>/files/` 是 Release 的 zip 解開後的內容，網站實際執行的是其中的 `board.js`。檔案太大時 GitHub 不顯示差異，可在本機查看（指令寫在 PR 說明中）。
+- 有編譯工具包時，說明列出每個系統的檔案、核心與函式庫。桌面版會在使用者的電腦上執行這些程式，請確認來源；函式庫須同時安裝於編譯伺服器，網頁版才能使用。
 - 核准：Merge。拒絕：留言說明原因後 Close。
 - 請只合併由流程開立的審核 PR（分支 `release/<套件 id>-<版本>`）。
 
@@ -146,6 +157,7 @@ node scripts/sync-platform.mjs <obricks-kits 資料夾>
 | `scripts/build-index.mjs` | 產生 index 分支 |
 | `scripts/check-registry.mjs` | 檢查登記 PR |
 | `scripts/check-zip.mjs` | 檢查套件的 zip（也可單獨執行） |
+| `scripts/check-tools.mjs` | 檢查編譯工具包 |
 | `scripts/review.mjs`、`scan.mjs` | 審核 PR 的說明、`board.js` 的寫法掃描 |
 | `scripts/github.mjs` | GitHub API；設定 `BOARD_MARKET_FAKE_GITHUB=<資料夾>` 時改讀本機資料夾（測試用） |
 | `scripts/zip.mjs`、`lib.mjs` | 讀取 zip、共用定義 |

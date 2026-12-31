@@ -8,10 +8,12 @@
 //   - zip 可正確解開；檔案只能是 npm run pack 產生的種類（board.json、board.js、README、圖示、縮圖、samples/*.obk）
 //   - board.json：format、id（廠商.產品線）、version、app、author、name、boards（開發板 id 為 廠商.開發板）、samples、thumbnail
 //   - 指定 --id、--version 時，須與 board.json 相同（登記的 id、Release 的 tag）
+//   - 編譯工具包（選用）：board.json 的 toolchain 的版本、網址、檔名、sha256（工具包本身於開立審核 PR 前下載檢查，見 check-tools.mjs）
 //   - board.js：為 npm run pack 產生的格式；平台功能只能使用開放的路徑（tools/platform.json 的 allowed）；不可 import 其他檔案或網址
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
+import { toolchainProblems } from './check-tools.mjs'
 import { ID, kb, option, rangeProblem, readPlatform, satisfies, vendorOf, VERSION } from './lib.mjs'
 import { readZip } from './zip.mjs'
 
@@ -36,9 +38,9 @@ const isText = value =>
 /**
  * 檢查套件的 zip。
  * 回傳 { ok, problems, warnings, manifest, files, size, sha256 }：problems 為不能上架的問題，warnings 為提醒。
- * expect：{ id, version }（選用）；platform：tools/platform.json 的內容
+ * expect：{ id, version, repo }（選用；repo 為登記的 repo，編譯工具包須在同一個 repo）；platform：tools/platform.json 的內容
  */
-export function checkPackage(bytes, { id, version, platform } = {}) {
+export function checkPackage(bytes, { id, version, repo, platform } = {}) {
   const buf = Buffer.from(bytes)
   const problems = []
   const warnings = []
@@ -95,6 +97,8 @@ export function checkPackage(bytes, { id, version, platform } = {}) {
   if (!isText(m?.name)) problems.push('board.json 沒有 name（產品線名稱）：請以最新的 Board Kit 打包')
   if (id && m?.id !== id) problems.push(`board.json 的 id 是 ${m?.id}，登記的是 ${id}`)
   if (version && m?.version !== version) problems.push(`board.json 的 version 是 ${m?.version}，Release 的版本是 ${version}`)
+
+  if (m && !range) problems.push(...toolchainProblems(m, { repo, history: platform?.history }))
 
   if (!Array.isArray(m?.boards) || !m.boards.length) problems.push('board.json 沒有列出開發板（boards）')
   else {

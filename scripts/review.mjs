@@ -35,7 +35,7 @@ export function reviewBody({ pkg, release, next, prev, firstOfVendor }) {
       `| 需要的平台 | ${code(entry.app)} |`,
       `| 來源 | ${source.join('，')} |`,
       `| 原始碼差異 | ${diff}（僅供參考：網站執行的是 zip 內的 board.js） |`,
-      `| 檔案 | ${code(`${m.id}-${entry.version}.zip`)}，${kb(entry.size)}，sha256 ${code(entry.sha256)} |`,
+      `| 檔案 | ${code(next.asset ?? `${m.id}-${entry.version}.zip`)}，${kb(entry.size)}，sha256 ${code(entry.sha256)} |`,
       `| 用到的平台功能 | ${(next.platformPaths ?? []).map(code).join('、') || '—'} |`,
     ].join('\n'),
   )
@@ -49,6 +49,23 @@ export function reviewBody({ pkg, release, next, prev, firstOfVendor }) {
   })
   for (const [id, b] of prevBoards) if (!nextIds.has(id)) rows.push(`| ${textOf(b.name)} | ${code(id)} | | | **移除**（已用這塊開發板的專案將無法開啟） |`)
   out.push(['### 開發板', '| 開發板 | id | 程式語言 | 連線方式 | 變動 |', '| --- | --- | --- | --- | --- |', ...rows].join('\n'))
+
+  // ── 編譯工具包 ──
+  if (next.tools?.length) {
+    const before = prev.manifest?.toolchain?.version
+    const libraries = [...new Set(next.tools.flatMap(t => t.libraries))]
+    out.push(
+      [
+        `### 編譯工具包 ${before && before !== m.toolchain.version ? `${before} → ` : ''}${m.toolchain.version}`,
+        '桌面版會在使用者的電腦上執行其中的程式。工具包留在廠商的 Release，已下載並比對 sha256。',
+        '',
+        '| 系統 | 檔案 | 大小 | sha256 | 核心 | 狀態 |',
+        '| --- | --- | --- | --- | --- | --- |',
+        ...next.tools.map(t => `| ${t.host} | [${t.url.split('/').pop()}](${t.url}) | ${kb(t.size)} | ${code(t.sha256)} | ${t.cores.map(code).join('、') || '—'} | ${t.reused ? '與目前上架的相同' : '**新的檔案**'} |`),
+        ...(libraries.length ? ['', `函式庫：${libraries.map(code).join('、')}。網頁版要能使用，編譯伺服器須安裝相同的函式庫，請確認。`] : []),
+      ].join('\n'),
+    )
+  } else if (prev.manifest?.toolchain) out.push('### 編譯工具包\n**移除**：這一版不再附編譯工具包，桌面版將刪除已安裝的工具。')
 
   // ── 更新內容 ──
   const notes = entry.notes

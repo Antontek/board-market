@@ -3,7 +3,8 @@
 //
 // 對 registry.json 的每個套件（disabled 的略過）：
 //   1. 讀取 repo 的 Release（不含草稿、預先發布），找出比已核准的最新版還新的版本，由新到舊逐一處理
-//   2. 下載 Release 附加的 <id>-<版本>.zip，以 check-zip.mjs 檢查
+//   2. 下載 Release 附加的 <id>-<版本>-toolbox.zip 或 <id>-<版本>.zip，以 check-zip.mjs 檢查
+//      有編譯工具包（board.json 的 toolchain）時，另下載工具包比對 sha256（check-tools.mjs）
 //   3. 通過：建立分支 release/<id>-<版本>，內容為 packages/<id>/files/（zip 解開後的內容）與 versions.json（加入這一版），
 //      開立合併到 main 的 PR，等待維護者審核；同一套件已有較舊版本的審核 PR 時，將其關閉並改審新版本
 //   4. 未通過：記錄在 status 分支（state.json、logs/<id>.txt）；同一個 Release 檔案不重複檢查，廠商修正後須重新上傳檔案或發布新版本
@@ -17,11 +18,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
 import { checkPackage } from './check-zip.mjs'
+import { checkToolPackages } from './check-tools.mjs'
 import { closePull, createPull, download, openReviewPulls, pullsOf, listReleases, tagCommit } from './github.mjs'
 import {
-  assetName,
+  assetNames,
   branchName,
   compareVersions,
+  findAsset,
   firstLine,
   option,
   readJson,
@@ -112,7 +115,7 @@ async function proposePackage({ id, repo }) {
     const branch = branchName(id, r.version)
     const waiting = pending.find(p => p.branch === branch)
     if (waiting) return note(id, `${r.version} 檢查通過，等待審核：${waiting.url}`)
-    const asset = r.assets.find(a => a.name === assetName(id, r.version))
+    const asset = findAsset(r, id, r.version)
     const key = asset ? `${asset.id}:${asset.updatedAt}` : 'none'
     if (state.failed[id]?.[r.tag] === key || state.superseded[branch]) continue
     const past = await pullsOf(branch)
@@ -126,7 +129,7 @@ async function proposePackage({ id, repo }) {
       ;(state.failed[id] ??= {})[r.tag] = key
     }
     if (!asset) {
-      fail(`Release 沒有附加 ${assetName(id, r.version)}（Board Kit 的 npm run pack 產生的檔案）`)
+      fail(`Release 沒有附加 ${assetNames(id, r.version).join(' 或 ')}（Board Kit 的 npm run pack 產生的檔案）`)
       continue
     }
     let bytes
@@ -136,11 +139,21 @@ async function proposePackage({ id, repo }) {
       // 下載失敗可能是暫時的：不記錄為未通過，下次再試
       return note(id, `✗ ${r.tag} 的 ${asset.name} 下載失敗，稍後重試：${firstLine(e)}`)
     }
-    const check = checkPackage(bytes, { id, version: r.version, platform })
+    const check = checkPackage(bytes, { id, version: r.version, repo, platform })
     if (!check.ok) {
       fail(`檢查沒有通過：\n${check.problems.map(p => `  - ${p}`).join('\n')}`)
       continue
     }
+
+    const prevFiles = await readFolder(join(ROOT, 'packages', id, 'files'))
+    const prevManifest = prevFiles['board.json'] ? JSON.parse(prevFiles['board.json'].toString('utf8')) : null
+    const tools = await checkToolPackages(check.manifest.toolchain, prevManifest?.toolchain)
+    if (tools.problems.length) {
+      fail(`編譯工具包沒有通過：\n${tools.problems.map(p => `  - ${p}`).join('\n')}`)
+      continue
+    }
+    // 工具包可能尚未上傳完成：不記錄為未通過，下次再檢查
+    if (tools.retry.length) return note(id, `✗ ${r.tag} 的編譯工具包，稍後重試：\n${tools.retry.map(p => `  - ${p}`).join('\n')}`)
 
     // ── 開立審核 PR ──
     const entry = {
@@ -155,17 +168,16 @@ async function proposePackage({ id, repo }) {
       sha256: check.sha256,
       ...releaseNotes(r.body),
     }
-    const prevFiles = await readFolder(join(ROOT, 'packages', id, 'files'))
     const prev = {
       entry: approved[0] ?? null,
       files: prevFiles,
-      manifest: prevFiles['board.json'] ? JSON.parse(prevFiles['board.json'].toString('utf8')) : null,
+      manifest: prevManifest,
     }
     await writeBranch(branch, id, check.files, [entry, ...approved])
     const body = reviewBody({
       pkg: { id, repo },
       release: r,
-      next: { entry, manifest: check.manifest, files: check.files, warnings: check.warnings, platformPaths: check.platformPaths },
+      next: { entry, manifest: check.manifest, files: check.files, warnings: check.warnings, platformPaths: check.platformPaths, asset: asset.name, tools: tools.tools },
       prev,
       firstOfVendor: !listed.has(vendorOf(id)),
     })

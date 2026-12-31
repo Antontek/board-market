@@ -10,7 +10,7 @@ import { appendFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { checkPackage } from './check-zip.mjs'
 import { download, listReleases } from './github.mjs'
-import { assetName, checkRegistry, compareVersions, firstLine, option, readPlatform, readRegistry, ROOT, TAG } from './lib.mjs'
+import { assetNames, checkRegistry, compareVersions, findAsset, firstLine, option, readPlatform, readRegistry, ROOT, TAG } from './lib.mjs'
 
 const run = promisify(execFile)
 const BASE = option('--base-ref')
@@ -64,13 +64,13 @@ for (const pkg of registry.packages) {
       continue
     }
     const version = TAG.exec(release.tag)[1]
-    const asset = release.assets.find(a => a.name === assetName(pkg.id, version))
+    const asset = findAsset(release, pkg.id, version)
     if (!asset) {
-      failures.push(`${pkg.id}：Release ${release.tag} 沒有附加 ${assetName(pkg.id, version)}`)
-      say(`  - ✗ Release ${release.tag} 沒有附加 ${assetName(pkg.id, version)}（Board Kit 的 npm run pack 產生的檔案）`)
+      failures.push(`${pkg.id}：Release ${release.tag} 沒有附加 ${assetNames(pkg.id, version).join(' 或 ')}`)
+      say(`  - ✗ Release ${release.tag} 沒有附加 ${assetNames(pkg.id, version).join(' 或 ')}（Board Kit 的 npm run pack 產生的檔案）`)
       continue
     }
-    const r = checkPackage(await download(asset.url), { id: pkg.id, version, platform })
+    const r = checkPackage(await download(asset.url), { id: pkg.id, version, repo: pkg.repo, platform })
     if (r.ok) say(`  - ✓ Release ${release.tag} 的 ${asset.name} 檢查通過`)
     else {
       failures.push(`${pkg.id}：Release ${release.tag} 未通過檢查`)

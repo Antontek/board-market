@@ -21,7 +21,9 @@ const REPO = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/
 export const vendorOf = id => String(id).split('.')[0]
 export const ownerOf = repo => String(repo).split('/')[0]
 export const sameName = (a, b) => String(a).toLowerCase() === String(b).toLowerCase()
-export const assetName = (id, version) => `${id}-${version}.zip` // Board Kit 的 npm run pack 產生的檔名
+// Board Kit 的 npm run pack 產生的檔名；有編譯工具包的套件為 -toolbox.zip
+export const assetNames = (id, version) => [`${id}-${version}-toolbox.zip`, `${id}-${version}.zip`]
+export const findAsset = (release, id, version) => assetNames(id, version).map(n => release.assets.find(a => a.name === n)).find(Boolean)
 export const branchName = (id, version) => `release/${id}-${version}` // 審核 PR 的分支
 
 // ── 版本（規則與網站 src/lib/market/version.js 相同）──
