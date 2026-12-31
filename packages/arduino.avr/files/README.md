@@ -32,6 +32,7 @@ O Bricks 網站的開發板套件：Arduino AVR 系列的開發板，以積木�
 
 | 分類 | 積木 | 產生的程式 |
 |---|---|---|
+| 腳位 | 內建 LED 亮／熄滅 | `digitalWrite(LED_BUILTIN, HIGH / LOW);`（板上標示 L 的 LED，即 D13；未以「腳位 設為」設定 D13 時，於 `setup()` 開頭加上 `pinMode(LED_BUILTIN, OUTPUT);`） |
 | 腳位 | 腳位 設為 輸出／輸入／輸入（內建上拉電阻） | `pinMode(腳位, OUTPUT / INPUT / INPUT_PULLUP);` |
 | 腳位 | 數位輸出 腳位 設為 高／低 | `digitalWrite(腳位, HIGH / LOW);`（未以「腳位 設為」設定的腳位，於 `setup()` 開頭加上 `pinMode(腳位, OUTPUT);`） |
 | 腳位 | 讀取數位 腳位 | `digitalRead(腳位)` |
