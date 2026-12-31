@@ -1,12 +1,23 @@
 {
   "format": 1,
   "id": "arduino.avr",
-  "version": "1.0.1",
-  "app": ">=1.6.0",
+  "version": "1.1.0",
+  "app": ">=1.7.0",
   "author": "O Bricks",
   "name": "Arduino",
   "samples": 10,
   "thumbnail": "thumbnail.jpg",
+  "toolchain": {
+    "id": "arduino-cli",
+    "version": "1.0.0",
+    "packages": {
+      "mac-arm64": {
+        "url": "https://github.com/Antontek/board-arduino/releases/download/v1.1.0/arduino.avr-mac-arm64-arduino-cli-1.0.0.zip",
+        "size": 95435122,
+        "sha256": "95bc9de7766752de6dc7fe8adb3d9fd09dd0af3a1e522a1cfd3ab1c18b8b2611"
+      }
+    }
+  },
   "boards": [
     {
       "id": "arduino.uno",
