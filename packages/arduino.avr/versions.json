@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.1.0",
+    "app": ">=1.7.0",
+    "repo": "Antontek/board-arduino",
+    "tag": "v1.1.0",
+    "commit": "4d56936df0186d5b10141ba67707a03f72cd303e",
+    "release": "https://github.com/Antontek/board-arduino/releases/tag/v1.1.0",
+    "asset": "https://github.com/Antontek/board-arduino/releases/download/v1.1.0/arduino.avr-1.1.0-toolbox.zip",
+    "size": 265107,
+    "sha256": "5188adad484f0ff9ba2c319b978a6cedced1f94123e6e31ea1a3028158b2aad7",
+    "notes": [
+      "桌面版可以在電腦上直接編譯，不需要編譯伺服器（目前支援 Apple 晶片的 Mac）"
+    ]
+  },
+  {
     "version": "1.0.1",
     "app": ">=1.6.0",
     "repo": "Antontek/board-arduino",

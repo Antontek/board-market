@@ -8,17 +8,18 @@ O Bricks 網站的開發板套件：Arduino AVR 系列的開發板，以積木�
 
 產生的程式與 Arduino IDE 的草稿碼（sketch）相同，可直接貼到 Arduino IDE 編譯、上傳。
 
-網站的「執行」「下載」將程式碼送至編譯伺服器（Arduino 官方的 arduino-cli）編譯為 Intel HEX，再透過 USB（Web Serial，電腦版 Chrome、Edge）以 Uno 的開機程式（Optiboot，STK500 第 1 版）寫入，寫入後隨即執行，並顯示序列埠的輸出（「輸出到主控台」）。編譯伺服器的網址由網站設定；未設定時「執行」會顯示沒有可以用的編譯器。開發板設定（`targets.cpp`）：
+「執行」「下載」以 Arduino 官方的 arduino-cli 將程式碼編譯為 Intel HEX：桌面版使用本套件的編譯工具包在電腦上編譯（目前支援 Apple 晶片的 Mac，需要 Rosetta），網頁版送至編譯伺服器。之後透過 USB（桌面版，或電腦版 Chrome、Edge 的 Web Serial）以 Uno 的開機程式（Optiboot，STK500 第 1 版）寫入，寫入後隨即執行，並顯示序列埠的輸出（「輸出到主控台」）。編譯伺服器的網址由網站設定；未設定時「執行」會顯示沒有可以用的編譯器。開發板設定（`targets.cpp`）：
 
 | 欄位 | 值 | 說明 |
 |---|---|---|
 | `protocol` | `arduino` | 平台的 Arduino 協定：序列埠輸出入、編譯後寫入 |
-| `compilers` | `['arduino-server']` | 平台的編譯伺服器 |
-| `fqbn` | `arduino:avr:uno` | Arduino 的開發板識別碼，編譯伺服器據此選擇開發板 |
+| `compilers` | `['arduino-cli', 'arduino-server']` | 依序使用：桌面版的本機編譯、編譯伺服器 |
+| `fqbn` | `arduino:avr:uno` | Arduino 的開發板識別碼，編譯器據此選擇開發板 |
 | `upload` | `{ protocol: 'stk500v1', baudRate: 115200, pageSize: 128, maxSize: 32256, signature: '1e950f' }` | 寫入方式與參數（`arduino:avr` 的 boards.txt 與 ATmega328P 規格） |
 
 ## 內容
 
+- `toolchain/`：編譯工具包（arduino-cli 1.6.0、`arduino:avr` 1.8.8、Servo 1.3.0）。`libraries/` 為函式庫；各系統的工具放在 `mac-arm64/` 等資料夾，不放進 git。工具包有自己的版本，內容變更時才提升
 - `index.js`：開發板設定（`defineBoards`）：腳位（`ports`、`pins`）、序列埠速度 115200
 - `blocks/`：Arduino 積木包（`arduino`）
   - `definitions.json`：積木定義
@@ -98,6 +99,7 @@ Uno 的 Servo 函式庫使用 Timer1，`tone()` 使用 Timer2：使用伺服馬�
 ```
 npm run check -- <此資料夾的路徑>
 npm run pack -- <此資料夾的路徑>
+npm run pack:tools -- <此資料夾的路徑>   # 工具包內容變更時才需要，須在 pack 之前執行
 ```
 
-產生 `dist/arduino.avr-<版本>.zip`。每次發布須遞增 `board.json` 的 `version`。開發板 id 記錄在使用者的專案檔中，發布後不得變更。
+產生 `dist/arduino.avr-<版本>-toolbox.zip`，以及 `dist/arduino.avr-mac-arm64-arduino-cli-<工具包版本>.zip`。每次發布須遞增 `board.json` 的 `version`。開發板 id 記錄在使用者的專案檔中，發布後不得變更。
