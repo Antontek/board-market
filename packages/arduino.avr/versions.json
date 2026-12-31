@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.1.1",
+    "app": ">=1.7.0",
+    "repo": "Antontek/board-arduino",
+    "tag": "v1.1.1",
+    "commit": "711981ef1d8b8e23ccc9ce390c5efd7079302a6a",
+    "release": "https://github.com/Antontek/board-arduino/releases/tag/v1.1.1",
+    "asset": "https://github.com/Antontek/board-arduino/releases/download/v1.1.1/arduino.avr-1.1.1-toolbox.zip",
+    "size": 265202,
+    "sha256": "2ac2b7b6855c0eea7a0646cc3aa9caf7954054d5a36c8de92fabacd0308b239a",
+    "notes": [
+      "桌面版支援在 Windows（64 位元）上直接編譯"
+    ]
+  },
+  {
     "version": "1.1.0",
     "app": ">=1.7.0",
     "repo": "Antontek/board-arduino",

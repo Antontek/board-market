@@ -1,4 +1,4 @@
-// arduino.avr 1.1.0：O Bricks 開發板套件（npm run pack 產生，請勿手動修改）
+// arduino.avr 1.1.1：O Bricks 開發板套件（npm run pack 產生，請勿手動修改）
 // 平台功能於網站載入時以 __platform 傳入：{ '@/…': 模組 }
 export default function (__platform) {
 var __board = (function(__lib_registry_define, __blockly_packs_helpers, __blockly_packs_folder) {
