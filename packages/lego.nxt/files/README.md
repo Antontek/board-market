@@ -6,7 +6,7 @@ O Bricks 網站的開發板套件：LEGO MINDSTORMS NXT（原廠韌體，NXC）�
 |---|---|---|
 | LEGO MINDSTORMS NXT | `lego.nxt` | NXC（開發中） |
 
-程式碼類型 `nxt-nxc`、NXC 產生器、編譯器 `nbc`（瀏覽器內的 NBC，`nbc.wasm` 6.5 MB）、協定 `nxt`（藍牙序列埠、USB）與輔助函式庫 `NXTPlusLib.h` 在網站的 `runtimes/nxc`（說明見該資料夾的 README.md）；本套件只包含開發板設定、積木、照片與範例。
+程式碼類型 `nxt-nxc`、NXC 產生器、編譯器 `nbc`（瀏覽器內的 NBC，`nbc.wasm` 6.5 MB）、協定 `nxt`（藍牙序列埠、USB）與輔助函式庫 `NXTPlusLib.h` 在網站的 `runtimes/nxc`（說明見該資料夾的 README.md）；本套件只包含開發板設定、積木、示意圖與範例。
 
 ## 內容
 
@@ -14,7 +14,7 @@ O Bricks 網站的開發板套件：LEGO MINDSTORMS NXT（原廠韌體，NXC）�
 |---|---|
 | `index.js` | 開發板 `lego.nxt`（發布後不得變更）：埠 `ports`、連線方式與說明（`transports`、`serialKind`、`serialNote`、`webusbNote`）、`targets` 加入 NXT 積木包 |
 | `blocks/` | NXT 積木包 `nxt`：定義、積木清單、NXC 寫法（`generator/nxc.js`，亦包含共用積木的 NXC 寫法）、四種語言的文字、圖示（`icons/`，自行繪製的 SVG） |
-| `images/nxt.jpg` | 新建專案卡片上的照片（Wikimedia Commons，ChristianReitter，CC BY-SA 3.0，裁成 640×480；來源寫在 `index.js` 的 `imageCredit`，列在「關於軟體」頁） |
+| `images/nxt.svg` | 開發板管理與新建專案卡片上的示意圖（自行繪製，接頭與按鈕的位置經過簡化；1.0.1 起取代原本的照片） |
 | `samples/` | 範例：走正方形 |
 
 ## 積木
