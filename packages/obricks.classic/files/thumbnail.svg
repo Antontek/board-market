@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-178 0 996 560" font-family="Helvetica, Arial, sans-serif">
+<rect x="-178" width="996" height="560" fill="#f4f6f8"/>
+<rect x="-40" y="28" width="720" height="504" rx="26" fill="#4d5055"/>
+<circle cx="-7.0" cy="64" r="21.6" fill="#e6d3a1"/><circle cx="-7.0" cy="64" r="12.6" fill="#f4f6f8"/>
+<circle cx="647.0" cy="64" r="21.6" fill="#e6d3a1"/><circle cx="647.0" cy="64" r="12.6" fill="#f4f6f8"/>
+<circle cx="-7.0" cy="496" r="21.6" fill="#e6d3a1"/><circle cx="-7.0" cy="496" r="12.6" fill="#f4f6f8"/>
+<circle cx="647.0" cy="496" r="21.6" fill="#e6d3a1"/><circle cx="647.0" cy="496" r="12.6" fill="#f4f6f8"/>
+<rect x="23.0" y="40" width="114" height="57.0" rx="5" fill="#fff"/>
+<rect x="35.0" y="52" width="90" height="24" rx="2" fill="#b9c3d0"/>
+<rect x="44.6" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="65.0" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="85.4" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="105.8" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<text x="80.0" y="133.6" font-size="25" fill="#fff" text-anchor="middle" font-weight="700">P1</text>
+<rect x="183.2" y="40" width="114" height="57.0" rx="5" fill="#fff"/>
+<rect x="195.2" y="52" width="90" height="24" rx="2" fill="#b9c3d0"/>
+<rect x="204.8" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="225.2" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="245.6" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="266.0" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<text x="240.2" y="133.6" font-size="25" fill="#fff" text-anchor="middle" font-weight="700">P2</text>
+<rect x="343.4" y="40" width="114" height="57.0" rx="5" fill="#fff"/>
+<rect x="355.4" y="52" width="90" height="24" rx="2" fill="#b9c3d0"/>
+<rect x="365.0" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="385.4" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="405.8" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="426.2" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<text x="400.4" y="133.6" font-size="25" fill="#fff" text-anchor="middle" font-weight="700">P3</text>
+<rect x="503.6" y="40" width="114" height="57.0" rx="5" fill="#fff"/>
+<rect x="515.6" y="52" width="90" height="24" rx="2" fill="#b9c3d0"/>
+<rect x="525.2" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="545.6" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="566.0" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<rect x="586.4" y="56.8" width="9.6" height="14.4" rx="1" fill="#5b6672"/>
+<text x="560.6" y="133.6" font-size="25" fill="#fff" text-anchor="middle" font-weight="700">P4</text>
+<rect x="8" y="172" width="72" height="48" rx="2" fill="#2f3236"/>
+<rect x="62" y="244" width="42" height="30" rx="2" fill="#2f3236"/>
+<rect x="98" y="178" width="14.4" height="10.8" rx="2" fill="#d9b56c"/>
+<rect x="98" y="202" width="14.4" height="10.8" rx="2" fill="#d9b56c"/>
+<rect x="14" y="247.0" width="14.4" height="10.8" rx="2" fill="#d9b56c"/>
+<rect x="35.6" y="247.0" width="14.4" height="10.8" rx="2" fill="#d9b56c"/>
+<rect x="356" y="460" width="66" height="36" rx="2" fill="#2f3236"/>
+<rect x="128" y="451.0" width="14.4" height="10.8" rx="2" fill="#d9b56c"/>
+<rect x="152" y="451.0" width="14.4" height="10.8" rx="2" fill="#b9f0cf"/>
+<rect x="176" y="451.0" width="14.4" height="10.8" rx="2" fill="#ffad8a"/>
+<rect x="8" y="298" width="66" height="66" rx="7" fill="#b4b8bb"/>
+<circle cx="41.0" cy="331.0" r="22.2" fill="#e8453c"/>
+<rect x="8" y="379.0" width="66" height="66" rx="7" fill="#b4b8bb"/>
+<circle cx="41.0" cy="412.0" r="22.2" fill="#1d1f21"/>
+<rect x="116" y="157.0" width="318" height="276" rx="10" fill="#26282b"/>
+<rect x="131.0" y="172" width="288" height="246" rx="3" fill="#14171a"/>
+<rect x="131.0" y="172" width="288" height="45.0" rx="3" fill="#ff8a78"/>
+<rect x="131.0" y="223.0" width="288" height="39.6" rx="0" fill="#454c56"/>
+<text x="143.0" y="205.6" font-size="30" fill="#17191b" text-anchor="start" font-weight="700">ATK</text>
+<text x="408.8" y="203.8" font-size="22" fill="#17191b" text-anchor="end" font-weight="600">BLE 87%</text>
+<path d="M143.0 232l16 11-16 11z" fill="#fff"/>
+<text x="167.6" y="253.0" font-size="26" fill="#fff" text-anchor="start" font-weight="700">Run program</text>
+<text x="167.6" y="290.8" font-size="26" fill="#fff" text-anchor="start" font-weight="500">Sensors</text>
+<text x="167.6" y="328.6" font-size="26" fill="#fff" text-anchor="start" font-weight="500">Motors</text>
+<text x="167.6" y="366.4" font-size="26" fill="#fff" text-anchor="start" font-weight="500">Bluetooth</text>
+<text x="167.6" y="404.2" font-size="26" fill="#fff" text-anchor="start" font-weight="500">Settings</text>
+<rect x="455.0" y="157.0" width="192" height="276" rx="8" fill="#45a066"/>
+<rect x="461.0" y="169.6" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="169.6" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="193.0" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="193.0" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="216.4" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="216.4" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="239.8" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="239.8" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="263.2" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="263.2" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="286.6" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="286.6" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="310.0" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="310.0" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="333.4" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="333.4" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="356.8" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="356.8" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="380.2" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="380.2" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="461.0" y="403.6" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="626.6" y="403.6" width="14.4" height="14.4" rx="7" fill="#e9c46a"/>
+<rect x="491.0" y="175.0" width="120" height="84" rx="5" fill="#d3d8dd"/>
+<rect x="506" y="190" width="90" height="54" rx="3" fill="#bcc3ca"/>
+<rect x="515.0" y="289.0" width="72" height="66" rx="4" fill="#26282b"/>
+<rect x="509.0" y="394" width="84" height="48" rx="6" fill="#d3d8dd"/>
+<rect x="236" y="490" width="84" height="42" rx="6" fill="#d3d8dd"/>
+<rect x="254" y="504.4" width="48" height="13.2" rx="6" fill="#3a3a3c"/>
+<text x="29.0" y="509.8" font-size="30" fill="#fff" text-anchor="start" font-weight="700">ATK-RC1</text>
+<text x="611.0" y="509.8" font-size="30" fill="#fff" text-anchor="end" font-weight="600">antontek</text>
+</svg>
