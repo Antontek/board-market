@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "lego.nxt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "app": ">=1.4.0",
   "author": "O Bricks",
   "name": "LEGO NXT",
   "samples": 1,
-  "thumbnail": "thumbnail.jpg",
+  "thumbnail": "thumbnail.svg",
   "boards": [
     {
       "id": "lego.nxt",
