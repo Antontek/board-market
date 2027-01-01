@@ -46,7 +46,7 @@ LEGO Education SPIKE Prime 主機的積木與板子設定，由廠商提供。�
 ## 維護注意事項
 
 - **不可變更的識別名稱**：板子 `id`（`lego.spike`）、積木 `type`（`mybot_` 開頭）、下拉選單的值（例如 `Color.RED`、`True`）與設定值的鍵皆記錄在使用者的專案檔中，變更後既有專案將無法正確開啟。顯示文字可隨時修改。
-- **板子照片**：`images/spike.jpg`（Wikimedia Commons，Stilfehler，CC BY-SA 4.0，640×480，SPIKE Prime 主機裝在機器人上）。來源寫在 `index.js` 的 `imageCredit`，列在「關於軟體」頁；更換照片時須一併更新。
+- **開發板圖片**：`images/spike.svg`（自行繪製的示意圖，接頭與按鈕的位置經過簡化；1.0.2 起取代原本的照片）。
 - **範例**：目前未提供。加入時建立 `samples/`（`.obk` 與清單 `index.js`），並在 `index.js` 的 `samples` 登記。
 
 ## 檢查與打包

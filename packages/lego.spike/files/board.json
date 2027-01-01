@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "lego.spike",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "app": ">=1.4.0",
   "author": "O Bricks",
   "name": "LEGO SPIKE",
   "samples": 0,
-  "thumbnail": "thumbnail.jpg",
+  "thumbnail": "thumbnail.svg",
   "boards": [
     {
       "id": "lego.spike",
