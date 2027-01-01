@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.0.1",
+    "app": ">=1.6.0",
+    "repo": "Antontek/board-obricks",
+    "tag": "v2.0.1",
+    "commit": "8ada3de55e0f00ab9956d569e00abd2b150a95bd",
+    "release": "https://github.com/Antontek/board-obricks/releases/tag/v2.0.1",
+    "asset": "https://github.com/Antontek/board-obricks/releases/download/v2.0.1/obricks.classic-2.0.1.zip",
+    "size": 215105,
+    "sha256": "487193bda69e48680a4ede679d8373afbf248c503c705ea9e8961189586e5043",
+    "notes": [
+      "開發板圖片改為 ATK 示意圖"
+    ]
+  },
+  {
     "version": "2.0.0",
     "app": ">=1.6.0",
     "repo": "Antontek/board-obricks",

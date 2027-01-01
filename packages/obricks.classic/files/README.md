@@ -6,7 +6,7 @@ O Bricks 網站的開發板套件：使用 O Bricks 韌體（調整過的 MicroP
 |---|---|---|
 | ATK | `obricks.atk` | MicroPython、C++（開發中） |
 
-2.0.0（2026-12-30）起只有 ATK 一塊開發板（`obricks.atk`），由原本的 RP2350 移入，沿用其設定與照片。原本的 RP2040（`obricks.rp2040`）、RP2350（`obricks.rp2350`）改由 Raspberry Pi 的套件提供（`raspberrypi.rp2040`、`raspberrypi.rp2350`），ESP32（`obricks.esp32`）改由 Espressif 的套件提供（`espressif.esp32`），皆使用官方 MicroPython 韌體；以舊 id 建立的專案需在網站改選開發板。
+2.0.0（2026-12-30）起只有 ATK 一塊開發板（`obricks.atk`），由原本的 RP2350 移入，沿用其設定。原本的 RP2040（`obricks.rp2040`）、RP2350（`obricks.rp2350`）改由 Raspberry Pi 的套件提供（`raspberrypi.rp2040`、`raspberrypi.rp2350`），ESP32（`obricks.esp32`）改由 Espressif 的套件提供（`espressif.esp32`），皆使用官方 MicroPython 韌體；以舊 id 建立的專案需在網站改選開發板。
 
 ## 內容
 
@@ -17,7 +17,7 @@ O Bricks 網站的開發板套件：使用 O Bricks 韌體（調整過的 MicroP
 - `samples/`：範例
 - `docs/`：說明（Help）的快速參考
 - `stubs/`：程式碼編輯器的智慧提示；`rp2350.json` 由網站專案的 `npm run build:stubs` 依 `firmware/rp2350.jsonl` 產生
-- `images/`：開發板照片（暫時沿用 RP2350 的照片，ATK 的照片提供後替換）
+- `images/`：開發板的示意圖（`atk.svg`，依 ATK-RC1 設計稿的配置自行繪製；2.0.1 起取代原本沿用的 RP2350 照片）
 
 ## 打包
 
