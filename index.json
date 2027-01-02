@@ -1,0 +1,345 @@
+{
+  "format": 1,
+  "updatedAt": "2027-01-02T12:29:48.092Z",
+  "packages": [
+    {
+      "id": "obricks.classic",
+      "name": "O Bricks",
+      "author": "O Bricks",
+      "image": "packages/obricks.classic/obricks.classic-2.1.0.thumbnail.svg",
+      "samples": 8,
+      "boards": [
+        {
+          "id": "obricks.atk",
+          "name": "ATK",
+          "desc": {
+            "zh-hant": "O Bricks 機器人開發板（O Bricks 韌體）：馬達 A～D、感測器 Port1～Port4，藍牙與 USB 連線",
+            "zh-hans": "O Bricks 机器人开发板（O Bricks 固件）：电机 A～D、传感器 Port1～Port4，蓝牙与 USB 连接",
+            "en": "O Bricks robot board (O Bricks firmware): motors A–D, sensors Port1–Port4, Bluetooth and USB",
+            "ja": "O Bricks ロボットボード（O Bricks ファームウェア）：モーター A～D、センサー Port1～Port4、Bluetooth と USB で接続"
+          },
+          "codeTypes": [
+            "micropython",
+            "cpp"
+          ],
+          "transports": [
+            "serial",
+            "bluetooth"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.1.0",
+          "app": ">=1.8.0",
+          "file": "packages/obricks.classic/obricks.classic-2.1.0.zip",
+          "size": 220034,
+          "sha256": "3ff62b46fb54fa32534ed7a233e36a9290f8ee93753a40a75c9fabea9b162a52",
+          "notes": [
+            "新增「搭建」：先為馬達、感測器、車子取名字，再以名稱選用",
+            "範例改用「搭建」"
+          ]
+        },
+        {
+          "version": "2.0.1",
+          "app": ">=1.6.0",
+          "file": "packages/obricks.classic/obricks.classic-2.0.1.zip",
+          "size": 215105,
+          "sha256": "487193bda69e48680a4ede679d8373afbf248c503c705ea9e8961189586e5043",
+          "notes": [
+            "開發板圖片改為 ATK 示意圖"
+          ]
+        },
+        {
+          "version": "2.0.0",
+          "app": ">=1.6.0",
+          "file": "packages/obricks.classic/obricks.classic-2.0.0.zip",
+          "size": 359718,
+          "sha256": "e3fd9ed1ebaa403c37eec6f3d0593528513ec533fe84a531fdc43d6a48a7de43",
+          "notes": [
+            "只保留 ATK 開發板（原本的 RP2350）",
+            "RP2040、RP2350 改由 Raspberry Pi 套件提供，ESP32 改由 Espressif 套件提供"
+          ]
+        },
+        {
+          "version": "1.4.0",
+          "app": ">=1.6.0",
+          "file": "packages/obricks.classic/obricks.classic-1.4.0.zip",
+          "size": 543039,
+          "sha256": "074d8166296d23f826283722e96e4c1ecf0f1b408a2e103482acd934d1b1b2cc",
+          "notes": [
+            "第一版"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lego.nxt",
+      "name": "LEGO NXT",
+      "author": "O Bricks",
+      "image": "packages/lego.nxt/lego.nxt-1.0.1.thumbnail.svg",
+      "samples": 1,
+      "boards": [
+        {
+          "id": "lego.nxt",
+          "name": "LEGO MINDSTORMS NXT",
+          "desc": {
+            "zh-hant": "LEGO MINDSTORMS NXT 主機，透過藍牙或 USB 下載執行",
+            "zh-hans": "LEGO MINDSTORMS NXT 主机，通过蓝牙或 USB 下载运行",
+            "en": "LEGO MINDSTORMS NXT brick, downloads and runs over Bluetooth or USB",
+            "ja": "LEGO MINDSTORMS NXT 本体。Bluetooth か USB でダウンロードして実行します"
+          },
+          "codeTypes": [
+            "nxt-nxc"
+          ],
+          "transports": [
+            "serial",
+            "webusb"
+          ],
+          "serialKind": "bluetooth"
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.1",
+          "app": ">=1.4.0",
+          "file": "packages/lego.nxt/lego.nxt-1.0.1.zip",
+          "size": 17637,
+          "sha256": "14821943d2e559742f59aa54a8d3bb96a0c55376de032c6b9680fbd88a4d820d",
+          "notes": [
+            "開發板圖片改為示意圖"
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "app": ">=1.4.0",
+          "file": "packages/lego.nxt/lego.nxt-1.0.0.zip",
+          "size": 98394,
+          "sha256": "a970e1f329ee0c0c207f58e8e3f17b083ebcefcb2ab1b9f0f0d335c749ebe20b",
+          "notes": [
+            "第一版"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lego.spike",
+      "name": "LEGO SPIKE",
+      "author": "O Bricks",
+      "image": "packages/lego.spike/lego.spike-1.0.2.thumbnail.svg",
+      "samples": 0,
+      "boards": [
+        {
+          "id": "lego.spike",
+          "name": "LEGO SPIKE",
+          "desc": {
+            "zh-hant": "LEGO Education SPIKE Prime 主機（Pybricks 韌體）：埠 A～F，內建 5×5 光點矩陣、喇叭與陀螺儀",
+            "zh-hans": "LEGO Education SPIKE Prime 主机（Pybricks 固件）：端口 A～F，内置 5×5 光点矩阵、扬声器与陀螺仪",
+            "en": "LEGO Education SPIKE Prime hub (Pybricks firmware): ports A–F, built-in 5×5 light matrix, speaker and gyro",
+            "ja": "LEGO Education SPIKE プライム ハブ（Pybricks ファームウェア）：ポート A～F、5×5 ライトマトリクス、スピーカー、ジャイロ内蔵"
+          },
+          "codeTypes": [
+            "pybricks"
+          ],
+          "transports": [
+            "bluetooth",
+            "serial"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.2",
+          "app": ">=1.4.0",
+          "file": "packages/lego.spike/lego.spike-1.0.2.zip",
+          "size": 24224,
+          "sha256": "c4eda3b376f4e9071bd378919dd0e2abc0f6f898b9830e265ac286e814bb075f",
+          "notes": [
+            "開發板圖片改為示意圖"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "app": ">=1.4.0",
+          "file": "packages/lego.spike/lego.spike-1.0.1.zip",
+          "size": 199128,
+          "sha256": "6eea0b05ea94915a135b03c9da78253801de3dff72a1de59f2f7832f7f2a8775",
+          "notes": [
+            "第一版"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raspberrypi.pico",
+      "name": "Raspberry Pi Pico",
+      "author": "O Bricks",
+      "image": "packages/raspberrypi.pico/raspberrypi.pico-1.0.0.thumbnail.jpg",
+      "samples": 0,
+      "boards": [
+        {
+          "id": "raspberrypi.rp2040",
+          "name": "RP2040",
+          "desc": "Raspberry Pi Pico / Pico W",
+          "codeTypes": [
+            "micropython"
+          ],
+          "transports": [
+            "serial",
+            "bluetooth"
+          ]
+        },
+        {
+          "id": "raspberrypi.rp2350",
+          "name": "RP2350",
+          "desc": "Raspberry Pi Pico 2 / Pico 2 W",
+          "codeTypes": [
+            "micropython"
+          ],
+          "transports": [
+            "serial",
+            "bluetooth"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "app": ">=1.6.0",
+          "file": "packages/raspberrypi.pico/raspberrypi.pico-1.0.0.zip",
+          "size": 424806,
+          "sha256": "f19848bf7890e13ae77f8013c9cf448afa80a492af9f64231d5667672e07880c",
+          "notes": [
+            "第一版"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif.esp32",
+      "name": "Espressif ESP32",
+      "author": "O Bricks",
+      "image": "packages/espressif.esp32/espressif.esp32-1.0.0.thumbnail.jpg",
+      "samples": 0,
+      "boards": [
+        {
+          "id": "espressif.esp32",
+          "name": "ESP32",
+          "desc": {
+            "zh-hant": "ESP32 系列（內建藍牙）",
+            "zh-hans": "ESP32 系列（内置蓝牙）",
+            "en": "ESP32 series (built-in Bluetooth)",
+            "ja": "ESP32 シリーズ（Bluetooth 内蔵）"
+          },
+          "codeTypes": [
+            "micropython"
+          ],
+          "transports": [
+            "serial",
+            "bluetooth"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "app": ">=1.6.0",
+          "file": "packages/espressif.esp32/espressif.esp32-1.0.0.zip",
+          "size": 172948,
+          "sha256": "374c7afff95c698fe14d42e11b8d790a5ad20f4085b32658b388ea833ebddfd6",
+          "notes": [
+            "第一版"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arduino.avr",
+      "name": "Arduino",
+      "author": "O Bricks",
+      "image": "packages/arduino.avr/arduino.avr-1.1.3.thumbnail.svg",
+      "samples": 10,
+      "boards": [
+        {
+          "id": "arduino.uno",
+          "name": "Arduino Uno R3",
+          "desc": {
+            "zh-hant": "Arduino Uno R3（ATmega328P）：數位腳位 D2～D13（PWM：3、5、6、9、10、11）、類比輸入 A0～A5",
+            "zh-hans": "Arduino Uno R3（ATmega328P）：数字引脚 D2～D13（PWM：3、5、6、9、10、11）、模拟输入 A0～A5",
+            "en": "Arduino Uno R3 (ATmega328P): digital pins D2–D13 (PWM: 3, 5, 6, 9, 10, 11), analog inputs A0–A5",
+            "ja": "Arduino Uno R3（ATmega328P）：デジタルピン D2～D13（PWM：3、5、6、9、10、11）、アナログ入力 A0～A5"
+          },
+          "codeTypes": [
+            "cpp"
+          ],
+          "transports": [
+            "serial"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.3",
+          "app": ">=1.7.0",
+          "file": "packages/arduino.avr/arduino.avr-1.1.3.zip",
+          "size": 35325,
+          "sha256": "7c5ab6065a8d6cbd84231fb762767f714fe2e51be27f49b77ffca8ea972b1efd",
+          "notes": [
+            "新增 Linux 編譯工具包（供編譯伺服器使用）"
+          ]
+        },
+        {
+          "version": "1.1.2",
+          "app": ">=1.7.0",
+          "file": "packages/arduino.avr/arduino.avr-1.1.2.zip",
+          "size": 35195,
+          "sha256": "d358d318b7f933a776e6486496dc380c7a72d865711429c031e20b1b98cecf02",
+          "notes": [
+            "開發板圖片改為插圖"
+          ]
+        },
+        {
+          "version": "1.1.1",
+          "app": ">=1.7.0",
+          "file": "packages/arduino.avr/arduino.avr-1.1.1.zip",
+          "size": 265202,
+          "sha256": "2ac2b7b6855c0eea7a0646cc3aa9caf7954054d5a36c8de92fabacd0308b239a",
+          "notes": [
+            "桌面版支援在 Windows（64 位元）上直接編譯"
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "app": ">=1.7.0",
+          "file": "packages/arduino.avr/arduino.avr-1.1.0.zip",
+          "size": 265107,
+          "sha256": "5188adad484f0ff9ba2c319b978a6cedced1f94123e6e31ea1a3028158b2aad7",
+          "notes": [
+            "桌面版可以在電腦上直接編譯，不需要編譯伺服器（目前支援 Apple 晶片的 Mac）"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "app": ">=1.6.0",
+          "file": "packages/arduino.avr/arduino.avr-1.0.1.zip",
+          "size": 264619,
+          "sha256": "4463c7bd0a541b48a2d68245fc56f7d2505a53f2bce6b91cc92f71d02f0d6cee",
+          "notes": [
+            "新增「內建 LED 亮／熄滅」積木",
+            "設定直流馬達、超音波積木改成一行"
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "app": ">=1.6.0",
+          "file": "packages/arduino.avr/arduino.avr-1.0.0.zip",
+          "size": 264129,
+          "sha256": "bd1f22e53ef4cc1395657053db1668877f5d019aae07678d63a3041d81ca4733",
+          "notes": [
+            "第一版"
+          ]
+        }
+      ]
+    }
+  ]
+}
