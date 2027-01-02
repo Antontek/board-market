@@ -15,6 +15,7 @@ O Bricks 網站的開發板套件：Arduino AVR 系列的開發板，以積木�
 | `protocol` | `arduino` | 平台的 Arduino 協定：序列埠輸出入、編譯後寫入 |
 | `compilers` | `['arduino-cli', 'arduino-server']` | 依序使用：桌面版的本機編譯、編譯伺服器 |
 | `fqbn` | `arduino:avr:uno` | Arduino 的開發板識別碼，編譯器據此選擇開發板 |
+| `memory` | `2048` | SRAM 大小（bytes）；平台依此決定清單最多幾項（20 項） |
 | `upload` | `{ protocol: 'stk500v1', baudRate: 115200, pageSize: 128, maxSize: 32256, signature: '1e950f' }` | 寫入方式與參數（`arduino:avr` 的 boards.txt 與 ATmega328P 規格） |
 
 ## 內容
@@ -27,7 +28,7 @@ O Bricks 網站的開發板套件：Arduino AVR 系列的開發板，以積木�
   - `generator/cpp.js`：C++ 的產生方式
   - `msg/`：積木文字（繁體中文、簡體中文、英文、日文）
 - `samples/`：範例（基本範例與 Arduino IDE 內建範例的接線相同）
-- `images/`：開發板照片（Wikimedia Commons，作者與授權寫在 `index.js` 的 `imageCredit`）
+- `images/`：開發板的示意圖（`uno.svg`，依 Uno R3 的配置自行繪製；1.1.2 起取代原本的照片）
 
 ## 積木
 
