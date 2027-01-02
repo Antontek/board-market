@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.1.3",
+    "app": ">=1.7.0",
+    "repo": "Antontek/board-arduino",
+    "tag": "v1.1.3",
+    "commit": "92166896ae1e5b3212c2eb6f185dc86dc1662c05",
+    "release": "https://github.com/Antontek/board-arduino/releases/tag/v1.1.3",
+    "asset": "https://github.com/Antontek/board-arduino/releases/download/v1.1.3/arduino.avr-1.1.3-toolbox.zip",
+    "size": 35325,
+    "sha256": "7c5ab6065a8d6cbd84231fb762767f714fe2e51be27f49b77ffca8ea972b1efd",
+    "notes": [
+      "新增 Linux 編譯工具包（供編譯伺服器使用）"
+    ]
+  },
+  {
     "version": "1.1.2",
     "app": ">=1.7.0",
     "repo": "Antontek/board-arduino",
