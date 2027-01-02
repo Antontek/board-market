@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "arduino.avr",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "app": ">=1.7.0",
   "author": "O Bricks",
   "name": "Arduino",
   "samples": 10,
-  "thumbnail": "thumbnail.jpg",
+  "thumbnail": "thumbnail.svg",
   "toolchain": {
     "id": "arduino-cli",
     "version": "1.0.0",
