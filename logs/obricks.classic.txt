@@ -1,0 +1,9 @@
+2026-12-26T07:49:55.222Z ✗ 無法讀取 https://github.com/Antontek/board-obricks 的 Release：GitHub API GET /repos/Antontek/board-obricks/releases?per_page=30：HTTP 404 {"message":"Not Found","documentation_url":"https://docs.github.com/rest/releases/releases#list-releases","status":"404"}
+2026-12-26T08:00:30.397Z 1.4.0 檢查通過，等待審核：https://github.com/Antontek/board-market/pull/1
+2026-12-26T15:00:12.282Z 目前上架 1.4.0，沒有新的版本
+2026-12-30T14:17:45.751Z 2.0.0 檢查通過，等待審核：https://github.com/Antontek/board-market/pull/7
+2026-12-30T18:35:58.490Z 目前上架 2.0.0，沒有新的版本
+2027-01-01T16:57:14.232Z 2.0.1 檢查通過，等待審核：https://github.com/Antontek/board-market/pull/11
+2027-01-01T20:56:26.456Z 目前上架 2.0.1，沒有新的版本
+2027-01-02T09:59:50.011Z 2.1.0 檢查通過，等待審核：https://github.com/Antontek/board-market/pull/15
+2027-01-02T12:29:18.787Z 目前上架 2.1.0，沒有新的版本

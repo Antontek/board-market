@@ -1,0 +1,5 @@
+2026-12-26T07:49:55.222Z ✗ 無法讀取 https://github.com/Antontek/board-lego-nxt 的 Release：GitHub API GET /repos/Antontek/board-lego-nxt/releases?per_page=30：HTTP 404 {"message":"Not Found","documentation_url":"https://docs.github.com/rest/releases/releases#list-releases","status":"404"}
+2026-12-26T08:00:30.397Z 1.0.0 檢查通過，等待審核：https://github.com/Antontek/board-market/pull/2
+2026-12-26T15:00:12.282Z 目前上架 1.0.0，沒有新的版本
+2027-01-01T16:57:14.232Z 1.0.1 檢查通過，等待審核：https://github.com/Antontek/board-market/pull/12
+2027-01-01T20:56:26.456Z 目前上架 1.0.1，沒有新的版本
