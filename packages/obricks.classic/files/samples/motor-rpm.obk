@@ -6,6 +6,35 @@
       "languageVersion": 0,
       "blocks": [
         {
+          "type": "ob_setup",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_device_motor",
+              "fields": {
+                "DEV": {
+                  "id": "dev_B"
+                },
+                "P": "B",
+                "DIR": "CLOCKWISE"
+              },
+              "next": {
+                "block": {
+                  "type": "ob_device_motor",
+                  "fields": {
+                    "DEV": {
+                      "id": "dev_C"
+                    },
+                    "P": "C",
+                    "DIR": "CLOCKWISE"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
           "type": "ob_start",
           "icons": {
             "comment": {
@@ -16,7 +45,7 @@
             }
           },
           "x": 40,
-          "y": 40,
+          "y": 245,
           "next": {
             "block": {
               "type": "ob_display",
@@ -47,9 +76,11 @@
                   },
                   "next": {
                     "block": {
-                      "type": "ob_motor_turn",
+                      "type": "ob_device_motor_turn",
                       "fields": {
-                        "P": "B"
+                        "DEV": {
+                          "id": "dev_B"
+                        }
                       },
                       "inputs": {
                         "V": {
@@ -193,9 +224,11 @@
                                       },
                                       "next": {
                                         "block": {
-                                          "type": "ob_motor_turn",
+                                          "type": "ob_device_motor_turn",
                                           "fields": {
-                                            "P": "C"
+                                            "DEV": {
+                                              "id": "dev_C"
+                                            }
                                           },
                                           "inputs": {
                                             "V": {
@@ -398,6 +431,16 @@
       {
         "name": "rpm_c",
         "id": "v_rpm_c"
+      },
+      {
+        "name": "motor_b",
+        "id": "dev_B",
+        "type": "Device:motor"
+      },
+      {
+        "name": "motor_c",
+        "id": "dev_C",
+        "type": "Device:motor"
       }
     ]
   }

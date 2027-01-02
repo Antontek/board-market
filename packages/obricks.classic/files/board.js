@@ -1,4 +1,4 @@
-// obricks.classic 2.0.1：O Bricks 開發板套件（npm run pack 產生，請勿手動修改）
+// obricks.classic 2.1.0：O Bricks 開發板套件（npm run pack 產生，請勿手動修改）
 // 平台功能於網站載入時以 __platform 傳入：{ '@/…': 模組 }
 export default function (__platform) {
 var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blockly_packs_helpers, __blockly_packs_folder, __runtimes_micropython_protocol, __i18n) {
@@ -23,209 +23,20 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 	};
 	// ../../obricks-board-obricks/blocks/definitions.json
 	var definitions_exports = /* @__PURE__ */ __exportAll({ default: () => definitions_default });
-	var definitions_default = [
-		{
-			"type": "ob_drive_motors",
-			"icon": "icons/move.svg",
-			"message0": "%{BKY_OB_DRIVE_MOTORS}",
-			"args0": [{
-				"type": "field_port",
-				"name": "L",
-				"kind": "motor"
-			}, {
-				"type": "field_port",
-				"name": "R",
-				"kind": "motor"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_drive_speed",
-			"icon": "icons/move.svg",
-			"message0": "%{BKY_OB_DRIVE_SPEED}",
-			"args0": [{
-				"type": "input_value",
-				"name": "V",
-				"check": "Number"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_tank",
-			"icon": "icons/move.svg",
-			"message0": "%{BKY_OB_TANK}",
-			"args0": [{
-				"type": "input_value",
-				"name": "L",
-				"check": "Number"
-			}, {
-				"type": "input_value",
-				"name": "R",
-				"check": "Number"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_move_stop",
-			"icon": "icons/move.svg",
-			"message0": "%{BKY_OB_MOVE_STOP}",
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_motor_run",
-			"icon": "icons/motor.svg",
-			"message0": "%{BKY_OB_MOTOR_RUN}",
-			"args0": [{
-				"type": "field_port",
-				"name": "P",
-				"kind": "motor"
-			}, {
-				"type": "input_value",
-				"name": "V",
-				"check": "Number"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_motor_turn",
-			"icon": "icons/motor.svg",
-			"message0": "%{BKY_OB_MOTOR_TURN}",
-			"args0": [{
-				"type": "field_port",
-				"name": "P",
-				"kind": "motor"
-			}, {
-				"type": "input_value",
-				"name": "V",
-				"check": "Number"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_motor_stop",
-			"icon": "icons/motor.svg",
-			"message0": "%{BKY_OB_MOTOR_STOP}",
-			"args0": [{
-				"type": "field_port",
-				"name": "P",
-				"kind": "motor"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_reflect",
-			"icon": "icons/light.svg",
-			"message0": "%{BKY_OB_REFLECT}",
-			"args0": [{
-				"type": "field_port",
-				"name": "P",
-				"kind": "sensor"
-			}],
-			"output": "Number"
-		},
-		{
-			"type": "ob_ultra",
-			"icon": "icons/ultrasonic.svg",
-			"message0": "%{BKY_OB_ULTRA}",
-			"args0": [{
-				"type": "field_port",
-				"name": "P",
-				"kind": "sensor"
-			}],
-			"output": "Number"
-		},
-		{
-			"type": "ob_touch",
-			"icon": "icons/touch.svg",
-			"message0": "%{BKY_OB_TOUCH}",
-			"args0": [{
-				"type": "field_port",
-				"name": "P",
-				"kind": "sensor"
-			}],
-			"output": "Boolean"
-		},
-		{
-			"type": "ob_timer",
-			"icon": "icons/timer.svg",
-			"message0": "%{BKY_OB_TIMER}",
-			"output": "Number"
-		},
-		{
-			"type": "ob_display",
-			"icon": "icons/display.svg",
-			"message0": "%{BKY_OB_DISPLAY}",
-			"args0": [{
-				"type": "input_value",
-				"name": "T"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_clear",
-			"icon": "icons/display.svg",
-			"message0": "%{BKY_OB_CLEAR}",
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_led",
-			"icon": "icons/led.svg",
-			"message0": "%{BKY_OB_LED}",
-			"args0": [{
-				"type": "field_dropdown",
-				"name": "L",
-				"options": [["LED1", "1"], ["LED2", "2"]]
-			}, {
-				"type": "field_dropdown",
-				"name": "S",
-				"options": [["%{BKY_OB_LED_ON}", "ON"], ["%{BKY_OB_LED_OFF}", "OFF"]]
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_led_toggle",
-			"icon": "icons/led.svg",
-			"message0": "%{BKY_OB_LED_TOGGLE}",
-			"args0": [{
-				"type": "field_dropdown",
-				"name": "L",
-				"options": [["LED1", "1"], ["LED2", "2"]]
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		},
-		{
-			"type": "ob_tone",
-			"icon": "icons/sound.svg",
-			"message0": "%{BKY_OB_TONE}",
-			"args0": [{
-				"type": "input_value",
-				"name": "F",
-				"check": "Number"
-			}, {
-				"type": "input_value",
-				"name": "D",
-				"check": "Number"
-			}],
-			"previousStatement": null,
-			"nextStatement": null
-		}
-	];
+	var definitions_default = /*#__PURE__*/ JSON.parse("[{\"type\":\"ob_drive_motors\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_DRIVE_MOTORS}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"L\",\"kind\":\"motor\"},{\"type\":\"field_port\",\"name\":\"R\",\"kind\":\"motor\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_drive_speed\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_DRIVE_SPEED}\",\"args0\":[{\"type\":\"input_value\",\"name\":\"V\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_tank\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_TANK}\",\"args0\":[{\"type\":\"input_value\",\"name\":\"L\",\"check\":\"Number\"},{\"type\":\"input_value\",\"name\":\"R\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_move_stop\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_MOVE_STOP}\",\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_motor_run\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_MOTOR_RUN}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"motor\"},{\"type\":\"input_value\",\"name\":\"V\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_motor_turn\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_MOTOR_TURN}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"motor\"},{\"type\":\"input_value\",\"name\":\"V\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_motor_stop\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_MOTOR_STOP}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"motor\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_motor\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_DEVICE_MOTOR_SETUP}\",\"args0\":[{\"type\":\"field_device_name\",\"name\":\"DEV\",\"kind\":\"motor\",\"text\":\"%{BKY_OB_DEVICE_MOTOR}\"},{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"motor\"},{\"type\":\"field_dropdown\",\"name\":\"DIR\",\"options\":[[{\"src\":\"icons/cw.svg\",\"width\":22,\"height\":22,\"alt\":\"%{BKY_OB_CLOCKWISE}\"},\"CLOCKWISE\"],[{\"src\":\"icons/ccw.svg\",\"width\":22,\"height\":22,\"alt\":\"%{BKY_OB_COUNTERCLOCKWISE}\"},\"COUNTERCLOCKWISE\"]]}],\"previousStatement\":\"Setup\",\"nextStatement\":\"Setup\",\"colour\":\"#3B7BE0\"},{\"type\":\"ob_device_motor_run\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_DEVICE_MOTOR_RUN}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"motor\",\"text\":\"%{BKY_OB_DEVICE_MOTOR}\"},{\"type\":\"input_value\",\"name\":\"V\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_motor_turn\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_DEVICE_MOTOR_TURN}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"motor\",\"text\":\"%{BKY_OB_DEVICE_MOTOR}\"},{\"type\":\"input_value\",\"name\":\"V\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_motor_stop\",\"icon\":\"icons/motor.svg\",\"message0\":\"%{BKY_OB_DEVICE_MOTOR_STOP}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"motor\",\"text\":\"%{BKY_OB_DEVICE_MOTOR}\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_drive\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_DEVICE_DRIVE_SETUP}\",\"args0\":[{\"type\":\"field_device_name\",\"name\":\"DEV\",\"kind\":\"drive\",\"text\":\"%{BKY_OB_DEVICE_DRIVE}\"},{\"type\":\"field_device\",\"name\":\"L\",\"kind\":\"motor\",\"text\":\"%{BKY_OB_DEVICE_MOTOR}\"},{\"type\":\"field_device\",\"name\":\"R\",\"kind\":\"motor\",\"text\":\"%{BKY_OB_DEVICE_MOTOR}2\"}],\"previousStatement\":\"Setup\",\"nextStatement\":\"Setup\",\"colour\":\"#E53E92\"},{\"type\":\"ob_device_drive_speed\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_DEVICE_DRIVE_SPEED}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"drive\",\"text\":\"%{BKY_OB_DEVICE_DRIVE}\"},{\"type\":\"input_value\",\"name\":\"V\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_drive_tank\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_DEVICE_DRIVE_TANK}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"drive\",\"text\":\"%{BKY_OB_DEVICE_DRIVE}\"},{\"type\":\"input_value\",\"name\":\"L\",\"check\":\"Number\"},{\"type\":\"input_value\",\"name\":\"R\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_drive_stop\",\"icon\":\"icons/move.svg\",\"message0\":\"%{BKY_OB_DEVICE_DRIVE_STOP}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"drive\",\"text\":\"%{BKY_OB_DEVICE_DRIVE}\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_device_color\",\"icon\":\"icons/light.svg\",\"message0\":\"%{BKY_OB_DEVICE_SENSOR_SETUP}\",\"args0\":[{\"type\":\"field_device_name\",\"name\":\"DEV\",\"kind\":\"color\",\"text\":\"%{BKY_OB_DEVICE_COLOR}\"},{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"sensor\"}],\"previousStatement\":\"Setup\",\"nextStatement\":\"Setup\",\"colour\":\"#29B2CC\"},{\"type\":\"ob_device_color_reflect\",\"icon\":\"icons/light.svg\",\"message0\":\"%{BKY_OB_DEVICE_COLOR_REFLECT}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"color\",\"text\":\"%{BKY_OB_DEVICE_COLOR}\"}],\"output\":\"Number\"},{\"type\":\"ob_device_ultrasonic\",\"icon\":\"icons/ultrasonic.svg\",\"message0\":\"%{BKY_OB_DEVICE_SENSOR_SETUP}\",\"args0\":[{\"type\":\"field_device_name\",\"name\":\"DEV\",\"kind\":\"ultrasonic\",\"text\":\"%{BKY_OB_DEVICE_ULTRASONIC}\"},{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"sensor\"}],\"previousStatement\":\"Setup\",\"nextStatement\":\"Setup\",\"colour\":\"#29B2CC\"},{\"type\":\"ob_device_ultrasonic_distance\",\"icon\":\"icons/ultrasonic.svg\",\"message0\":\"%{BKY_OB_DEVICE_ULTRASONIC_DISTANCE}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"ultrasonic\",\"text\":\"%{BKY_OB_DEVICE_ULTRASONIC}\"}],\"output\":\"Number\"},{\"type\":\"ob_device_touch\",\"icon\":\"icons/touch.svg\",\"message0\":\"%{BKY_OB_DEVICE_SENSOR_SETUP}\",\"args0\":[{\"type\":\"field_device_name\",\"name\":\"DEV\",\"kind\":\"touch\",\"text\":\"%{BKY_OB_DEVICE_TOUCH}\"},{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"sensor\"}],\"previousStatement\":\"Setup\",\"nextStatement\":\"Setup\",\"colour\":\"#29B2CC\"},{\"type\":\"ob_device_touch_pressed\",\"icon\":\"icons/touch.svg\",\"message0\":\"%{BKY_OB_DEVICE_TOUCH_PRESSED}\",\"args0\":[{\"type\":\"field_device\",\"name\":\"DEV\",\"kind\":\"touch\",\"text\":\"%{BKY_OB_DEVICE_TOUCH}\"}],\"output\":\"Boolean\"},{\"type\":\"ob_reflect\",\"icon\":\"icons/light.svg\",\"message0\":\"%{BKY_OB_REFLECT}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"sensor\"}],\"output\":\"Number\"},{\"type\":\"ob_ultra\",\"icon\":\"icons/ultrasonic.svg\",\"message0\":\"%{BKY_OB_ULTRA}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"sensor\"}],\"output\":\"Number\"},{\"type\":\"ob_touch\",\"icon\":\"icons/touch.svg\",\"message0\":\"%{BKY_OB_TOUCH}\",\"args0\":[{\"type\":\"field_port\",\"name\":\"P\",\"kind\":\"sensor\"}],\"output\":\"Boolean\"},{\"type\":\"ob_timer\",\"icon\":\"icons/timer.svg\",\"message0\":\"%{BKY_OB_TIMER}\",\"output\":\"Number\"},{\"type\":\"ob_display\",\"icon\":\"icons/display.svg\",\"message0\":\"%{BKY_OB_DISPLAY}\",\"args0\":[{\"type\":\"input_value\",\"name\":\"T\"}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_clear\",\"icon\":\"icons/display.svg\",\"message0\":\"%{BKY_OB_CLEAR}\",\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_led\",\"icon\":\"icons/led.svg\",\"message0\":\"%{BKY_OB_LED}\",\"args0\":[{\"type\":\"field_dropdown\",\"name\":\"L\",\"options\":[[\"LED1\",\"1\"],[\"LED2\",\"2\"]]},{\"type\":\"field_dropdown\",\"name\":\"S\",\"options\":[[\"%{BKY_OB_LED_ON}\",\"ON\"],[\"%{BKY_OB_LED_OFF}\",\"OFF\"]]}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_led_toggle\",\"icon\":\"icons/led.svg\",\"message0\":\"%{BKY_OB_LED_TOGGLE}\",\"args0\":[{\"type\":\"field_dropdown\",\"name\":\"L\",\"options\":[[\"LED1\",\"1\"],[\"LED2\",\"2\"]]}],\"previousStatement\":null,\"nextStatement\":null},{\"type\":\"ob_tone\",\"icon\":\"icons/sound.svg\",\"message0\":\"%{BKY_OB_TONE}\",\"args0\":[{\"type\":\"input_value\",\"name\":\"F\",\"check\":\"Number\"},{\"type\":\"input_value\",\"name\":\"D\",\"check\":\"Number\"}],\"previousStatement\":null,\"nextStatement\":null}]");
 	// ../../obricks-board-obricks/blocks/generator/python.js
 	var python_exports = /* @__PURE__ */ __exportAll({ default: () => python_default });
 	var need = (generator, ...names) => {
-		for (const n of names) generator.add("imports", `from obricks import ${n}`);
+		for (const n of names) generator.addImport("obricks", n);
 	};
+	var device = (generator, block) => generator.getVariableName(block.getFieldValue("DEV"));
+	var sensor = (type) => (block, generator) => {
+		const port = block.getFieldValue("P");
+		need(generator, type, "Port");
+		generator.claim(`Port${port}`, device(generator, block), block);
+		return `${device(generator, block)} = ${type}(Port.S${port})\n`;
+	};
+	var reading = (method) => (block, generator) => [`${device(generator, block)}.${method}()`, generator.Order.FUNCTION_CALL];
 	var LEDS = {
 		1: ["onboard_led1", "Pin(\"LED\", Pin.OUT)"],
 		2: ["onboard_led2", "Pin(23, Pin.OUT)"]
@@ -237,6 +48,51 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		return name;
 	};
 	var python_default = {
+		ob_device_motor: (block, generator) => {
+			const port = block.getFieldValue("P");
+			need(generator, "Motor", "Port");
+			generator.claim(`Port.${port}`, device(generator, block), block);
+			if (block.getFieldValue("DIR") === "CLOCKWISE") return `${device(generator, block)} = Motor(Port.${port})\n`;
+			need(generator, "Direction");
+			return `${device(generator, block)} = Motor(Port.${port}, Direction.COUNTERCLOCKWISE)\n`;
+		},
+		ob_device_motor_run: (block, generator) => `${device(generator, block)}.run(${(0, __blockly_packs_helpers.value)(generator, block, "V", "50")})\n`,
+		ob_device_motor_turn: (block, generator) => `${generator.AWAIT}${device(generator, block)}.turn(${(0, __blockly_packs_helpers.value)(generator, block, "V", "90")})\n`,
+		ob_device_motor_stop: (block, generator) => `${device(generator, block)}.stop()\n`,
+		ob_device_drive: (block, generator) => {
+			const [left, right] = ["L", "R"].map((name) => generator.getVariableName(block.getFieldValue(name)));
+			need(generator, "MotorPair");
+			generator.claim(left, "%{BKY_OB_DEVICE_LEFT_WHEEL}", block);
+			generator.claim(right, "%{BKY_OB_DEVICE_RIGHT_WHEEL}", block);
+			return `${device(generator, block)} = MotorPair(${left}, ${right})\n`;
+		},
+		ob_device_drive_speed: (block, generator) => `${device(generator, block)}.set_speed(${(0, __blockly_packs_helpers.value)(generator, block, "V", "50")})\n`,
+		ob_device_drive_tank: (block, generator) => `${device(generator, block)}.tank(${(0, __blockly_packs_helpers.value)(generator, block, "L", "50")}, ${(0, __blockly_packs_helpers.value)(generator, block, "R", "50")})\n`,
+		ob_device_drive_stop: (block, generator) => `${device(generator, block)}.stop()\n`,
+		ob_device_color: sensor("ColorSensor"),
+		ob_device_color_reflect: reading("reflected"),
+		ob_device_ultrasonic: sensor("UltrasonicSensor"),
+		ob_device_ultrasonic_distance: reading("distance"),
+		ob_device_touch: sensor("TouchSensor"),
+		ob_device_touch_pressed: reading("pressed"),
+		ob_timer: (block, generator) => {
+			need(generator, "timer");
+			return ["timer()", generator.Order.FUNCTION_CALL];
+		},
+		ob_display: (block, generator) => {
+			need(generator, "display");
+			return `display.text(${(0, __blockly_packs_helpers.value)(generator, block, "T", "''")})\n`;
+		},
+		ob_clear: (block, generator) => {
+			need(generator, "display");
+			return "display.clear()\n";
+		},
+		ob_led: (block, generator) => `${led(generator, block.getFieldValue("L"))}.${block.getFieldValue("S") === "OFF" ? "off" : "on"}()\n`,
+		ob_led_toggle: (block, generator) => `${led(generator, block.getFieldValue("L"))}.toggle()\n`,
+		ob_tone: (block, generator) => {
+			need(generator, "sound");
+			return `${generator.AWAIT}sound.tone(${(0, __blockly_packs_helpers.value)(generator, block, "F", "440")}, ${(0, __blockly_packs_helpers.value)(generator, block, "D", "0.5")})\n`;
+		},
 		ob_drive_motors: (block, generator) => {
 			need(generator, "Motor", "Port");
 			const code = `drive = Motor.pair(Port.${block.getFieldValue("L")}, Port.${block.getFieldValue("R")})`;
@@ -281,24 +137,6 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		ob_touch: (block, generator) => {
 			need(generator, "TouchSensor", "Port");
 			return [`TouchSensor(Port.S${block.getFieldValue("P")}).pressed()`, generator.Order.FUNCTION_CALL];
-		},
-		ob_timer: (block, generator) => {
-			need(generator, "timer");
-			return ["timer()", generator.Order.FUNCTION_CALL];
-		},
-		ob_display: (block, generator) => {
-			need(generator, "display");
-			return `display.text(${(0, __blockly_packs_helpers.value)(generator, block, "T", "''")})\n`;
-		},
-		ob_clear: (block, generator) => {
-			need(generator, "display");
-			return "display.clear()\n";
-		},
-		ob_led: (block, generator) => `${led(generator, block.getFieldValue("L"))}.${block.getFieldValue("S") === "OFF" ? "off" : "on"}()\n`,
-		ob_led_toggle: (block, generator) => `${led(generator, block.getFieldValue("L"))}.toggle()\n`,
-		ob_tone: (block, generator) => {
-			need(generator, "sound");
-			return `${generator.AWAIT}sound.tone(${(0, __blockly_packs_helpers.value)(generator, block, "F", "440")}, ${(0, __blockly_packs_helpers.value)(generator, block, "D", "0.5")})\n`;
 		}
 	};
 	// ../../obricks-board-obricks/blocks/icon-blocks.json
@@ -494,6 +332,12 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		setup,
 		blocks
 	};
+	// ../../obricks-board-obricks/blocks/icons/ccw.svg
+	var ccw_exports = /* @__PURE__ */ __exportAll({ default: () => ccw_default });
+	var ccw_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23fff'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M4.2%2014.6A8.3%208.3%200%201%200%205.5%206.9'/%3e%3cpath%20d='M4.4%202.9v4.8h4.8'/%3e%3ccircle%20cx='12'%20cy='12'%20r='2'%20fill='%23fff'%20stroke='none'/%3e%3c/svg%3e";
+	// ../../obricks-board-obricks/blocks/icons/cw.svg
+	var cw_exports = /* @__PURE__ */ __exportAll({ default: () => cw_default });
+	var cw_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23fff'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M19.8%2014.6A8.3%208.3%200%201%201%2018.5%206.9'/%3e%3cpath%20d='M19.6%202.9v4.8h-4.8'/%3e%3ccircle%20cx='12'%20cy='12'%20r='2'%20fill='%23fff'%20stroke='none'/%3e%3c/svg%3e";
 	// ../../obricks-board-obricks/blocks/icons/display.svg
 	var display_exports = /* @__PURE__ */ __exportAll({ default: () => display_default });
 	var display_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23fff'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3crect%20x='3'%20y='4'%20width='18'%20height='13'%20rx='2'/%3e%3cpath%20d='M7%209h6M7%2012h10M9%2021h6M12%2017v4'/%3e%3c/svg%3e";
@@ -558,6 +402,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		CAT_SENSE: () => CAT_SENSE$3,
 		CAT_SOUND: () => CAT_SOUND$3,
 		OB_CLEAR: () => OB_CLEAR$3,
+		OB_CLOCKWISE: () => OB_CLOCKWISE$3,
+		OB_COUNTERCLOCKWISE: () => OB_COUNTERCLOCKWISE$3,
+		OB_DEVICE_COLOR: () => OB_DEVICE_COLOR$3,
+		OB_DEVICE_COLOR_REFLECT: () => OB_DEVICE_COLOR_REFLECT$3,
+		OB_DEVICE_DRIVE: () => OB_DEVICE_DRIVE$3,
+		OB_DEVICE_DRIVE_SETUP: () => OB_DEVICE_DRIVE_SETUP$3,
+		OB_DEVICE_DRIVE_SPEED: () => OB_DEVICE_DRIVE_SPEED$3,
+		OB_DEVICE_DRIVE_STOP: () => OB_DEVICE_DRIVE_STOP$3,
+		OB_DEVICE_DRIVE_TANK: () => OB_DEVICE_DRIVE_TANK$3,
+		OB_DEVICE_LEFT_WHEEL: () => OB_DEVICE_LEFT_WHEEL$3,
+		OB_DEVICE_MOTOR: () => OB_DEVICE_MOTOR$3,
+		OB_DEVICE_MOTOR_RUN: () => OB_DEVICE_MOTOR_RUN$3,
+		OB_DEVICE_MOTOR_SETUP: () => OB_DEVICE_MOTOR_SETUP$3,
+		OB_DEVICE_MOTOR_STOP: () => OB_DEVICE_MOTOR_STOP$3,
+		OB_DEVICE_MOTOR_TURN: () => OB_DEVICE_MOTOR_TURN$3,
+		OB_DEVICE_RIGHT_WHEEL: () => OB_DEVICE_RIGHT_WHEEL$3,
+		OB_DEVICE_SENSOR_SETUP: () => OB_DEVICE_SENSOR_SETUP$3,
+		OB_DEVICE_TOUCH: () => OB_DEVICE_TOUCH$3,
+		OB_DEVICE_TOUCH_PRESSED: () => OB_DEVICE_TOUCH_PRESSED$3,
+		OB_DEVICE_ULTRASONIC: () => OB_DEVICE_ULTRASONIC$3,
+		OB_DEVICE_ULTRASONIC_DISTANCE: () => OB_DEVICE_ULTRASONIC_DISTANCE$3,
 		OB_DISPLAY: () => OB_DISPLAY$3,
 		OB_DRIVE_MOTORS: () => OB_DRIVE_MOTORS$3,
 		OB_DRIVE_SPEED: () => OB_DRIVE_SPEED$3,
@@ -590,6 +455,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 	var OB_MOTOR_RUN$3 = "motor %1 start at %2 %% power";
 	var OB_MOTOR_TURN$3 = "motor %1 turn %2 degrees";
 	var OB_MOTOR_STOP$3 = "motor %1 stop";
+	var OB_DEVICE_MOTOR$3 = "motor";
+	var OB_DEVICE_MOTOR_SETUP$3 = "%1 on port %2 positive direction %3";
+	var OB_CLOCKWISE$3 = "clockwise";
+	var OB_COUNTERCLOCKWISE$3 = "counterclockwise";
+	var OB_DEVICE_MOTOR_RUN$3 = "start %1 at %2 %% power";
+	var OB_DEVICE_MOTOR_TURN$3 = "turn %1 for %2 degrees";
+	var OB_DEVICE_MOTOR_STOP$3 = "stop %1";
+	var OB_DEVICE_DRIVE$3 = "robot";
+	var OB_DEVICE_DRIVE_SETUP$3 = "%1 left wheel %2 right wheel %3";
+	var OB_DEVICE_LEFT_WHEEL$3 = "left wheel";
+	var OB_DEVICE_RIGHT_WHEEL$3 = "right wheel";
+	var OB_DEVICE_DRIVE_SPEED$3 = "set %1 speed to %2 %%";
+	var OB_DEVICE_DRIVE_TANK$3 = "drive %1 at %2 %3 %% speed";
+	var OB_DEVICE_DRIVE_STOP$3 = "stop driving %1";
+	var OB_DEVICE_SENSOR_SETUP$3 = "%1 on port %2";
+	var OB_DEVICE_COLOR$3 = "color_sensor";
+	var OB_DEVICE_COLOR_REFLECT$3 = "%1 reflected light";
+	var OB_DEVICE_ULTRASONIC$3 = "ultrasonic_sensor";
+	var OB_DEVICE_ULTRASONIC_DISTANCE$3 = "%1 distance (cm)";
+	var OB_DEVICE_TOUCH$3 = "touch_sensor";
+	var OB_DEVICE_TOUCH_PRESSED$3 = "%1 pressed?";
 	var OB_REFLECT$3 = "%1 reflected light";
 	var OB_ULTRA$3 = "%1 ultrasonic distance (cm)";
 	var OB_TOUCH$3 = "%1 touch pressed?";
@@ -617,6 +503,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		OB_MOTOR_RUN: OB_MOTOR_RUN$3,
 		OB_MOTOR_TURN: OB_MOTOR_TURN$3,
 		OB_MOTOR_STOP: OB_MOTOR_STOP$3,
+		OB_DEVICE_MOTOR: OB_DEVICE_MOTOR$3,
+		OB_DEVICE_MOTOR_SETUP: OB_DEVICE_MOTOR_SETUP$3,
+		OB_CLOCKWISE: OB_CLOCKWISE$3,
+		OB_COUNTERCLOCKWISE: OB_COUNTERCLOCKWISE$3,
+		OB_DEVICE_MOTOR_RUN: OB_DEVICE_MOTOR_RUN$3,
+		OB_DEVICE_MOTOR_TURN: OB_DEVICE_MOTOR_TURN$3,
+		OB_DEVICE_MOTOR_STOP: OB_DEVICE_MOTOR_STOP$3,
+		OB_DEVICE_DRIVE: OB_DEVICE_DRIVE$3,
+		OB_DEVICE_DRIVE_SETUP: OB_DEVICE_DRIVE_SETUP$3,
+		OB_DEVICE_LEFT_WHEEL: OB_DEVICE_LEFT_WHEEL$3,
+		OB_DEVICE_RIGHT_WHEEL: OB_DEVICE_RIGHT_WHEEL$3,
+		OB_DEVICE_DRIVE_SPEED: OB_DEVICE_DRIVE_SPEED$3,
+		OB_DEVICE_DRIVE_TANK: OB_DEVICE_DRIVE_TANK$3,
+		OB_DEVICE_DRIVE_STOP: OB_DEVICE_DRIVE_STOP$3,
+		OB_DEVICE_SENSOR_SETUP: OB_DEVICE_SENSOR_SETUP$3,
+		OB_DEVICE_COLOR: OB_DEVICE_COLOR$3,
+		OB_DEVICE_COLOR_REFLECT: OB_DEVICE_COLOR_REFLECT$3,
+		OB_DEVICE_ULTRASONIC: OB_DEVICE_ULTRASONIC$3,
+		OB_DEVICE_ULTRASONIC_DISTANCE: OB_DEVICE_ULTRASONIC_DISTANCE$3,
+		OB_DEVICE_TOUCH: OB_DEVICE_TOUCH$3,
+		OB_DEVICE_TOUCH_PRESSED: OB_DEVICE_TOUCH_PRESSED$3,
 		OB_REFLECT: OB_REFLECT$3,
 		OB_ULTRA: OB_ULTRA$3,
 		OB_TOUCH: OB_TOUCH$3,
@@ -646,6 +553,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		CAT_SENSE: () => CAT_SENSE$2,
 		CAT_SOUND: () => "音",
 		OB_CLEAR: () => OB_CLEAR$2,
+		OB_CLOCKWISE: () => OB_CLOCKWISE$2,
+		OB_COUNTERCLOCKWISE: () => OB_COUNTERCLOCKWISE$2,
+		OB_DEVICE_COLOR: () => OB_DEVICE_COLOR$2,
+		OB_DEVICE_COLOR_REFLECT: () => OB_DEVICE_COLOR_REFLECT$2,
+		OB_DEVICE_DRIVE: () => OB_DEVICE_DRIVE$2,
+		OB_DEVICE_DRIVE_SETUP: () => OB_DEVICE_DRIVE_SETUP$2,
+		OB_DEVICE_DRIVE_SPEED: () => OB_DEVICE_DRIVE_SPEED$2,
+		OB_DEVICE_DRIVE_STOP: () => OB_DEVICE_DRIVE_STOP$2,
+		OB_DEVICE_DRIVE_TANK: () => OB_DEVICE_DRIVE_TANK$2,
+		OB_DEVICE_LEFT_WHEEL: () => OB_DEVICE_LEFT_WHEEL$2,
+		OB_DEVICE_MOTOR: () => OB_DEVICE_MOTOR$2,
+		OB_DEVICE_MOTOR_RUN: () => OB_DEVICE_MOTOR_RUN$2,
+		OB_DEVICE_MOTOR_SETUP: () => OB_DEVICE_MOTOR_SETUP$2,
+		OB_DEVICE_MOTOR_STOP: () => OB_DEVICE_MOTOR_STOP$2,
+		OB_DEVICE_MOTOR_TURN: () => OB_DEVICE_MOTOR_TURN$2,
+		OB_DEVICE_RIGHT_WHEEL: () => OB_DEVICE_RIGHT_WHEEL$2,
+		OB_DEVICE_SENSOR_SETUP: () => OB_DEVICE_SENSOR_SETUP$2,
+		OB_DEVICE_TOUCH: () => OB_DEVICE_TOUCH$2,
+		OB_DEVICE_TOUCH_PRESSED: () => OB_DEVICE_TOUCH_PRESSED$2,
+		OB_DEVICE_ULTRASONIC: () => OB_DEVICE_ULTRASONIC$2,
+		OB_DEVICE_ULTRASONIC_DISTANCE: () => OB_DEVICE_ULTRASONIC_DISTANCE$2,
 		OB_DISPLAY: () => OB_DISPLAY$2,
 		OB_DRIVE_MOTORS: () => OB_DRIVE_MOTORS$2,
 		OB_DRIVE_SPEED: () => OB_DRIVE_SPEED$2,
@@ -678,6 +606,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 	var OB_MOTOR_RUN$2 = "モーター %1 を %2 %% のパワーで動かす";
 	var OB_MOTOR_TURN$2 = "モーター %1 を %2 度回す";
 	var OB_MOTOR_STOP$2 = "モーター %1 を止める";
+	var OB_DEVICE_MOTOR$2 = "モーター";
+	var OB_DEVICE_MOTOR_SETUP$2 = "%1 をポート %2 に接続 正の向き %3";
+	var OB_CLOCKWISE$2 = "時計回り";
+	var OB_COUNTERCLOCKWISE$2 = "反時計回り";
+	var OB_DEVICE_MOTOR_RUN$2 = "%1 を %2 %% のパワーで回す";
+	var OB_DEVICE_MOTOR_TURN$2 = "%1 を %2 度回す";
+	var OB_DEVICE_MOTOR_STOP$2 = "%1 を止める";
+	var OB_DEVICE_DRIVE$2 = "ロボット";
+	var OB_DEVICE_DRIVE_SETUP$2 = "%1 左の車輪 %2 右の車輪 %3";
+	var OB_DEVICE_LEFT_WHEEL$2 = "左の車輪";
+	var OB_DEVICE_RIGHT_WHEEL$2 = "右の車輪";
+	var OB_DEVICE_DRIVE_SPEED$2 = "%1 の移動の速さを %2 %% にする";
+	var OB_DEVICE_DRIVE_TANK$2 = "%1 を %2 %3 %% の速さで動かす";
+	var OB_DEVICE_DRIVE_STOP$2 = "%1 の移動を止める";
+	var OB_DEVICE_SENSOR_SETUP$2 = "%1 をポート %2 に接続";
+	var OB_DEVICE_COLOR$2 = "カラーセンサー";
+	var OB_DEVICE_COLOR_REFLECT$2 = "%1 の反射光";
+	var OB_DEVICE_ULTRASONIC$2 = "超音波センサー";
+	var OB_DEVICE_ULTRASONIC_DISTANCE$2 = "%1 の距離（cm）";
+	var OB_DEVICE_TOUCH$2 = "タッチセンサー";
+	var OB_DEVICE_TOUCH_PRESSED$2 = "%1 が押された";
 	var OB_REFLECT$2 = "%1 の反射光";
 	var OB_ULTRA$2 = "%1 の超音波距離（cm）";
 	var OB_TOUCH$2 = "%1 のタッチセンサーが押された";
@@ -706,6 +655,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		OB_MOTOR_RUN: OB_MOTOR_RUN$2,
 		OB_MOTOR_TURN: OB_MOTOR_TURN$2,
 		OB_MOTOR_STOP: OB_MOTOR_STOP$2,
+		OB_DEVICE_MOTOR: OB_DEVICE_MOTOR$2,
+		OB_DEVICE_MOTOR_SETUP: OB_DEVICE_MOTOR_SETUP$2,
+		OB_CLOCKWISE: OB_CLOCKWISE$2,
+		OB_COUNTERCLOCKWISE: OB_COUNTERCLOCKWISE$2,
+		OB_DEVICE_MOTOR_RUN: OB_DEVICE_MOTOR_RUN$2,
+		OB_DEVICE_MOTOR_TURN: OB_DEVICE_MOTOR_TURN$2,
+		OB_DEVICE_MOTOR_STOP: OB_DEVICE_MOTOR_STOP$2,
+		OB_DEVICE_DRIVE: OB_DEVICE_DRIVE$2,
+		OB_DEVICE_DRIVE_SETUP: OB_DEVICE_DRIVE_SETUP$2,
+		OB_DEVICE_LEFT_WHEEL: OB_DEVICE_LEFT_WHEEL$2,
+		OB_DEVICE_RIGHT_WHEEL: OB_DEVICE_RIGHT_WHEEL$2,
+		OB_DEVICE_DRIVE_SPEED: OB_DEVICE_DRIVE_SPEED$2,
+		OB_DEVICE_DRIVE_TANK: OB_DEVICE_DRIVE_TANK$2,
+		OB_DEVICE_DRIVE_STOP: OB_DEVICE_DRIVE_STOP$2,
+		OB_DEVICE_SENSOR_SETUP: OB_DEVICE_SENSOR_SETUP$2,
+		OB_DEVICE_COLOR: OB_DEVICE_COLOR$2,
+		OB_DEVICE_COLOR_REFLECT: OB_DEVICE_COLOR_REFLECT$2,
+		OB_DEVICE_ULTRASONIC: OB_DEVICE_ULTRASONIC$2,
+		OB_DEVICE_ULTRASONIC_DISTANCE: OB_DEVICE_ULTRASONIC_DISTANCE$2,
+		OB_DEVICE_TOUCH: OB_DEVICE_TOUCH$2,
+		OB_DEVICE_TOUCH_PRESSED: OB_DEVICE_TOUCH_PRESSED$2,
 		OB_REFLECT: OB_REFLECT$2,
 		OB_ULTRA: OB_ULTRA$2,
 		OB_TOUCH: OB_TOUCH$2,
@@ -735,6 +705,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		CAT_SENSE: () => CAT_SENSE$1,
 		CAT_SOUND: () => CAT_SOUND$1,
 		OB_CLEAR: () => OB_CLEAR$1,
+		OB_CLOCKWISE: () => OB_CLOCKWISE$1,
+		OB_COUNTERCLOCKWISE: () => OB_COUNTERCLOCKWISE$1,
+		OB_DEVICE_COLOR: () => OB_DEVICE_COLOR$1,
+		OB_DEVICE_COLOR_REFLECT: () => OB_DEVICE_COLOR_REFLECT$1,
+		OB_DEVICE_DRIVE: () => OB_DEVICE_DRIVE$1,
+		OB_DEVICE_DRIVE_SETUP: () => OB_DEVICE_DRIVE_SETUP$1,
+		OB_DEVICE_DRIVE_SPEED: () => OB_DEVICE_DRIVE_SPEED$1,
+		OB_DEVICE_DRIVE_STOP: () => OB_DEVICE_DRIVE_STOP$1,
+		OB_DEVICE_DRIVE_TANK: () => OB_DEVICE_DRIVE_TANK$1,
+		OB_DEVICE_LEFT_WHEEL: () => OB_DEVICE_LEFT_WHEEL$1,
+		OB_DEVICE_MOTOR: () => OB_DEVICE_MOTOR$1,
+		OB_DEVICE_MOTOR_RUN: () => OB_DEVICE_MOTOR_RUN$1,
+		OB_DEVICE_MOTOR_SETUP: () => OB_DEVICE_MOTOR_SETUP$1,
+		OB_DEVICE_MOTOR_STOP: () => OB_DEVICE_MOTOR_STOP$1,
+		OB_DEVICE_MOTOR_TURN: () => OB_DEVICE_MOTOR_TURN$1,
+		OB_DEVICE_RIGHT_WHEEL: () => OB_DEVICE_RIGHT_WHEEL$1,
+		OB_DEVICE_SENSOR_SETUP: () => OB_DEVICE_SENSOR_SETUP$1,
+		OB_DEVICE_TOUCH: () => OB_DEVICE_TOUCH$1,
+		OB_DEVICE_TOUCH_PRESSED: () => OB_DEVICE_TOUCH_PRESSED$1,
+		OB_DEVICE_ULTRASONIC: () => OB_DEVICE_ULTRASONIC$1,
+		OB_DEVICE_ULTRASONIC_DISTANCE: () => OB_DEVICE_ULTRASONIC_DISTANCE$1,
 		OB_DISPLAY: () => OB_DISPLAY$1,
 		OB_DRIVE_MOTORS: () => OB_DRIVE_MOTORS$1,
 		OB_DRIVE_SPEED: () => OB_DRIVE_SPEED$1,
@@ -767,6 +758,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 	var OB_MOTOR_RUN$1 = "马达 %1 以 %2 %% 的功率启动";
 	var OB_MOTOR_TURN$1 = "马达 %1 转动 %2 度";
 	var OB_MOTOR_STOP$1 = "马达 %1 停止";
+	var OB_DEVICE_MOTOR$1 = "电机";
+	var OB_DEVICE_MOTOR_SETUP$1 = "%1 接端口 %2 正方向 %3";
+	var OB_CLOCKWISE$1 = "顺时针";
+	var OB_COUNTERCLOCKWISE$1 = "逆时针";
+	var OB_DEVICE_MOTOR_RUN$1 = "%1 以 %2 %% 的功率启动";
+	var OB_DEVICE_MOTOR_TURN$1 = "%1 转动 %2 度";
+	var OB_DEVICE_MOTOR_STOP$1 = "%1 停止";
+	var OB_DEVICE_DRIVE$1 = "车子";
+	var OB_DEVICE_DRIVE_SETUP$1 = "%1 左轮 %2 右轮 %3";
+	var OB_DEVICE_LEFT_WHEEL$1 = "左轮";
+	var OB_DEVICE_RIGHT_WHEEL$1 = "右轮";
+	var OB_DEVICE_DRIVE_SPEED$1 = "%1 移动速度设为 %2 %%";
+	var OB_DEVICE_DRIVE_TANK$1 = "%1 以 %2 %3 %% 的速度移动";
+	var OB_DEVICE_DRIVE_STOP$1 = "%1 停止移动";
+	var OB_DEVICE_SENSOR_SETUP$1 = "%1 接端口 %2";
+	var OB_DEVICE_COLOR$1 = "颜色传感器";
+	var OB_DEVICE_COLOR_REFLECT$1 = "%1 反射光";
+	var OB_DEVICE_ULTRASONIC$1 = "超声波传感器";
+	var OB_DEVICE_ULTRASONIC_DISTANCE$1 = "%1 距离（厘米）";
+	var OB_DEVICE_TOUCH$1 = "触碰传感器";
+	var OB_DEVICE_TOUCH_PRESSED$1 = "%1 被按下？";
 	var OB_REFLECT$1 = "%1 反射光";
 	var OB_ULTRA$1 = "%1 超声波距离（公分）";
 	var OB_TOUCH$1 = "%1 触碰被按下？";
@@ -796,6 +808,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		OB_MOTOR_RUN: OB_MOTOR_RUN$1,
 		OB_MOTOR_TURN: OB_MOTOR_TURN$1,
 		OB_MOTOR_STOP: OB_MOTOR_STOP$1,
+		OB_DEVICE_MOTOR: OB_DEVICE_MOTOR$1,
+		OB_DEVICE_MOTOR_SETUP: OB_DEVICE_MOTOR_SETUP$1,
+		OB_CLOCKWISE: OB_CLOCKWISE$1,
+		OB_COUNTERCLOCKWISE: OB_COUNTERCLOCKWISE$1,
+		OB_DEVICE_MOTOR_RUN: OB_DEVICE_MOTOR_RUN$1,
+		OB_DEVICE_MOTOR_TURN: OB_DEVICE_MOTOR_TURN$1,
+		OB_DEVICE_MOTOR_STOP: OB_DEVICE_MOTOR_STOP$1,
+		OB_DEVICE_DRIVE: OB_DEVICE_DRIVE$1,
+		OB_DEVICE_DRIVE_SETUP: OB_DEVICE_DRIVE_SETUP$1,
+		OB_DEVICE_LEFT_WHEEL: OB_DEVICE_LEFT_WHEEL$1,
+		OB_DEVICE_RIGHT_WHEEL: OB_DEVICE_RIGHT_WHEEL$1,
+		OB_DEVICE_DRIVE_SPEED: OB_DEVICE_DRIVE_SPEED$1,
+		OB_DEVICE_DRIVE_TANK: OB_DEVICE_DRIVE_TANK$1,
+		OB_DEVICE_DRIVE_STOP: OB_DEVICE_DRIVE_STOP$1,
+		OB_DEVICE_SENSOR_SETUP: OB_DEVICE_SENSOR_SETUP$1,
+		OB_DEVICE_COLOR: OB_DEVICE_COLOR$1,
+		OB_DEVICE_COLOR_REFLECT: OB_DEVICE_COLOR_REFLECT$1,
+		OB_DEVICE_ULTRASONIC: OB_DEVICE_ULTRASONIC$1,
+		OB_DEVICE_ULTRASONIC_DISTANCE: OB_DEVICE_ULTRASONIC_DISTANCE$1,
+		OB_DEVICE_TOUCH: OB_DEVICE_TOUCH$1,
+		OB_DEVICE_TOUCH_PRESSED: OB_DEVICE_TOUCH_PRESSED$1,
 		OB_REFLECT: OB_REFLECT$1,
 		OB_ULTRA: OB_ULTRA$1,
 		OB_TOUCH: OB_TOUCH$1,
@@ -825,6 +858,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		CAT_SENSE: () => CAT_SENSE,
 		CAT_SOUND: () => CAT_SOUND,
 		OB_CLEAR: () => OB_CLEAR,
+		OB_CLOCKWISE: () => OB_CLOCKWISE,
+		OB_COUNTERCLOCKWISE: () => OB_COUNTERCLOCKWISE,
+		OB_DEVICE_COLOR: () => OB_DEVICE_COLOR,
+		OB_DEVICE_COLOR_REFLECT: () => OB_DEVICE_COLOR_REFLECT,
+		OB_DEVICE_DRIVE: () => OB_DEVICE_DRIVE,
+		OB_DEVICE_DRIVE_SETUP: () => OB_DEVICE_DRIVE_SETUP,
+		OB_DEVICE_DRIVE_SPEED: () => OB_DEVICE_DRIVE_SPEED,
+		OB_DEVICE_DRIVE_STOP: () => OB_DEVICE_DRIVE_STOP,
+		OB_DEVICE_DRIVE_TANK: () => OB_DEVICE_DRIVE_TANK,
+		OB_DEVICE_LEFT_WHEEL: () => OB_DEVICE_LEFT_WHEEL,
+		OB_DEVICE_MOTOR: () => OB_DEVICE_MOTOR,
+		OB_DEVICE_MOTOR_RUN: () => OB_DEVICE_MOTOR_RUN,
+		OB_DEVICE_MOTOR_SETUP: () => OB_DEVICE_MOTOR_SETUP,
+		OB_DEVICE_MOTOR_STOP: () => OB_DEVICE_MOTOR_STOP,
+		OB_DEVICE_MOTOR_TURN: () => OB_DEVICE_MOTOR_TURN,
+		OB_DEVICE_RIGHT_WHEEL: () => OB_DEVICE_RIGHT_WHEEL,
+		OB_DEVICE_SENSOR_SETUP: () => OB_DEVICE_SENSOR_SETUP,
+		OB_DEVICE_TOUCH: () => OB_DEVICE_TOUCH,
+		OB_DEVICE_TOUCH_PRESSED: () => OB_DEVICE_TOUCH_PRESSED,
+		OB_DEVICE_ULTRASONIC: () => OB_DEVICE_ULTRASONIC,
+		OB_DEVICE_ULTRASONIC_DISTANCE: () => OB_DEVICE_ULTRASONIC_DISTANCE,
 		OB_DISPLAY: () => OB_DISPLAY,
 		OB_DRIVE_MOTORS: () => OB_DRIVE_MOTORS,
 		OB_DRIVE_SPEED: () => OB_DRIVE_SPEED,
@@ -857,6 +911,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 	var OB_MOTOR_RUN = "馬達 %1 以 %2 %% 的功率啟動";
 	var OB_MOTOR_TURN = "馬達 %1 轉動 %2 度";
 	var OB_MOTOR_STOP = "馬達 %1 停止";
+	var OB_DEVICE_MOTOR = "馬達";
+	var OB_DEVICE_MOTOR_SETUP = "%1 接埠 %2 正方向 %3";
+	var OB_CLOCKWISE = "順時針";
+	var OB_COUNTERCLOCKWISE = "逆時針";
+	var OB_DEVICE_MOTOR_RUN = "%1 以 %2 %% 的功率啟動";
+	var OB_DEVICE_MOTOR_TURN = "%1 轉動 %2 度";
+	var OB_DEVICE_MOTOR_STOP = "%1 停止";
+	var OB_DEVICE_DRIVE = "車子";
+	var OB_DEVICE_DRIVE_SETUP = "%1 左輪 %2 右輪 %3";
+	var OB_DEVICE_LEFT_WHEEL = "左輪";
+	var OB_DEVICE_RIGHT_WHEEL = "右輪";
+	var OB_DEVICE_DRIVE_SPEED = "%1 移動速度設為 %2 %%";
+	var OB_DEVICE_DRIVE_TANK = "%1 以 %2 %3 %% 的速度移動";
+	var OB_DEVICE_DRIVE_STOP = "%1 停止移動";
+	var OB_DEVICE_SENSOR_SETUP = "%1 接埠 %2";
+	var OB_DEVICE_COLOR = "顏色感測器";
+	var OB_DEVICE_COLOR_REFLECT = "%1 反射光";
+	var OB_DEVICE_ULTRASONIC = "超音波感測器";
+	var OB_DEVICE_ULTRASONIC_DISTANCE = "%1 距離（公分）";
+	var OB_DEVICE_TOUCH = "觸碰感測器";
+	var OB_DEVICE_TOUCH_PRESSED = "%1 被按下？";
 	var OB_REFLECT = "%1 反射光";
 	var OB_ULTRA = "%1 超音波距離（公分）";
 	var OB_TOUCH = "%1 觸碰被按下？";
@@ -886,6 +961,27 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		OB_MOTOR_RUN,
 		OB_MOTOR_TURN,
 		OB_MOTOR_STOP,
+		OB_DEVICE_MOTOR,
+		OB_DEVICE_MOTOR_SETUP,
+		OB_CLOCKWISE,
+		OB_COUNTERCLOCKWISE,
+		OB_DEVICE_MOTOR_RUN,
+		OB_DEVICE_MOTOR_TURN,
+		OB_DEVICE_MOTOR_STOP,
+		OB_DEVICE_DRIVE,
+		OB_DEVICE_DRIVE_SETUP,
+		OB_DEVICE_LEFT_WHEEL,
+		OB_DEVICE_RIGHT_WHEEL,
+		OB_DEVICE_DRIVE_SPEED,
+		OB_DEVICE_DRIVE_TANK,
+		OB_DEVICE_DRIVE_STOP,
+		OB_DEVICE_SENSOR_SETUP,
+		OB_DEVICE_COLOR,
+		OB_DEVICE_COLOR_REFLECT,
+		OB_DEVICE_ULTRASONIC,
+		OB_DEVICE_ULTRASONIC_DISTANCE,
+		OB_DEVICE_TOUCH,
+		OB_DEVICE_TOUCH_PRESSED,
 		OB_REFLECT,
 		OB_ULTRA,
 		OB_TOUCH,
@@ -912,6 +1008,43 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 	var toolbox_exports = /* @__PURE__ */ __exportAll({ default: () => toolbox_default });
 	var toolbox_default = [
 		{
+			"id": "setup",
+			"contents": [
+				{
+					"kind": "sep",
+					"gap": "24"
+				},
+				{
+					"kind": "block",
+					"type": "ob_device_motor",
+					"fields": { "P": "A" }
+				},
+				{
+					"kind": "block",
+					"type": "ob_device_drive"
+				},
+				{
+					"kind": "sep",
+					"gap": "24"
+				},
+				{
+					"kind": "block",
+					"type": "ob_device_color",
+					"fields": { "P": "1" }
+				},
+				{
+					"kind": "block",
+					"type": "ob_device_ultrasonic",
+					"fields": { "P": "2" }
+				},
+				{
+					"kind": "block",
+					"type": "ob_device_touch",
+					"fields": { "P": "3" }
+				}
+			]
+		},
+		{
 			"id": "motion",
 			"name": "%{BKY_CAT_MOTION}",
 			"color": "#3B7BE0",
@@ -919,26 +1052,23 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 			"contents": [
 				{
 					"kind": "block",
-					"type": "ob_motor_run",
+					"type": "ob_device_motor_run",
 					"inputs": { "V": { "shadow": {
 						"type": "math_number",
 						"fields": { "NUM": 50 }
-					} } },
-					"fields": { "P": "A" }
+					} } }
 				},
 				{
 					"kind": "block",
-					"type": "ob_motor_turn",
+					"type": "ob_device_motor_turn",
 					"inputs": { "V": { "shadow": {
 						"type": "math_number",
 						"fields": { "NUM": 90 }
-					} } },
-					"fields": { "P": "A" }
+					} } }
 				},
 				{
 					"kind": "block",
-					"type": "ob_motor_stop",
-					"fields": { "P": "A" }
+					"type": "ob_device_motor_stop"
 				}
 			]
 		},
@@ -950,19 +1080,7 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 			"contents": [
 				{
 					"kind": "block",
-					"type": "ob_drive_motors",
-					"fields": {
-						"L": "B",
-						"R": "C"
-					}
-				},
-				{
-					"kind": "sep",
-					"gap": "24"
-				},
-				{
-					"kind": "block",
-					"type": "ob_drive_speed",
+					"type": "ob_device_drive_speed",
 					"inputs": { "V": { "shadow": {
 						"type": "math_number",
 						"fields": { "NUM": 50 }
@@ -970,7 +1088,7 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 				},
 				{
 					"kind": "block",
-					"type": "ob_tank",
+					"type": "ob_device_drive_tank",
 					"inputs": {
 						"L": { "shadow": {
 							"type": "math_number",
@@ -984,7 +1102,7 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 				},
 				{
 					"kind": "block",
-					"type": "ob_move_stop"
+					"type": "ob_device_drive_stop"
 				}
 			]
 		},
@@ -1045,18 +1163,15 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 			"contents": [
 				{
 					"kind": "block",
-					"type": "ob_reflect",
-					"fields": { "P": "1" }
+					"type": "ob_device_color_reflect"
 				},
 				{
 					"kind": "block",
-					"type": "ob_ultra",
-					"fields": { "P": "4" }
+					"type": "ob_device_ultrasonic_distance"
 				},
 				{
 					"kind": "block",
-					"type": "ob_touch",
-					"fields": { "P": "2" }
+					"type": "ob_device_touch_pressed"
 				},
 				{
 					"kind": "sep",
@@ -1074,6 +1189,8 @@ var __board = (function(__lib_registry_define, __lib_transports_bluetooth, __blo
 		"./definitions.json": definitions_exports,
 		"./generator/python.js": python_exports,
 		"./icon-blocks.json": icon_blocks_exports,
+		"./icons/ccw.svg": ccw_exports,
+		"./icons/cw.svg": cw_exports,
 		"./icons/display.svg": display_exports,
 		"./icons/icon-blocks/backward.svg": backward_exports,
 		"./icons/icon-blocks/beep.svg": beep_exports,
@@ -1748,7 +1865,7 @@ print(binascii.hexlify(obricks_ble.${name == null ? "current_name()" : `set_name
 	var zh_hant_exports = /* @__PURE__ */ __exportAll({ default: () => zh_hant_default });
 	var zh_hant_default;
 	var init_zh_hant = __esmMin((() => {
-		zh_hant_default = "ATK 開發板用 `obricks` 模組控制馬達、感測器、螢幕和聲音。用到的名稱先 import，再照下面的寫法使用；積木產生的程式也是這樣寫。\n\n## 開始寫：import\n\n只要 import 程式裡用到的名稱。\n\n```python\nfrom obricks import Motor, Port, drive\nfrom obricks import ColorSensor, UltrasonicSensor, TouchSensor\nfrom obricks import display, sound, timer\nimport time\n```\n\n## 埠：Port\n\n馬達接 `Port.A`～`Port.D`，感測器接 `Port.S1`～`Port.S4`（積木上顯示 Port1～Port4）。\n\n```python\nfrom obricks import Port\n\nPort.A  # 馬達埠 A\nPort.S1  # 感測器埠 1\n```\n\n## 馬達：Motor\n\n```python\nfrom obricks import Motor, Port\nimport time\n\nm = Motor(Port.A)  # A 埠的馬達\nm.run(50)  # 50% 功率一直轉\ntime.sleep(1)\nm.run(-50)  # 負數是反轉\ntime.sleep(1)\nm.stop()  # 停止\nm.turn(90)  # 轉 90 度\nm.turn(-180)  # 反轉 180 度\n```\n\n- `run(power)`：功率 -100～100（%），一直轉到 `stop()`\n- `turn(degrees)`：轉完才往下執行；角度可以是負數（反轉）。多工時寫 `await m.turn(90)`（見「同時做好幾件事」）\n\n## 移動：drive\n\n兩顆馬達當左右輪的機器人用 `drive`，預設左輪 B、右輪 C。\n\n```python\nfrom obricks import drive\nimport time\n\ndrive.tank(50, 50)  # 直走\ntime.sleep(2)\ndrive.tank(50, -50)  # 原地右轉\ntime.sleep(0.6)\ndrive.tank(30, 60)  # 往左彎\ntime.sleep(1)\ndrive.stop()  # 停止\ndrive.set_speed(40)  # 移動速度 40%\n```\n\n- `tank(left, right)`：左、右輪各自的速度 -100～100（%），一直走到 `stop()`；兩輪一樣是直走，一正一負是原地轉，一快一慢是轉彎\n- `set_speed(percent)`：設定移動速度 -100～100（%）\n\n## 換移動用的馬達：Motor.pair\n\n輪子不是接 B、C 時，用 `Motor.pair(左輪, 右輪)` 換掉 `drive`。\n\n```python\nfrom obricks import Motor, Port\n\ndrive = Motor.pair(Port.A, Port.D)  # 左輪 A、右輪 D\ndrive.tank(50, 50)\n```\n\n## 光感測器：ColorSensor\n\n```python\nfrom obricks import ColorSensor, Port\n\nlight = ColorSensor(Port.S1)\nvalue = light.reflected()  # 0～100，越亮越大\nprint(value)\n```\n\n## 超音波感測器：UltrasonicSensor\n\n```python\nfrom obricks import UltrasonicSensor, Port\n\neye = UltrasonicSensor(Port.S4)\nif eye.distance() < 10:  # 距離（公分）\n    print('太近了')\n```\n\n## 觸碰感測器：TouchSensor\n\n```python\nfrom obricks import TouchSensor, Port\nimport time\n\nbutton = TouchSensor(Port.S2)\nwhile not button.pressed():  # 按下是 True，沒按是 False\n    time.sleep(0.01)\nprint('按下了')\n```\n\n## 螢幕：display\n\n```python\nfrom obricks import display\n\ndisplay.text('Hello')  # 顯示文字\ndisplay.text(42)  # 數字也可以\ndisplay.clear()  # 清除螢幕\n```\n\n## 開發板的 LED：Pin(\"LED\")、Pin(23)\n\n開發板上有兩顆 LED，直接用 `machine` 的 `Pin` 控制（不在 `obricks` 模組裡），積木「開發板的 LED1／LED2」產生的也是這樣寫。\n\n- LED1：`Pin(\"LED\")`（WiFi 晶片的 WL_GPIO0）\n- LED2：`Pin(23)`（GPIO23）。只有 ATK 開發板有；一般的 Pico W、Pico 2 W 的 GPIO23 是 WiFi 晶片的電源，不要當 LED 用\n\n```python\nfrom machine import Pin\n\nonboard_led1 = Pin(\"LED\", Pin.OUT)\nonboard_led2 = Pin(23, Pin.OUT)\nonboard_led1.on()  # 打開\nonboard_led2.off()  # 關掉\nonboard_led1.toggle()  # 切換（亮↔暗）\n```\n\n## 聲音：sound\n\n```python\nfrom obricks import sound\n\nsound.tone(440, 0.5)  # 440 赫茲、0.5 秒\nsound.tone(523, 0.25)\n```\n\n`tone(frequency, seconds)` 播完才往下執行；多工時寫 `await sound.tone(440, 0.5)`。常用的音：C4 `262`、D4 `294`、E4 `330`、F4 `349`、G4 `392`、A4 `440`、B4 `494`、C5 `523`。\n\n## 等待和計時：time、timer\n\n```python\nfrom obricks import timer\nimport time\n\ntime.sleep(1)  # 等 1 秒\ntime.sleep(0.2)  # 等 0.2 秒\ntime.sleep_ms(200)  # 等 200 毫秒\n\nstart = timer()  # 程式開始到現在幾秒\ntime.sleep(1.5)\nprint(timer() - start)  # 經過了多久（秒）\n```\n\n## 主控台：print\n\n```python\nprint('Hello')  # 顯示在電腦的主控台\nprint('距離', 25, '公分')  # 一次印好幾個\n```\n\n## 同時做好幾件事：asyncio\n\n積木畫布上放兩個以上「當程式開始時」，產生的程式會用 MicroPython 內建的 asyncio 同時執行。自己寫程式碼時寫法一樣：每件事寫成一個 `async def`，用 `asyncio.gather` 一起執行。\n\n```python\nimport asyncio\nfrom machine import Pin\nfrom obricks import drive, ColorSensor, Port\n\nled = Pin(\"LED\", Pin.OUT)\n\nasync def blink():\n    while True:\n        led.toggle()\n        await asyncio.sleep(0.5)\n\nasync def follow_line():\n    sensor = ColorSensor(Port.S1)\n    while True:\n        error = sensor.reflected() - 50\n        drive.tank(45 + error * 0.9, 45 - error * 0.9)\n        await asyncio.sleep_ms(0)\n\nasync def main():\n    await asyncio.gather(blink(), follow_line())\n\nasyncio.new_event_loop()\nasyncio.run(main())\n```\n\n- 等待寫 `await asyncio.sleep(秒)`，不要用 `time.sleep`：`time.sleep` 等待時，其他工作也會停住\n- 會等到完成的指令（`turn`、`tone`）前面加 `await`，等待時其他工作繼續執行\n- 迴圈裡沒有任何 `await` 時，加上 `await asyncio.sleep_ms(0)`，讓其他工作有時間執行\n- `asyncio.new_event_loop()` 清除上一次執行（按停止中斷）留下的工作，放在 `asyncio.run` 前面\n\n## 範例：循線\n\n光感測器接 S1，照反射光和 45 的差距調整左右輪的速度。\n\n```python\nfrom obricks import ColorSensor, Port, drive\nimport time\n\nlight = ColorSensor(Port.S1)\nwhile True:\n    error = light.reflected() - 45\n    turn = error * 0.9\n    drive.tank(45 + turn, 45 - turn)\n    time.sleep(0.01)\n```\n";
+		zh_hant_default = "ATK 開發板用 `obricks` 模組控制馬達、感測器、螢幕和聲音。用到的名稱先 import，再照下面的寫法使用；積木產生的程式也是這樣寫。\n\n## 開始寫：import\n\n只要 import 程式裡用到的名稱。\n\n```python\nfrom obricks import Motor, MotorPair, Port\nfrom obricks import ColorSensor, UltrasonicSensor, TouchSensor\nfrom obricks import display, sound, timer\nimport time\n```\n\n## 埠：Port\n\n馬達接 `Port.A`～`Port.D`，感測器接 `Port.S1`～`Port.S4`（積木上顯示 Port1～Port4）。\n\n```python\nfrom obricks import Port\n\nPort.A  # 馬達埠 A\nPort.S1  # 感測器埠 1\n```\n\n## 馬達：Motor\n\n```python\nfrom obricks import Motor, Port\nimport time\n\nm = Motor(Port.A)  # A 埠的馬達\nm.run(50)  # 50% 功率一直轉\ntime.sleep(1)\nm.run(-50)  # 負數是反轉\ntime.sleep(1)\nm.stop()  # 停止\nm.turn(90)  # 轉 90 度\nm.turn(-180)  # 反轉 180 度\n```\n\n- `Motor(埠, 正方向)`：正方向預設為順時針；裝反的馬達寫 `Motor(Port.A, Direction.COUNTERCLOCKWISE)`，正數就會往另一邊轉\n- `run(power)`：功率 -100～100（%），一直轉到 `stop()`\n- `turn(degrees)`：轉完才往下執行；角度可以是負數（反轉）。多工時寫 `await m.turn(90)`（見「同時做好幾件事」）\n\n## 移動：MotorPair\n\n兩顆馬達當左右輪的機器人用 `MotorPair(左輪, 右輪)`，積木「搭建」中的「車子」產生的也是這樣寫。\n\n```python\nfrom obricks import Direction, Motor, MotorPair, Port\nimport time\n\nleft = Motor(Port.B, Direction.COUNTERCLOCKWISE)  # 左輪裝的方向相反\nright = Motor(Port.C)\nrobot = MotorPair(left, right)\nrobot.tank(50, 50)  # 直走\ntime.sleep(2)\nrobot.tank(50, -50)  # 原地右轉\ntime.sleep(0.6)\nrobot.tank(30, 60)  # 往左彎\ntime.sleep(1)\nrobot.stop()  # 停止\nrobot.set_speed(40)  # 移動速度 40%\n```\n\n- `tank(left, right)`：左、右輪各自的速度 -100～100（%），一直走到 `stop()`；兩輪一樣是直走，一正一負是原地轉，一快一慢是轉彎\n- `set_speed(percent)`：設定移動速度 -100～100（%）\n- 左右輪的馬達裝的方向通常相反：直走時變成原地轉，就把其中一顆馬達的正方向改成逆時針\n\n## 預設的移動馬達：drive\n\n以前的積木和圖示積木用 `drive`：預設左輪 B、右輪 C。輪子接在其他埠時，用 `Motor.pair(左輪, 右輪)` 換掉。\n\n```python\nfrom obricks import Motor, Port, drive\n\ndrive.tank(50, 50)\ndrive = Motor.pair(Port.A, Port.D)  # 左輪 A、右輪 D\n```\n\n## 光感測器：ColorSensor\n\n```python\nfrom obricks import ColorSensor, Port\n\nlight = ColorSensor(Port.S1)\nvalue = light.reflected()  # 0～100，越亮越大\nprint(value)\n```\n\n## 超音波感測器：UltrasonicSensor\n\n```python\nfrom obricks import UltrasonicSensor, Port\n\neye = UltrasonicSensor(Port.S4)\nif eye.distance() < 10:  # 距離（公分）\n    print('太近了')\n```\n\n## 觸碰感測器：TouchSensor\n\n```python\nfrom obricks import TouchSensor, Port\nimport time\n\nbutton = TouchSensor(Port.S2)\nwhile not button.pressed():  # 按下是 True，沒按是 False\n    time.sleep(0.01)\nprint('按下了')\n```\n\n## 螢幕：display\n\n```python\nfrom obricks import display\n\ndisplay.text('Hello')  # 顯示文字\ndisplay.text(42)  # 數字也可以\ndisplay.clear()  # 清除螢幕\n```\n\n## 開發板的 LED：Pin(\"LED\")、Pin(23)\n\n開發板上有兩顆 LED，直接用 `machine` 的 `Pin` 控制（不在 `obricks` 模組裡），積木「開發板的 LED1／LED2」產生的也是這樣寫。\n\n- LED1：`Pin(\"LED\")`（WiFi 晶片的 WL_GPIO0）\n- LED2：`Pin(23)`（GPIO23）。只有 ATK 開發板有；一般的 Pico W、Pico 2 W 的 GPIO23 是 WiFi 晶片的電源，不要當 LED 用\n\n```python\nfrom machine import Pin\n\nonboard_led1 = Pin(\"LED\", Pin.OUT)\nonboard_led2 = Pin(23, Pin.OUT)\nonboard_led1.on()  # 打開\nonboard_led2.off()  # 關掉\nonboard_led1.toggle()  # 切換（亮↔暗）\n```\n\n## 聲音：sound\n\n```python\nfrom obricks import sound\n\nsound.tone(440, 0.5)  # 440 赫茲、0.5 秒\nsound.tone(523, 0.25)\n```\n\n`tone(frequency, seconds)` 播完才往下執行；多工時寫 `await sound.tone(440, 0.5)`。常用的音：C4 `262`、D4 `294`、E4 `330`、F4 `349`、G4 `392`、A4 `440`、B4 `494`、C5 `523`。\n\n## 等待和計時：time、timer\n\n```python\nfrom obricks import timer\nimport time\n\ntime.sleep(1)  # 等 1 秒\ntime.sleep(0.2)  # 等 0.2 秒\ntime.sleep_ms(200)  # 等 200 毫秒\n\nstart = timer()  # 程式開始到現在幾秒\ntime.sleep(1.5)\nprint(timer() - start)  # 經過了多久（秒）\n```\n\n## 主控台：print\n\n```python\nprint('Hello')  # 顯示在電腦的主控台\nprint('距離', 25, '公分')  # 一次印好幾個\n```\n\n## 同時做好幾件事：asyncio\n\n積木畫布上放兩個以上「當程式開始時」，產生的程式會用 MicroPython 內建的 asyncio 同時執行。自己寫程式碼時寫法一樣：每件事寫成一個 `async def`，用 `asyncio.gather` 一起執行。\n\n```python\nimport asyncio\nfrom machine import Pin\nfrom obricks import drive, ColorSensor, Port\n\nled = Pin(\"LED\", Pin.OUT)\n\nasync def blink():\n    while True:\n        led.toggle()\n        await asyncio.sleep(0.5)\n\nasync def follow_line():\n    sensor = ColorSensor(Port.S1)\n    while True:\n        error = sensor.reflected() - 50\n        drive.tank(45 + error * 0.9, 45 - error * 0.9)\n        await asyncio.sleep_ms(0)\n\nasync def main():\n    await asyncio.gather(blink(), follow_line())\n\nasyncio.new_event_loop()\nasyncio.run(main())\n```\n\n- 等待寫 `await asyncio.sleep(秒)`，不要用 `time.sleep`：`time.sleep` 等待時，其他工作也會停住\n- 會等到完成的指令（`turn`、`tone`）前面加 `await`，等待時其他工作繼續執行\n- 迴圈裡沒有任何 `await` 時，加上 `await asyncio.sleep_ms(0)`，讓其他工作有時間執行\n- `asyncio.new_event_loop()` 清除上一次執行（按停止中斷）留下的工作，放在 `asyncio.run` 前面\n\n## 範例：循線\n\n光感測器接 S1，照反射光和 45 的差距調整左右輪的速度。\n\n```python\nfrom obricks import ColorSensor, Port, drive\nimport time\n\nlight = ColorSensor(Port.S1)\nwhile True:\n    error = light.reflected() - 45\n    turn = error * 0.9\n    drive.tank(45 + turn, 45 - turn)\n    time.sleep(0.01)\n```\n";
 	}));
 	// ../../obricks-board-obricks/stubs/rp2350.json
 	var rp2350_exports = /* @__PURE__ */ __exportAll({
@@ -2061,7 +2178,7 @@ print(binascii.hexlify(obricks_ble.${name == null ? "current_name()" : `set_name
 			"typings/_mpy_shed/subscriptable.pyi": "from typing import Protocol, TypeVar, runtime_checkable\r\n\r\n_T_Co = TypeVar(\"_T_Co\", covariant=True)\r\n\r\n@runtime_checkable\r\nclass Subscriptable(Protocol[_T_Co]):\r\n    \"\"\"A `Protocol` (structurally typed) for an object that is subscriptable and of finite length.\"\"\"\r\n\r\n    __slots__ = ()\r\n    def __len__(self) -> int:\r\n        \"\"\"Number of elements, normally called via `len(x)` where `x` is an object that implements this protocol.\"\"\"\r\n\r\n    def __getitem__(self, index: int) -> _T_Co:\r\n        \"\"\"\r\n        Element at the given index,\r\n        normally called via `x[index]` where `x` is an object that implements this protocol.\r\n        \"\"\"\r\n",
 			"typeshed/stdlib/sre_parse.pyi": "import sys\nfrom collections.abc import Iterable\nfrom re import Match\nfrom re import Pattern as _Pattern\nfrom sre_constants import _NamedIntConstant as _NIC\nfrom sre_constants import error as _Error\nfrom typing import Any, overload\n\nfrom typing_extensions import TypeAlias\n\nSPECIAL_CHARS: str\nREPEAT_CHARS: str\nDIGITS: frozenset[str]\nOCTDIGITS: frozenset[str]\nHEXDIGITS: frozenset[str]\nASCIILETTERS: frozenset[str]\nWHITESPACE: frozenset[str]\nESCAPES: dict[str, tuple[_NIC, int]]\nCATEGORIES: dict[str, tuple[_NIC, _NIC] | tuple[_NIC, list[tuple[_NIC, _NIC]]]]\nFLAGS: dict[str, int]\nTYPE_FLAGS: int\nGLOBAL_FLAGS: int\n\nif sys.version_info >= (3, 11):\n    MAXWIDTH: int\n\nif sys.version_info < (3, 11):\n    class Verbose(Exception): ...\n\n_OpSubpatternType: TypeAlias = tuple[int | None, int, int, SubPattern]\n_OpGroupRefExistsType: TypeAlias = tuple[int, SubPattern, SubPattern]\n_OpInType: TypeAlias = list[tuple[_NIC, int]]\n_OpBranchType: TypeAlias = tuple[None, list[SubPattern]]\n_AvType: TypeAlias = _OpInType | _OpBranchType | Iterable[SubPattern] | _OpGroupRefExistsType | _OpSubpatternType\n_CodeType: TypeAlias = tuple[_NIC, _AvType]\n\nclass State:\n    flags: int\n    groupdict: dict[str, int]\n    groupwidths: list[int | None]\n    lookbehindgroups: int | None\n    @property\n    def groups(self) -> int: ...\n    def opengroup(self, name: str | None = ...) -> int: ...\n    def closegroup(self, gid: int, p: SubPattern) -> None: ...\n    def checkgroup(self, gid: int) -> bool: ...\n    def checklookbehindgroup(self, gid: int, source: Tokenizer) -> None: ...\n\nclass SubPattern:\n    data: list[_CodeType]\n    width: int | None\n    state: State\n\n    def __init__(self, state: State, data: list[_CodeType] | None = None) -> None: ...\n    def dump(self, level: int = 0) -> None: ...\n    def __len__(self) -> int: ...\n    def __delitem__(self, index: int | slice) -> None: ...\n    def __getitem__(self, index: int | slice) -> SubPattern | _CodeType: ...\n    def __setitem__(self, index: int | slice, code: _CodeType) -> None: ...\n    def insert(self, index: int, code: _CodeType) -> None: ...\n    def append(self, code: _CodeType) -> None: ...\n    def getwidth(self) -> tuple[int, int]: ...\n\nclass Tokenizer:\n    istext: bool\n    string: Any\n    decoded_string: str\n    index: int\n    next: str | None\n    def __init__(self, string: Any) -> None: ...\n    def match(self, char: str) -> bool: ...\n    def get(self) -> str | None: ...\n    def getwhile(self, n: int, charset: Iterable[str]) -> str: ...\n    def getuntil(self, terminator: str, name: str) -> str: ...\n    @property\n    def pos(self) -> int: ...\n    def tell(self) -> int: ...\n    def seek(self, index: int) -> None: ...\n    def error(self, msg: str, offset: int = 0) -> _Error: ...\n\n    if sys.version_info >= (3, 12):\n        def checkgroupname(self, name: str, offset: int) -> None: ...\n    elif sys.version_info >= (3, 11):\n        def checkgroupname(self, name: str, offset: int, nested: int) -> None: ...\n\ndef fix_flags(src: str | bytes, flags: int) -> int: ...\n\n_TemplateType: TypeAlias = tuple[list[tuple[int, int]], list[str | None]]\n_TemplateByteType: TypeAlias = tuple[list[tuple[int, int]], list[bytes | None]]\n\nif sys.version_info >= (3, 12):\n    @overload\n    def parse_template(source: str, pattern: _Pattern[Any]) -> _TemplateType: ...\n    @overload\n    def parse_template(source: bytes, pattern: _Pattern[Any]) -> _TemplateByteType: ...\n\nelse:\n    @overload\n    def parse_template(source: str, state: _Pattern[Any]) -> _TemplateType: ...\n    @overload\n    def parse_template(source: bytes, state: _Pattern[Any]) -> _TemplateByteType: ...\n\ndef parse(str: str, flags: int = 0, state: State | None = None) -> SubPattern: ...\n\nif sys.version_info < (3, 12):\n    def expand_template(template: _TemplateType, match: Match[Any]) -> str: ...\n",
 			"typeshed/stdlib/VERSIONS": "# The structure of this file is as follows:\n# - Blank lines and comments starting with `#` are ignored.\n# - Lines contain the name of a module, followed by a colon,\n#   a space, and a version range (for example: `symbol: 3.0-3.9`).\n#\n# Version ranges may be of the form \"X.Y-A.B\" or \"X.Y-\". The\n# first form means that a module was introduced in version X.Y and last\n# available in version A.B. The second form means that the module was\n# introduced in version X.Y and is still available in the latest\n# version of Python.\n#\n# If a submodule is not listed separately, it has the same lifetime as\n# its parent module.\n#\n# Python versions before 3.0 are ignored, so any module that was already\n# present in 3.0 will have \"3.0\" as its minimum version. Version ranges\n# for unsupported versions of Python 3 are generally accurate but we do\n# not guarantee their correctness.\n\n__future__: 3.0-\n__main__: 3.0-\n_ast: 3.0-\n_asyncio: 3.0-\n_bisect: 3.0-\n_blake2: 3.6-\n_bootlocale: 3.4-3.9\n_codecs: 3.0-\n_collections_abc: 3.3-\n_compat_pickle: 3.1-\n_compression: 3.5-\n_csv: 3.0-\n_ctypes: 3.0-\n_curses: 3.0-\n_decimal: 3.3-\n_dummy_thread: 3.0-3.8\n_dummy_threading: 3.0-3.8\n_frozen_importlib: 3.0-\n_frozen_importlib_external: 3.5-\n_heapq: 3.0-\n_imp: 3.0-\n_interpchannels: 3.13-\n_interpqueues: 3.13-\n_interpreters: 3.13-\n_io: 3.0-\n_json: 3.0-\n_locale: 3.0-\n_lsprof: 3.0-\n_markupbase: 3.0-\n_msi: 3.0-3.12\n_operator: 3.4-\n_osx_support: 3.0-\n_posixsubprocess: 3.2-\n_py_abc: 3.7-\n_pydecimal: 3.5-\n_random: 3.0-\n_sitebuiltins: 3.4-\n_socket: 3.0-  # present in 3.0 at runtime, but not in typeshed\n_sqlite3: 3.0-\n_ssl: 3.0-\n_stat: 3.4-\n_thread: 3.0-\n_threading_local: 3.0-\n_tkinter: 3.0-\n_tracemalloc: 3.4-\n_typeshed: 3.0-  # not present at runtime, only for type checking\n_warnings: 3.0-\n_weakref: 3.0-\n_weakrefset: 3.0-\n_winapi: 3.3-\nabc: 3.0-\naifc: 3.0-3.12\nantigravity: 3.0-\nargparse: 3.0-\narray: 3.0-\nast: 3.0-\nasynchat: 3.0-3.11\nasyncio: 3.4-\nasyncio.exceptions: 3.8-\nasyncio.format_helpers: 3.7-\nasyncio.mixins: 3.10-\nasyncio.runners: 3.7-\nasyncio.staggered: 3.8-\nasyncio.taskgroups: 3.11-\nasyncio.threads: 3.9-\nasyncio.timeouts: 3.11-\nasyncio.trsock: 3.8-\nasyncore: 3.0-3.11\natexit: 3.0-\naudioop: 3.0-3.12\nbase64: 3.0-\nbdb: 3.0-\nbinascii: 3.0-\nbinhex: 3.0-3.10\nbisect: 3.0-\nbuiltins: 3.0-\nbz2: 3.0-\ncProfile: 3.0-\ncalendar: 3.0-\ncgi: 3.0-3.12\ncgitb: 3.0-3.12\nchunk: 3.0-3.12\ncmath: 3.0-\ncmd: 3.0-\ncode: 3.0-\ncodecs: 3.0-\ncodeop: 3.0-\ncollections: 3.0-\ncollections.abc: 3.3-\ncolorsys: 3.0-\ncompileall: 3.0-\nconcurrent: 3.2-\nconfigparser: 3.0-\ncontextlib: 3.0-\ncontextvars: 3.7-\ncopy: 3.0-\ncopyreg: 3.0-\ncrypt: 3.0-3.12\ncsv: 3.0-\nctypes: 3.0-\ncurses: 3.0-\ndataclasses: 3.7-\ndatetime: 3.0-\ndbm: 3.0-\ndbm.sqlite3: 3.13-\ndecimal: 3.0-\ndifflib: 3.0-\ndis: 3.0-\ndistutils: 3.0-3.11\ndistutils.command.bdist_msi: 3.0-3.10\ndistutils.command.bdist_wininst: 3.0-3.9\ndoctest: 3.0-\ndummy_threading: 3.0-3.8\nemail: 3.0-\nencodings: 3.0-\nensurepip: 3.0-\nenum: 3.4-\nerrno: 3.0-\nfaulthandler: 3.3-\nfcntl: 3.0-\nfilecmp: 3.0-\nfileinput: 3.0-\nfnmatch: 3.0-\nformatter: 3.0-3.9\nfractions: 3.0-\nftplib: 3.0-\nfunctools: 3.0-\ngc: 3.0-\ngenericpath: 3.0-\ngetopt: 3.0-\ngetpass: 3.0-\ngettext: 3.0-\nglob: 3.0-\ngraphlib: 3.9-\ngrp: 3.0-\ngzip: 3.0-\nhashlib: 3.0-\nheapq: 3.0-\nhmac: 3.0-\nhtml: 3.0-\nhttp: 3.0-\nimaplib: 3.0-\nimghdr: 3.0-3.12\nimp: 3.0-3.11\nimportlib: 3.0-\nimportlib._abc: 3.10-\nimportlib._bootstrap: 3.0-\nimportlib._bootstrap_external: 3.5-\nimportlib.metadata: 3.8-\nimportlib.metadata._meta: 3.10-\nimportlib.metadata.diagnose: 3.13-\nimportlib.readers: 3.10-\nimportlib.resources: 3.7-\nimportlib.resources._common: 3.11-\nimportlib.resources._functional: 3.13-\nimportlib.resources.abc: 3.11-\nimportlib.resources.readers: 3.11-\nimportlib.resources.simple: 3.11-\nimportlib.simple: 3.11-\ninspect: 3.0-\nio: 3.0-\nipaddress: 3.3-\nitertools: 3.0-\njson: 3.0-\nkeyword: 3.0-\nlib2to3: 3.0-3.12\nlinecache: 3.0-\nlocale: 3.0-\nlogging: 3.0-\nlzma: 3.3-\nmailbox: 3.0-\nmailcap: 3.0-3.12\nmarshal: 3.0-\nmath: 3.0-\nmimetypes: 3.0-\nmmap: 3.0-\nmodulefinder: 3.0-\nmsilib: 3.0-3.12\nmsvcrt: 3.0-\nmultiprocessing: 3.0-\nmultiprocessing.resource_tracker: 3.8-\nmultiprocessing.shared_memory: 3.8-\nnetrc: 3.0-\nnis: 3.0-3.12\nnntplib: 3.0-3.12\nnt: 3.0-\nntpath: 3.0-\nnturl2path: 3.0-\nnumbers: 3.0-\nopcode: 3.0-\noperator: 3.0-\noptparse: 3.0-\nos: 3.0-\nossaudiodev: 3.0-3.12\nparser: 3.0-3.9\npathlib: 3.4-\npdb: 3.0-\npickle: 3.0-\npickletools: 3.0-\npipes: 3.0-3.12\npkgutil: 3.0-\nplatform: 3.0-\nplistlib: 3.0-\npoplib: 3.0-\nposix: 3.0-\nposixpath: 3.0-\npprint: 3.0-\nprofile: 3.0-\npstats: 3.0-\npty: 3.0-\npwd: 3.0-\npy_compile: 3.0-\npyclbr: 3.0-\npydoc: 3.0-\npydoc_data: 3.0-\npyexpat: 3.0-\nqueue: 3.0-\nquopri: 3.0-\nrandom: 3.0-\nre: 3.0-\nreadline: 3.0-\nreprlib: 3.0-\nresource: 3.0-\nrlcompleter: 3.0-\nrunpy: 3.0-\nsched: 3.0-\nsecrets: 3.6-\nselect: 3.0-\nselectors: 3.4-\nshelve: 3.0-\nshlex: 3.0-\nshutil: 3.0-\nsignal: 3.0-\nsite: 3.0-\nsmtpd: 3.0-3.11\nsmtplib: 3.0-\nsndhdr: 3.0-3.12\nsocket: 3.0-\nsocketserver: 3.0-\nspwd: 3.0-3.12\nsqlite3: 3.0-\nsre_compile: 3.0-\nsre_constants: 3.0-\nsre_parse: 3.0-\nssl: 3.0-\nstat: 3.0-\nstatistics: 3.4-\nstring: 3.0-\nstringprep: 3.0-\nstruct: 3.0-\nsubprocess: 3.0-\nsunau: 3.0-3.12\nsymbol: 3.0-3.9\nsymtable: 3.0-\nsys: 3.0-\nsys._monitoring: 3.12-  # Doesn't actually exist. See comments in the stub.\nsysconfig: 3.0-\nsyslog: 3.0-\ntabnanny: 3.0-\ntarfile: 3.0-\ntelnetlib: 3.0-3.12\ntempfile: 3.0-\ntermios: 3.0-\ntextwrap: 3.0-\nthis: 3.0-\nthreading: 3.0-\ntime: 3.0-\ntimeit: 3.0-\ntkinter: 3.0-\ntkinter.tix: 3.0-3.12\ntoken: 3.0-\ntokenize: 3.0-\ntomllib: 3.11-\ntrace: 3.0-\ntraceback: 3.0-\ntracemalloc: 3.4-\ntty: 3.0-\nturtle: 3.0-\ntypes: 3.0-\ntyping: 3.5-\ntyping_extensions: 3.0-\nunicodedata: 3.0-\nunittest: 3.0-\nunittest._log: 3.9-\nunittest.async_case: 3.8-\nurllib: 3.0-\nuu: 3.0-3.12\nuuid: 3.0-\nvenv: 3.3-\nwarnings: 3.0-\nwave: 3.0-\nweakref: 3.0-\nwebbrowser: 3.0-\nwinreg: 3.0-\nwinsound: 3.0-\nwsgiref: 3.0-\nwsgiref.types: 3.11-\nxdrlib: 3.0-3.12\nxml: 3.0-\nxmlrpc: 3.0-\nxxlimited: 3.2-\nzipapp: 3.5-\nzipfile: 3.0-\nzipfile._path: 3.12-\nzipimport: 3.0-\nzlib: 3.0-\nzoneinfo: 3.9-\n",
-			"typings/obricks.pyi": "# O Bricks 主機的 obricks 模組：程式碼編輯器智慧提示用的型別資料（主機上不會用到這個檔案）\n#\n# O Bricks 積木產生的程式碼用這套 API（blocks/generators/python.js）。主機韌體還沒有實作這個模組，\n# 這份是先訂好的介面：韌體之後照這裡的名稱、參數實作；改了積木產生的程式碼，這裡也要跟著改。\n# 型別名稱前面有底線的（例如 _MotorPort）是這裡為了描述而取的名稱，程式裡不要直接用。\n#\n# 多工（asyncio）：需要等待完成的方法（Motor.turn、_Sound.tone）回傳 _MaybeAwaitable。\n#   在 asyncio 的工作（async def）中以 await 呼叫時，等待期間讓其他工作繼續執行；\n#   未在 asyncio 的工作中呼叫時，與一般方法相同，完成後才往下執行。寫法與 Pybricks 的 MaybeAwaitable 相同。\n#   韌體實作方式：在 asyncio 的工作中呼叫時回傳可 await 的物件，否則直接等待完成後回傳 None。\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from typing import Awaitable\n\n    class _MaybeAwaitable(None, Awaitable[None]): ...\n\n# MARK: 埠\n\nclass _MotorPort:\n    \"\"\"馬達埠（Port.A、Port.B、Port.C）\"\"\"\n\nclass _SensorPort:\n    \"\"\"感測器埠（Port.S1～Port.S4）\"\"\"\n\nclass Port:\n    \"\"\"主機的埠：馬達接 A～D，感測器接 S1～S4（積木上顯示 Port1～Port4）\"\"\"\n    A: _MotorPort\n    B: _MotorPort\n    C: _MotorPort\n    D: _MotorPort\n    S1: _SensorPort\n    S2: _SensorPort\n    S3: _SensorPort\n    S4: _SensorPort\n\n# MARK: 馬達\n\nclass MotorPair:\n    \"\"\"兩顆一起動的移動馬達（Motor.pair 回傳）\"\"\"\n\n    def set_speed(self, percent: float) -> None:\n        \"\"\"設定移動速度（-100～100，%），之後的移動都用這個速度\"\"\"\n\n    def tank(self, left: float, right: float) -> None:\n        \"\"\"左、右輪各用不同的速度移動（-100～100，%），直到停止\"\"\"\n\n    def stop(self) -> None:\n        \"\"\"停止移動\"\"\"\n\nclass Motor:\n    \"\"\"接在馬達埠上的馬達\"\"\"\n\n    def __init__(self, port: _MotorPort) -> None:\n        \"\"\"port：Port.A、Port.B 或 Port.C\"\"\"\n\n    def run(self, power: float) -> None:\n        \"\"\"以功率 power（-100～100，%）一直轉，負數是反轉，直到停止\"\"\"\n\n    def turn(self, degrees: float) -> _MaybeAwaitable:\n        \"\"\"轉動 degrees 度（負數是反轉），轉完才往下執行；多工時寫 await motor.turn(…)\"\"\"\n\n    def stop(self) -> None:\n        \"\"\"停止\"\"\"\n\n    @staticmethod\n    def pair(left: _MotorPort, right: _MotorPort) -> MotorPair:\n        \"\"\"用兩顆馬達當左、右輪，回傳一起動的移動馬達\"\"\"\n\ndrive: MotorPair\n\"\"\"預設的移動馬達：左輪 B、右輪 C（積木「設定移動馬達」會換成 drive = Motor.pair(…)）\"\"\"\n\n# MARK: 感測器\n\nclass ColorSensor:\n    \"\"\"接在感測器埠上的光（顏色）感測器\"\"\"\n\n    def __init__(self, port: _SensorPort) -> None:\n        \"\"\"port：Port.S1～Port.S4\"\"\"\n\n    def reflected(self) -> int:\n        \"\"\"反射光的強度（0～100，%），越亮越大\"\"\"\n\nclass UltrasonicSensor:\n    \"\"\"接在感測器埠上的超音波感測器\"\"\"\n\n    def __init__(self, port: _SensorPort) -> None:\n        \"\"\"port：Port.S1～Port.S4\"\"\"\n\n    def distance(self) -> float:\n        \"\"\"和前方物體的距離（公分）\"\"\"\n\nclass TouchSensor:\n    \"\"\"接在感測器埠上的觸碰感測器\"\"\"\n\n    def __init__(self, port: _SensorPort) -> None:\n        \"\"\"port：Port.S1～Port.S4\"\"\"\n\n    def pressed(self) -> bool:\n        \"\"\"有沒有被按下\"\"\"\n\n# MARK: 螢幕、聲音、計時器\n\nclass _Display:\n    \"\"\"主機的螢幕（display）\"\"\"\n\n    def text(self, value: object) -> None:\n        \"\"\"顯示文字；數字會換成文字顯示\"\"\"\n\n    def clear(self) -> None:\n        \"\"\"清除螢幕\"\"\"\n\ndisplay: _Display\n\"\"\"主機的螢幕\"\"\"\n\nclass _Sound:\n    \"\"\"主機的喇叭（sound）\"\"\"\n\n    def tone(self, frequency: float, seconds: float) -> _MaybeAwaitable:\n        \"\"\"播放 frequency 赫茲的聲音 seconds 秒，播完才往下執行；多工時寫 await sound.tone(…)\"\"\"\n\nsound: _Sound\n\"\"\"主機的喇叭\"\"\"\n\ndef timer() -> float:\n    \"\"\"程式開始到現在經過的時間（秒）\"\"\"\n",
+			"typings/obricks.pyi": "# O Bricks 主機的 obricks 模組：程式碼編輯器智慧提示用的型別資料（主機上不會用到這個檔案）\n#\n# O Bricks 積木產生的程式碼用這套 API（blocks/generators/python.js）。主機韌體還沒有實作這個模組，\n# 這份是先訂好的介面：韌體之後照這裡的名稱、參數實作；改了積木產生的程式碼，這裡也要跟著改。\n# 型別名稱前面有底線的（例如 _MotorPort）是這裡為了描述而取的名稱，程式裡不要直接用。\n#\n# 多工（asyncio）：需要等待完成的方法（Motor.turn、_Sound.tone）回傳 _MaybeAwaitable。\n#   在 asyncio 的工作（async def）中以 await 呼叫時，等待期間讓其他工作繼續執行；\n#   未在 asyncio 的工作中呼叫時，與一般方法相同，完成後才往下執行。寫法與 Pybricks 的 MaybeAwaitable 相同。\n#   韌體實作方式：在 asyncio 的工作中呼叫時回傳可 await 的物件，否則直接等待完成後回傳 None。\n\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from typing import Awaitable\n\n    class _MaybeAwaitable(None, Awaitable[None]): ...\n\n# MARK: 埠\n\nclass _MotorPort:\n    \"\"\"馬達埠（Port.A、Port.B、Port.C）\"\"\"\n\nclass _SensorPort:\n    \"\"\"感測器埠（Port.S1～Port.S4）\"\"\"\n\nclass Port:\n    \"\"\"主機的埠：馬達接 A～D，感測器接 S1～S4（積木上顯示 Port1～Port4）\"\"\"\n    A: _MotorPort\n    B: _MotorPort\n    C: _MotorPort\n    D: _MotorPort\n    S1: _SensorPort\n    S2: _SensorPort\n    S3: _SensorPort\n    S4: _SensorPort\n\n# MARK: 馬達\n\nclass _Direction: ...\n\nclass Direction:\n    \"\"\"馬達的正方向（從輸出軸的正面看）\"\"\"\n    CLOCKWISE: _Direction\n    COUNTERCLOCKWISE: _Direction\n\nclass MotorPair:\n    \"\"\"兩顆一起動的移動馬達（車子的左、右輪）\"\"\"\n\n    def __init__(self, left: Motor, right: Motor) -> None:\n        \"\"\"left、right：左輪、右輪的馬達，例如 MotorPair(Motor(Port.B), Motor(Port.C))。正方向依各馬達的設定\"\"\"\n\n    def set_speed(self, percent: float) -> None:\n        \"\"\"設定移動速度（-100～100，%），之後的移動都用這個速度\"\"\"\n\n    def tank(self, left: float, right: float) -> None:\n        \"\"\"左、右輪各用不同的速度移動（-100～100，%），直到停止\"\"\"\n\n    def stop(self) -> None:\n        \"\"\"停止移動\"\"\"\n\nclass Motor:\n    \"\"\"接在馬達埠上的馬達\"\"\"\n\n    def __init__(self, port: _MotorPort, positive_direction: _Direction = Direction.CLOCKWISE) -> None:\n        \"\"\"port：Port.A～Port.D；positive_direction：功率、角度為正數時的轉動方向（預設順時針）\"\"\"\n\n    def run(self, power: float) -> None:\n        \"\"\"以功率 power（-100～100，%）一直轉，負數是反轉，直到停止\"\"\"\n\n    def turn(self, degrees: float) -> _MaybeAwaitable:\n        \"\"\"轉動 degrees 度（負數是反轉），轉完才往下執行；多工時寫 await motor.turn(…)\"\"\"\n\n    def stop(self) -> None:\n        \"\"\"停止\"\"\"\n\n    @staticmethod\n    def pair(left: _MotorPort, right: _MotorPort) -> MotorPair:\n        \"\"\"用兩顆馬達當左、右輪，回傳一起動的移動馬達\"\"\"\n\ndrive: MotorPair\n\"\"\"預設的移動馬達：左輪 B、右輪 C（積木「設定移動馬達」會換成 drive = Motor.pair(…)）\"\"\"\n\n# MARK: 感測器\n\nclass ColorSensor:\n    \"\"\"接在感測器埠上的光（顏色）感測器\"\"\"\n\n    def __init__(self, port: _SensorPort) -> None:\n        \"\"\"port：Port.S1～Port.S4\"\"\"\n\n    def reflected(self) -> int:\n        \"\"\"反射光的強度（0～100，%），越亮越大\"\"\"\n\nclass UltrasonicSensor:\n    \"\"\"接在感測器埠上的超音波感測器\"\"\"\n\n    def __init__(self, port: _SensorPort) -> None:\n        \"\"\"port：Port.S1～Port.S4\"\"\"\n\n    def distance(self) -> float:\n        \"\"\"和前方物體的距離（公分）\"\"\"\n\nclass TouchSensor:\n    \"\"\"接在感測器埠上的觸碰感測器\"\"\"\n\n    def __init__(self, port: _SensorPort) -> None:\n        \"\"\"port：Port.S1～Port.S4\"\"\"\n\n    def pressed(self) -> bool:\n        \"\"\"有沒有被按下\"\"\"\n\n# MARK: 螢幕、聲音、計時器\n\nclass _Display:\n    \"\"\"主機的螢幕（display）\"\"\"\n\n    def text(self, value: object) -> None:\n        \"\"\"顯示文字；數字會換成文字顯示\"\"\"\n\n    def clear(self) -> None:\n        \"\"\"清除螢幕\"\"\"\n\ndisplay: _Display\n\"\"\"主機的螢幕\"\"\"\n\nclass _Sound:\n    \"\"\"主機的喇叭（sound）\"\"\"\n\n    def tone(self, frequency: float, seconds: float) -> _MaybeAwaitable:\n        \"\"\"播放 frequency 赫茲的聲音 seconds 秒，播完才往下執行；多工時寫 await sound.tone(…)\"\"\"\n\nsound: _Sound\n\"\"\"主機的喇叭\"\"\"\n\ndef timer() -> float:\n    \"\"\"程式開始到現在經過的時間（秒）\"\"\"\n",
 			importable,
 			modules
 		};
@@ -2069,7 +2186,11 @@ print(binascii.hexlify(obricks_ble.${name == null ? "current_name()" : `set_name
 	// ../../obricks-board-obricks/index.js
 	var MICROPYTHON = {
 		protocol: "obricks",
-		blocks: ["core", "obricks"],
+		blocks: [
+			"setup",
+			"core",
+			"obricks"
+		],
 		imports: [],
 		hiddenFiles: [
 			"/boot.py",
@@ -2115,7 +2236,11 @@ print(binascii.hexlify(obricks_ble.${name == null ? "current_name()" : `set_name
 			targets: {
 				micropython: MICROPYTHON_RP2,
 				cpp: {
-					blocks: ["core", "obricks"],
+					blocks: [
+						"setup",
+						"core",
+						"obricks"
+					],
 					generator: null
 				}
 			},

@@ -6,6 +6,79 @@
       "languageVersion": 0,
       "blocks": [
         {
+          "type": "ob_setup",
+          "id": "setup",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_device_motor",
+              "id": "dev_B_setup",
+              "fields": {
+                "DEV": {
+                  "id": "dev_B"
+                },
+                "P": "B",
+                "DIR": "COUNTERCLOCKWISE"
+              },
+              "next": {
+                "block": {
+                  "type": "ob_device_motor",
+                  "id": "dev_C_setup",
+                  "fields": {
+                    "DEV": {
+                      "id": "dev_C"
+                    },
+                    "P": "C",
+                    "DIR": "CLOCKWISE"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ob_device_drive",
+                      "id": "dev_robot_setup",
+                      "fields": {
+                        "DEV": {
+                          "id": "dev_robot"
+                        },
+                        "L": {
+                          "id": "dev_B"
+                        },
+                        "R": {
+                          "id": "dev_C"
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ob_device_color",
+                          "id": "dev_light_line_setup",
+                          "fields": {
+                            "DEV": {
+                              "id": "dev_light_line"
+                            },
+                            "P": "1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "ob_device_color",
+                              "id": "dev_light_mark_setup",
+                              "fields": {
+                                "DEV": {
+                                  "id": "dev_light_mark"
+                                },
+                                "P": "2"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
           "type": "ob_start",
           "icons": {
             "comment": {
@@ -16,7 +89,7 @@
             }
           },
           "x": 40,
-          "y": 40,
+          "y": 410,
           "next": {
             "block": {
               "type": "variables_set",
@@ -63,38 +136,110 @@
                   },
                   "next": {
                     "block": {
-                      "type": "ob_drive_motors",
+                      "type": "controls_whileUntil",
                       "fields": {
-                        "L": "B",
-                        "R": "C"
+                        "MODE": "WHILE"
                       },
-                      "next": {
-                        "block": {
-                          "type": "controls_whileUntil",
-                          "fields": {
-                            "MODE": "WHILE"
-                          },
-                          "inputs": {
-                            "BOOL": {
-                              "block": {
-                                "type": "variables_get",
-                                "fields": {
-                                  "VAR": {
-                                    "id": "v_running"
+                      "inputs": {
+                        "BOOL": {
+                          "block": {
+                            "type": "variables_get",
+                            "fields": {
+                              "VAR": {
+                                "id": "v_running"
+                              }
+                            }
+                          }
+                        },
+                        "DO": {
+                          "block": {
+                            "type": "variables_set",
+                            "fields": {
+                              "VAR": {
+                                "id": "v_error"
+                              }
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "block": {
+                                  "type": "math_arithmetic",
+                                  "fields": {
+                                    "OP": "MINUS"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "ob_device_color_reflect",
+                                        "fields": {
+                                          "DEV": {
+                                            "id": "dev_light_line"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "fields": {
+                                          "NUM": 45
+                                        }
+                                      }
+                                    }
                                   }
                                 }
                               }
                             },
-                            "DO": {
+                            "next": {
                               "block": {
-                                "type": "variables_set",
-                                "fields": {
-                                  "VAR": {
-                                    "id": "v_error"
-                                  }
-                                },
+                                "type": "ob_device_drive_tank",
                                 "inputs": {
-                                  "VALUE": {
+                                  "L": {
+                                    "block": {
+                                      "type": "math_arithmetic",
+                                      "fields": {
+                                        "OP": "ADD"
+                                      },
+                                      "inputs": {
+                                        "A": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "fields": {
+                                              "NUM": 45
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "block": {
+                                            "type": "math_arithmetic",
+                                            "fields": {
+                                              "OP": "MULTIPLY"
+                                            },
+                                            "inputs": {
+                                              "A": {
+                                                "block": {
+                                                  "type": "variables_get",
+                                                  "fields": {
+                                                    "VAR": {
+                                                      "id": "v_error"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "B": {
+                                                "shadow": {
+                                                  "type": "math_number",
+                                                  "fields": {
+                                                    "NUM": 0.9
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "R": {
                                     "block": {
                                       "type": "math_arithmetic",
                                       "fields": {
@@ -102,18 +247,38 @@
                                       },
                                       "inputs": {
                                         "A": {
-                                          "block": {
-                                            "type": "ob_reflect",
-                                            "fields": {
-                                              "P": "1"
-                                            }
-                                          }
-                                        },
-                                        "B": {
                                           "shadow": {
                                             "type": "math_number",
                                             "fields": {
                                               "NUM": 45
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "block": {
+                                            "type": "math_arithmetic",
+                                            "fields": {
+                                              "OP": "MULTIPLY"
+                                            },
+                                            "inputs": {
+                                              "A": {
+                                                "block": {
+                                                  "type": "variables_get",
+                                                  "fields": {
+                                                    "VAR": {
+                                                      "id": "v_error"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "B": {
+                                                "shadow": {
+                                                  "type": "math_number",
+                                                  "fields": {
+                                                    "NUM": 0.9
+                                                  }
+                                                }
+                                              }
                                             }
                                           }
                                         }
@@ -121,126 +286,37 @@
                                     }
                                   }
                                 },
-                                "next": {
-                                  "block": {
-                                    "type": "ob_tank",
-                                    "inputs": {
-                                      "L": {
-                                        "block": {
-                                          "type": "math_arithmetic",
-                                          "fields": {
-                                            "OP": "ADD"
-                                          },
-                                          "inputs": {
-                                            "A": {
-                                              "shadow": {
-                                                "type": "math_number",
-                                                "fields": {
-                                                  "NUM": 45
-                                                }
-                                              }
-                                            },
-                                            "B": {
-                                              "block": {
-                                                "type": "math_arithmetic",
-                                                "fields": {
-                                                  "OP": "MULTIPLY"
-                                                },
-                                                "inputs": {
-                                                  "A": {
-                                                    "block": {
-                                                      "type": "variables_get",
-                                                      "fields": {
-                                                        "VAR": {
-                                                          "id": "v_error"
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "B": {
-                                                    "shadow": {
-                                                      "type": "math_number",
-                                                      "fields": {
-                                                        "NUM": 0.9
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "R": {
-                                        "block": {
-                                          "type": "math_arithmetic",
-                                          "fields": {
-                                            "OP": "MINUS"
-                                          },
-                                          "inputs": {
-                                            "A": {
-                                              "shadow": {
-                                                "type": "math_number",
-                                                "fields": {
-                                                  "NUM": 45
-                                                }
-                                              }
-                                            },
-                                            "B": {
-                                              "block": {
-                                                "type": "math_arithmetic",
-                                                "fields": {
-                                                  "OP": "MULTIPLY"
-                                                },
-                                                "inputs": {
-                                                  "A": {
-                                                    "block": {
-                                                      "type": "variables_get",
-                                                      "fields": {
-                                                        "VAR": {
-                                                          "id": "v_error"
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "B": {
-                                                    "shadow": {
-                                                      "type": "math_number",
-                                                      "fields": {
-                                                        "NUM": 0.9
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
+                                "fields": {
+                                  "DEV": {
+                                    "id": "dev_robot"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ob_device_drive_stop",
+                          "next": {
+                            "block": {
+                              "type": "ob_display",
+                              "inputs": {
+                                "T": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "fields": {
+                                      "TEXT": "完成"
                                     }
                                   }
                                 }
                               }
                             }
                           },
-                          "next": {
-                            "block": {
-                              "type": "ob_move_stop",
-                              "next": {
-                                "block": {
-                                  "type": "ob_display",
-                                  "inputs": {
-                                    "T": {
-                                      "shadow": {
-                                        "type": "text",
-                                        "fields": {
-                                          "TEXT": "完成"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
+                          "fields": {
+                            "DEV": {
+                              "id": "dev_robot"
                             }
                           }
                         }
@@ -263,7 +339,7 @@
             }
           },
           "x": 520,
-          "y": 40,
+          "y": 410,
           "next": {
             "block": {
               "type": "controls_whileUntil",
@@ -280,9 +356,11 @@
                     "inputs": {
                       "A": {
                         "block": {
-                          "type": "ob_reflect",
+                          "type": "ob_device_color_reflect",
                           "fields": {
-                            "P": "2"
+                            "DEV": {
+                              "id": "dev_light_mark"
+                            }
                           }
                         }
                       },
@@ -351,9 +429,11 @@
                               "inputs": {
                                 "A": {
                                   "block": {
-                                    "type": "ob_reflect",
+                                    "type": "ob_device_color_reflect",
                                     "fields": {
-                                      "P": "2"
+                                      "DEV": {
+                                        "id": "dev_light_mark"
+                                      }
                                     }
                                   }
                                 },
@@ -464,9 +544,11 @@
                                                 "inputs": {
                                                   "A": {
                                                     "block": {
-                                                      "type": "ob_reflect",
+                                                      "type": "ob_device_color_reflect",
                                                       "fields": {
-                                                        "P": "2"
+                                                        "DEV": {
+                                                          "id": "dev_light_mark"
+                                                        }
                                                       }
                                                     }
                                                   },
@@ -604,7 +686,7 @@
             }
           },
           "x": 1000,
-          "y": 40,
+          "y": 410,
           "next": {
             "block": {
               "type": "controls_whileUntil",
@@ -711,6 +793,31 @@
       {
         "name": "error",
         "id": "v_error"
+      },
+      {
+        "name": "motor_b",
+        "id": "dev_B",
+        "type": "Device:motor"
+      },
+      {
+        "name": "motor_c",
+        "id": "dev_C",
+        "type": "Device:motor"
+      },
+      {
+        "name": "robot",
+        "id": "dev_robot",
+        "type": "Device:drive"
+      },
+      {
+        "name": "light_line",
+        "id": "dev_light_line",
+        "type": "Device:color"
+      },
+      {
+        "name": "light_mark",
+        "id": "dev_light_mark",
+        "type": "Device:color"
       }
     ]
   }

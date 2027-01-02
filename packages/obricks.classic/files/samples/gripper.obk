@@ -6,6 +6,23 @@
       "languageVersion": 0,
       "blocks": [
         {
+          "type": "ob_setup",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_device_motor",
+              "fields": {
+                "DEV": {
+                  "id": "dev_A"
+                },
+                "P": "A",
+                "DIR": "CLOCKWISE"
+              }
+            }
+          }
+        },
+        {
           "type": "ob_start",
           "icons": {
             "comment": {
@@ -16,12 +33,14 @@
             }
           },
           "x": 40,
-          "y": 40,
+          "y": 190,
           "next": {
             "block": {
-              "type": "ob_motor_run",
+              "type": "ob_device_motor_run",
               "fields": {
-                "P": "A"
+                "DEV": {
+                  "id": "dev_A"
+                }
               },
               "inputs": {
                 "V": {
@@ -56,9 +75,11 @@
                   },
                   "next": {
                     "block": {
-                      "type": "ob_motor_stop",
+                      "type": "ob_device_motor_stop",
                       "fields": {
-                        "P": "A"
+                        "DEV": {
+                          "id": "dev_A"
+                        }
                       },
                       "next": {
                         "block": {
@@ -100,9 +121,11 @@
                                     },
                                     "next": {
                                       "block": {
-                                        "type": "ob_motor_run",
+                                        "type": "ob_device_motor_run",
                                         "fields": {
-                                          "P": "A"
+                                          "DEV": {
+                                            "id": "dev_A"
+                                          }
                                         },
                                         "inputs": {
                                           "V": {
@@ -137,9 +160,11 @@
                                             },
                                             "next": {
                                               "block": {
-                                                "type": "ob_motor_run",
+                                                "type": "ob_device_motor_run",
                                                 "fields": {
-                                                  "P": "A"
+                                                  "DEV": {
+                                                    "id": "dev_A"
+                                                  }
                                                 },
                                                 "inputs": {
                                                   "V": {
@@ -208,9 +233,11 @@
                                                             },
                                                             "next": {
                                                               "block": {
-                                                                "type": "ob_motor_turn",
+                                                                "type": "ob_device_motor_turn",
                                                                 "fields": {
-                                                                  "P": "A"
+                                                                  "DEV": {
+                                                                    "id": "dev_A"
+                                                                  }
                                                                 },
                                                                 "inputs": {
                                                                   "V": {
@@ -232,9 +259,11 @@
                                                                 },
                                                                 "next": {
                                                                   "block": {
-                                                                    "type": "ob_motor_stop",
+                                                                    "type": "ob_device_motor_stop",
                                                                     "fields": {
-                                                                      "P": "A"
+                                                                      "DEV": {
+                                                                        "id": "dev_A"
+                                                                      }
                                                                     },
                                                                     "next": {
                                                                       "block": {
@@ -297,6 +326,13 @@
           }
         }
       ]
-    }
+    },
+    "variables": [
+      {
+        "name": "gripper",
+        "id": "dev_A",
+        "type": "Device:motor"
+      }
+    ]
   }
 }

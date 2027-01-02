@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.1.0",
+    "app": ">=1.8.0",
+    "repo": "Antontek/board-obricks",
+    "tag": "v2.1.0",
+    "commit": "0125e94997392b8dba2dfd3db0012a8c1721fb78",
+    "release": "https://github.com/Antontek/board-obricks/releases/tag/v2.1.0",
+    "asset": "https://github.com/Antontek/board-obricks/releases/download/v2.1.0/obricks.classic-2.1.0.zip",
+    "size": 220034,
+    "sha256": "3ff62b46fb54fa32534ed7a233e36a9290f8ee93753a40a75c9fabea9b162a52",
+    "notes": [
+      "新增「搭建」：先為馬達、感測器、車子取名字，再以名稱選用",
+      "範例改用「搭建」"
+    ]
+  },
+  {
     "version": "2.0.1",
     "app": ">=1.6.0",
     "repo": "Antontek/board-obricks",

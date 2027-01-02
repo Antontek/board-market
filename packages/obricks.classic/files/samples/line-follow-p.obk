@@ -6,39 +6,131 @@
       "languageVersion": 0,
       "blocks": [
         {
-          "type": "ob_start",
+          "type": "ob_setup",
+          "id": "setup",
           "x": 40,
           "y": 40,
           "next": {
             "block": {
-              "type": "ob_drive_motors",
+              "type": "ob_device_motor",
+              "id": "dev_B_setup",
               "fields": {
-                "L": "B",
-                "R": "C"
+                "DEV": {
+                  "id": "dev_B"
+                },
+                "P": "B",
+                "DIR": "COUNTERCLOCKWISE"
               },
               "next": {
                 "block": {
-                  "type": "ob_drive_speed",
-                  "inputs": {
-                    "V": {
-                      "shadow": {
-                        "type": "math_number",
-                        "fields": {
-                          "NUM": 45
-                        }
-                      }
-                    }
+                  "type": "ob_device_motor",
+                  "id": "dev_C_setup",
+                  "fields": {
+                    "DEV": {
+                      "id": "dev_C"
+                    },
+                    "P": "C",
+                    "DIR": "CLOCKWISE"
                   },
                   "next": {
                     "block": {
-                      "type": "ob_forever",
-                      "inputs": {
-                        "DO": {
+                      "type": "ob_device_drive",
+                      "id": "dev_robot_setup",
+                      "fields": {
+                        "DEV": {
+                          "id": "dev_robot"
+                        },
+                        "L": {
+                          "id": "dev_B"
+                        },
+                        "R": {
+                          "id": "dev_C"
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ob_device_color",
+                          "id": "dev_light_setup",
+                          "fields": {
+                            "DEV": {
+                              "id": "dev_light"
+                            },
+                            "P": "1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "ob_start",
+          "x": 40,
+          "y": 355,
+          "next": {
+            "block": {
+              "type": "ob_device_drive_speed",
+              "inputs": {
+                "V": {
+                  "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                      "NUM": 45
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "ob_forever",
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "variables_set",
+                        "fields": {
+                          "VAR": {
+                            "id": "v_err"
+                          }
+                        },
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "math_arithmetic",
+                              "fields": {
+                                "OP": "MINUS"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "ob_device_color_reflect",
+                                    "fields": {
+                                      "DEV": {
+                                        "id": "dev_light"
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "fields": {
+                                      "NUM": 45
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "next": {
                           "block": {
                             "type": "variables_set",
                             "fields": {
                               "VAR": {
-                                "id": "v_err"
+                                "id": "v_turn"
                               }
                             },
                             "inputs": {
@@ -46,14 +138,16 @@
                                 "block": {
                                   "type": "math_arithmetic",
                                   "fields": {
-                                    "OP": "MINUS"
+                                    "OP": "MULTIPLY"
                                   },
                                   "inputs": {
                                     "A": {
                                       "block": {
-                                        "type": "ob_reflect",
+                                        "type": "variables_get",
                                         "fields": {
-                                          "P": "1"
+                                          "VAR": {
+                                            "id": "v_err"
+                                          }
                                         }
                                       }
                                     },
@@ -61,7 +155,7 @@
                                       "shadow": {
                                         "type": "math_number",
                                         "fields": {
-                                          "NUM": 45
+                                          "NUM": 0.9
                                         }
                                       }
                                     }
@@ -71,35 +165,58 @@
                             },
                             "next": {
                               "block": {
-                                "type": "variables_set",
-                                "fields": {
-                                  "VAR": {
-                                    "id": "v_turn"
-                                  }
-                                },
+                                "type": "ob_device_drive_tank",
                                 "inputs": {
-                                  "VALUE": {
+                                  "L": {
                                     "block": {
                                       "type": "math_arithmetic",
                                       "fields": {
-                                        "OP": "MULTIPLY"
+                                        "OP": "ADD"
                                       },
                                       "inputs": {
                                         "A": {
-                                          "block": {
-                                            "type": "variables_get",
+                                          "shadow": {
+                                            "type": "math_number",
                                             "fields": {
-                                              "VAR": {
-                                                "id": "v_err"
-                                              }
+                                              "NUM": 45
                                             }
                                           }
                                         },
                                         "B": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "v_turn"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "R": {
+                                    "block": {
+                                      "type": "math_arithmetic",
+                                      "fields": {
+                                        "OP": "MINUS"
+                                      },
+                                      "inputs": {
+                                        "A": {
                                           "shadow": {
                                             "type": "math_number",
                                             "fields": {
-                                              "NUM": 0.9
+                                              "NUM": 45
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "block": {
+                                            "type": "variables_get",
+                                            "fields": {
+                                              "VAR": {
+                                                "id": "v_turn"
+                                              }
                                             }
                                           }
                                         }
@@ -107,67 +224,9 @@
                                     }
                                   }
                                 },
-                                "next": {
-                                  "block": {
-                                    "type": "ob_tank",
-                                    "inputs": {
-                                      "L": {
-                                        "block": {
-                                          "type": "math_arithmetic",
-                                          "fields": {
-                                            "OP": "ADD"
-                                          },
-                                          "inputs": {
-                                            "A": {
-                                              "shadow": {
-                                                "type": "math_number",
-                                                "fields": {
-                                                  "NUM": 45
-                                                }
-                                              }
-                                            },
-                                            "B": {
-                                              "block": {
-                                                "type": "variables_get",
-                                                "fields": {
-                                                  "VAR": {
-                                                    "id": "v_turn"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "R": {
-                                        "block": {
-                                          "type": "math_arithmetic",
-                                          "fields": {
-                                            "OP": "MINUS"
-                                          },
-                                          "inputs": {
-                                            "A": {
-                                              "shadow": {
-                                                "type": "math_number",
-                                                "fields": {
-                                                  "NUM": 45
-                                                }
-                                              }
-                                            },
-                                            "B": {
-                                              "block": {
-                                                "type": "variables_get",
-                                                "fields": {
-                                                  "VAR": {
-                                                    "id": "v_turn"
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
+                                "fields": {
+                                  "DEV": {
+                                    "id": "dev_robot"
                                   }
                                 }
                               }
@@ -177,6 +236,11 @@
                       }
                     }
                   }
+                }
+              },
+              "fields": {
+                "DEV": {
+                  "id": "dev_robot"
                 }
               }
             }
@@ -192,6 +256,26 @@
       {
         "name": "turn",
         "id": "v_turn"
+      },
+      {
+        "name": "motor_b",
+        "id": "dev_B",
+        "type": "Device:motor"
+      },
+      {
+        "name": "motor_c",
+        "id": "dev_C",
+        "type": "Device:motor"
+      },
+      {
+        "name": "robot",
+        "id": "dev_robot",
+        "type": "Device:drive"
+      },
+      {
+        "name": "light",
+        "id": "dev_light",
+        "type": "Device:color"
       }
     ]
   }

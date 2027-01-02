@@ -1,8 +1,8 @@
 {
   "format": 1,
   "id": "obricks.classic",
-  "version": "2.0.1",
-  "app": ">=1.6.0",
+  "version": "2.1.0",
+  "app": ">=1.8.0",
   "author": "O Bricks",
   "name": "O Bricks",
   "samples": 8,
