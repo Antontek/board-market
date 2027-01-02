@@ -7,6 +7,8 @@ import { download } from './github.mjs'
 import { compareVersions, kb, sameName, satisfies, VERSION } from './lib.mjs'
 
 const HOSTS = ['mac-arm64', 'mac-x64', 'win-x64', 'linux-x64', 'linux-arm64']
+const SERVER_HOST = 'linux-x64' // 編譯伺服器使用，必備；其他系統供桌面版使用，選用
+const FQBN = /^[\w.-]+:[\w.-]+:[\w.-]+(:[\w.,=-]+)?$/ // 與編譯伺服器允許的格式相同
 const SINCE = '1.7.0' // 支援編譯工具包的平台版本
 const MAX_TOOL = 1024 * 1024 * 1024 // 與桌面版的上限相同（網站專案的 electron/toolchain.cjs）
 const SHA256 = /^[0-9a-f]{64}$/
@@ -22,6 +24,9 @@ export function toolchainProblems(manifest, { repo, history = [] } = {}) {
   if (!VERSION.test(t.version ?? '')) add('version 須寫成 主版號.次版號.修訂號')
   const packages = Object.entries(t.packages && typeof t.packages === 'object' ? t.packages : {})
   if (!packages.length) add('沒有任何系統的工具包（packages）')
+  else if (!t.packages[SERVER_HOST]) add(`沒有 ${SERVER_HOST} 的工具包：網頁版由編譯伺服器編譯，Linux 的工具包為必備（Windows、Mac 為選用）`)
+  if (!Array.isArray(t.fqbns) || !t.fqbns.length || !t.fqbns.every(f => FQBN.test(f)))
+    add('沒有開發板的 fqbns：請以最新的 Board Kit 重新打包（npm run pack）')
   for (const [host, p] of packages) {
     if (!HOSTS.includes(host)) add(`不支援的系統 ${host}`)
     const url = URL_RE.exec(p?.url ?? '')

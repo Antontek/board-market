@@ -1,6 +1,6 @@
 {
-  "description": "由 scripts/sync-platform.mjs 自 O Bricks 開發工具產生，請勿手動修改",
-  "version": "1.7.0",
+  "description": "由 scripts/sync-platform.mjs 自 TakuLab 開發工具產生，請勿手動修改",
+  "version": "1.8.0",
   "history": [
     "1.0.0",
     "1.1.0",
@@ -9,7 +9,8 @@
     "1.4.0",
     "1.5.0",
     "1.6.0",
-    "1.7.0"
+    "1.7.0",
+    "1.8.0"
   ],
   "allowed": [
     "@/lib/registry/define",

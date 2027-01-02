@@ -1,6 +1,6 @@
-# O Bricks 開發板商店
+# TakuLab 開發板商店
 
-O Bricks 網站「開發板管理」的登記處。廠商以 GitHub Release 發布開發板套件，每個新版本由維護者審核後才會上架。
+TakuLab 網站「開發板管理」的登記處。廠商以 GitHub Release 發布開發板套件，每個新版本由維護者審核後才會上架。
 
 | 分支 | 內容 | 由誰更新 |
 |---|---|---|
@@ -26,7 +26,7 @@ O Bricks 網站「開發板管理」的登記處。廠商以 GitHub Release 發�
 
 ### 1. 準備
 
-- 以 O Bricks Board Kit 撰寫開發板套件，`board.json` 的 `id` 寫成 `廠商.產品線`（例如 `acme.robot`），開發板 id 寫成 `廠商.開發板`（例如 `acme.robot-mini`）。
+- 以 TakuLab Board Kit 撰寫開發板套件，`board.json` 的 `id` 寫成 `廠商.產品線`（例如 `acme.robot`），開發板 id 寫成 `廠商.開發板`（例如 `acme.robot-mini`）。
 - 套件的原始碼放在自己的 GitHub repo（公開），一個 repo 放一個套件。
 
 ### 2. 第一次登記
@@ -87,7 +87,10 @@ Release 說明中以 `- ` 開頭的每一行為一個項目：
 
 ### 編譯工具包
 
-C++ 等需要在電腦上編譯的套件，可附各作業系統的編譯工具包（Board Kit 的 `npm run pack:tools` 產生 `<套件 id>-<系統>-arduino-cli-<工具包版本>.zip`）：
+C++ 開發板的套件須附編譯工具包，每種作業系統一個（Board Kit 的 `npm run pack:tools` 產生 `<套件 id>-<系統>-arduino-cli-<工具包版本>.zip`）：
+
+- **Linux（`linux-x64`）必備**：網頁版由編譯伺服器編譯，伺服器使用這個工具包。沒有時不會開立審核 PR。
+- Windows（`win-x64`）、Mac（`mac-arm64`）選用：附上後，桌面版可在使用者的電腦上編譯，不需網路。
 
 - 工具包附加在登記的 repo 的 Release，網址須與 `toolchain.json` 的 `release` 相同。開立審核 PR 前會下載並比對 sha256；尚未上傳或檔案不符時，每小時重試。
 - 工具包沒有變更時，新的 Release 不需再附加；內容有變更時須遞增工具包的版本。
@@ -122,7 +125,7 @@ C++ 等需要在電腦上編譯的套件，可附各作業系統的編譯工具�
 審核 PR 的說明列出：來源 Release 與原始碼差異的連結、需要的平台版本、開發板（新增、移除）、更新內容、檔案變動，以及 `board.js` 中需要留意的寫法（網路連線、動態執行程式、瀏覽器儲存等，並標出比上一版增加的項目與新出現的網址）。
 
 - 「Files changed」的 `packages/<套件 id>/files/` 是 Release 的 zip 解開後的內容，網站實際執行的是其中的 `board.js`。檔案太大時 GitHub 不顯示差異，可在本機查看（指令寫在 PR 說明中）。
-- 有編譯工具包時，說明列出每個系統的檔案、核心與函式庫。桌面版會在使用者的電腦上執行這些程式，請確認來源；函式庫須同時安裝於編譯伺服器，網頁版才能使用。
+- 有編譯工具包時，說明列出每個系統的檔案、核心與函式庫。桌面版會在使用者的電腦上執行這些程式，編譯伺服器也會執行 Linux 的工具包，請確認來源。合併後，編譯伺服器於下一次檢查（預設每小時）自動下載並啟用，不需另外安裝。
 - 核准：Merge。拒絕：留言說明原因後 Close。
 - 請只合併由流程開立的審核 PR（分支 `release/<套件 id>-<版本>`）。
 
@@ -139,7 +142,7 @@ C++ 等需要在電腦上編譯的套件，可附各作業系統的編譯工具�
 
 ### 平台升版後
 
-平台版本或開放給套件的平台路徑改變後，以 O Bricks 開發工具重新產生 `tools/platform.json` 並提交：
+平台版本或開放給套件的平台路徑改變後，以 TakuLab 開發工具重新產生 `tools/platform.json` 並提交：
 
 ```bash
 node scripts/sync-platform.mjs <obricks-kits 資料夾>
@@ -162,4 +165,4 @@ node scripts/sync-platform.mjs <obricks-kits 資料夾>
 | `scripts/github.mjs` | GitHub API；設定 `BOARD_MARKET_FAKE_GITHUB=<資料夾>` 時改讀本機資料夾（測試用） |
 | `scripts/zip.mjs`、`lib.mjs` | 讀取 zip、共用定義 |
 
-`index.json` 的格式與 O Bricks 網站 `src/lib/boardPackages/remote.js` 的說明相同。
+`index.json` 的格式與 TakuLab 網站 `src/lib/boardPackages/remote.js` 的說明相同。
