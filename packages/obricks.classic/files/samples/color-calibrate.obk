@@ -6,6 +6,67 @@
       "languageVersion": 0,
       "blocks": [
         {
+          "type": "ob_setup",
+          "id": "setup",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_device_motor",
+              "id": "dev_B_setup",
+              "fields": {
+                "DEV": {
+                  "id": "dev_B"
+                },
+                "P": "B",
+                "DIR": "COUNTERCLOCKWISE"
+              },
+              "next": {
+                "block": {
+                  "type": "ob_device_motor",
+                  "id": "dev_C_setup",
+                  "fields": {
+                    "DEV": {
+                      "id": "dev_C"
+                    },
+                    "P": "C",
+                    "DIR": "CLOCKWISE"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ob_device_drive",
+                      "id": "dev_robot_setup",
+                      "fields": {
+                        "DEV": {
+                          "id": "dev_robot"
+                        },
+                        "L": {
+                          "id": "dev_B"
+                        },
+                        "R": {
+                          "id": "dev_C"
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ob_device_color",
+                          "id": "dev_light_setup",
+                          "fields": {
+                            "DEV": {
+                              "id": "dev_light"
+                            },
+                            "P": "1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
           "type": "ob_start",
           "icons": {
             "comment": {
@@ -16,20 +77,31 @@
             }
           },
           "x": 40,
-          "y": 40,
+          "y": 355,
           "next": {
             "block": {
-              "type": "ob_drive_motors",
+              "type": "variables_set",
               "fields": {
-                "L": "B",
-                "R": "C"
+                "VAR": {
+                  "id": "v_brightest"
+                }
+              },
+              "inputs": {
+                "VALUE": {
+                  "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                      "NUM": 0
+                    }
+                  }
+                }
               },
               "next": {
                 "block": {
                   "type": "variables_set",
                   "fields": {
                     "VAR": {
-                      "id": "v_brightest"
+                      "id": "v_darkest"
                     }
                   },
                   "inputs": {
@@ -37,110 +109,157 @@
                       "shadow": {
                         "type": "math_number",
                         "fields": {
-                          "NUM": 0
+                          "NUM": 100
                         }
                       }
                     }
                   },
                   "next": {
                     "block": {
-                      "type": "variables_set",
-                      "fields": {
-                        "VAR": {
-                          "id": "v_darkest"
-                        }
-                      },
+                      "type": "ob_display",
                       "inputs": {
-                        "VALUE": {
+                        "T": {
                           "shadow": {
-                            "type": "math_number",
+                            "type": "text",
                             "fields": {
-                              "NUM": 100
+                              "TEXT": "校正中"
                             }
                           }
                         }
                       },
                       "next": {
                         "block": {
-                          "type": "ob_display",
+                          "type": "ob_device_drive_tank",
                           "inputs": {
-                            "T": {
+                            "L": {
                               "shadow": {
-                                "type": "text",
+                                "type": "math_number",
                                 "fields": {
-                                  "TEXT": "校正中"
+                                  "NUM": 25
+                                }
+                              }
+                            },
+                            "R": {
+                              "shadow": {
+                                "type": "math_number",
+                                "fields": {
+                                  "NUM": -25
                                 }
                               }
                             }
                           },
+                          "icons": {
+                            "comment": {
+                              "text": "原地慢慢轉，讓感測器掃過黑線和白底",
+                              "pinned": false,
+                              "height": 60,
+                              "width": 220
+                            }
+                          },
                           "next": {
                             "block": {
-                              "type": "ob_tank",
-                              "inputs": {
-                                "L": {
-                                  "shadow": {
-                                    "type": "math_number",
-                                    "fields": {
-                                      "NUM": 25
-                                    }
-                                  }
-                                },
-                                "R": {
-                                  "shadow": {
-                                    "type": "math_number",
-                                    "fields": {
-                                      "NUM": -25
-                                    }
-                                  }
+                              "type": "variables_set",
+                              "fields": {
+                                "VAR": {
+                                  "id": "v_started"
                                 }
                               },
-                              "icons": {
-                                "comment": {
-                                  "text": "原地慢慢轉，讓感測器掃過黑線和白底",
-                                  "pinned": false,
-                                  "height": 60,
-                                  "width": 220
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "ob_timer"
+                                  }
                                 }
                               },
                               "next": {
                                 "block": {
-                                  "type": "variables_set",
+                                  "type": "controls_whileUntil",
                                   "fields": {
-                                    "VAR": {
-                                      "id": "v_started"
-                                    }
+                                    "MODE": "WHILE"
                                   },
                                   "inputs": {
-                                    "VALUE": {
+                                    "BOOL": {
                                       "block": {
-                                        "type": "ob_timer"
+                                        "type": "logic_compare",
+                                        "fields": {
+                                          "OP": "LT"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "math_arithmetic",
+                                              "fields": {
+                                                "OP": "MINUS"
+                                              },
+                                              "inputs": {
+                                                "A": {
+                                                  "block": {
+                                                    "type": "ob_timer"
+                                                  }
+                                                },
+                                                "B": {
+                                                  "block": {
+                                                    "type": "variables_get",
+                                                    "fields": {
+                                                      "VAR": {
+                                                        "id": "v_started"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "B": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "fields": {
+                                                "NUM": 3
+                                              }
+                                            }
+                                          }
+                                        }
                                       }
-                                    }
-                                  },
-                                  "next": {
-                                    "block": {
-                                      "type": "controls_whileUntil",
-                                      "fields": {
-                                        "MODE": "WHILE"
-                                      },
-                                      "inputs": {
-                                        "BOOL": {
+                                    },
+                                    "DO": {
+                                      "block": {
+                                        "type": "variables_set",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v_value"
+                                          }
+                                        },
+                                        "inputs": {
+                                          "VALUE": {
+                                            "block": {
+                                              "type": "ob_device_color_reflect",
+                                              "fields": {
+                                                "DEV": {
+                                                  "id": "dev_light"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
                                           "block": {
-                                            "type": "logic_compare",
-                                            "fields": {
-                                              "OP": "LT"
-                                            },
+                                            "type": "controls_if",
                                             "inputs": {
-                                              "A": {
+                                              "IF0": {
                                                 "block": {
-                                                  "type": "math_arithmetic",
+                                                  "type": "logic_compare",
                                                   "fields": {
-                                                    "OP": "MINUS"
+                                                    "OP": "GT"
                                                   },
                                                   "inputs": {
                                                     "A": {
                                                       "block": {
-                                                        "type": "ob_timer"
+                                                        "type": "variables_get",
+                                                        "fields": {
+                                                          "VAR": {
+                                                            "id": "v_value"
+                                                          }
+                                                        }
                                                       }
                                                     },
                                                     "B": {
@@ -148,7 +267,7 @@
                                                         "type": "variables_get",
                                                         "fields": {
                                                           "VAR": {
-                                                            "id": "v_started"
+                                                            "id": "v_brightest"
                                                           }
                                                         }
                                                       }
@@ -156,31 +275,25 @@
                                                   }
                                                 }
                                               },
-                                              "B": {
-                                                "shadow": {
-                                                  "type": "math_number",
-                                                  "fields": {
-                                                    "NUM": 3
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "DO": {
-                                          "block": {
-                                            "type": "variables_set",
-                                            "fields": {
-                                              "VAR": {
-                                                "id": "v_value"
-                                              }
-                                            },
-                                            "inputs": {
-                                              "VALUE": {
+                                              "DO0": {
                                                 "block": {
-                                                  "type": "ob_reflect",
+                                                  "type": "variables_set",
                                                   "fields": {
-                                                    "P": "1"
+                                                    "VAR": {
+                                                      "id": "v_brightest"
+                                                    }
+                                                  },
+                                                  "inputs": {
+                                                    "VALUE": {
+                                                      "block": {
+                                                        "type": "variables_get",
+                                                        "fields": {
+                                                          "VAR": {
+                                                            "id": "v_value"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
                                                   }
                                                 }
                                               }
@@ -193,7 +306,7 @@
                                                     "block": {
                                                       "type": "logic_compare",
                                                       "fields": {
-                                                        "OP": "GT"
+                                                        "OP": "LT"
                                                       },
                                                       "inputs": {
                                                         "A": {
@@ -211,7 +324,7 @@
                                                             "type": "variables_get",
                                                             "fields": {
                                                               "VAR": {
-                                                                "id": "v_brightest"
+                                                                "id": "v_darkest"
                                                               }
                                                             }
                                                           }
@@ -224,7 +337,7 @@
                                                       "type": "variables_set",
                                                       "fields": {
                                                         "VAR": {
-                                                          "id": "v_brightest"
+                                                          "id": "v_darkest"
                                                         }
                                                       },
                                                       "inputs": {
@@ -244,282 +357,13 @@
                                                 },
                                                 "next": {
                                                   "block": {
-                                                    "type": "controls_if",
+                                                    "type": "ob_wait",
                                                     "inputs": {
-                                                      "IF0": {
-                                                        "block": {
-                                                          "type": "logic_compare",
-                                                          "fields": {
-                                                            "OP": "LT"
-                                                          },
-                                                          "inputs": {
-                                                            "A": {
-                                                              "block": {
-                                                                "type": "variables_get",
-                                                                "fields": {
-                                                                  "VAR": {
-                                                                    "id": "v_value"
-                                                                  }
-                                                                }
-                                                              }
-                                                            },
-                                                            "B": {
-                                                              "block": {
-                                                                "type": "variables_get",
-                                                                "fields": {
-                                                                  "VAR": {
-                                                                    "id": "v_darkest"
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      },
-                                                      "DO0": {
-                                                        "block": {
-                                                          "type": "variables_set",
-                                                          "fields": {
-                                                            "VAR": {
-                                                              "id": "v_darkest"
-                                                            }
-                                                          },
-                                                          "inputs": {
-                                                            "VALUE": {
-                                                              "block": {
-                                                                "type": "variables_get",
-                                                                "fields": {
-                                                                  "VAR": {
-                                                                    "id": "v_value"
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    },
-                                                    "next": {
-                                                      "block": {
-                                                        "type": "ob_wait",
-                                                        "inputs": {
-                                                          "S": {
-                                                            "shadow": {
-                                                              "type": "math_number",
-                                                              "fields": {
-                                                                "NUM": 0.01
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "icons": {
-                                        "comment": {
-                                          "text": "掃 3 秒，記下最亮和最暗的反射光",
-                                          "pinned": false,
-                                          "height": 60,
-                                          "width": 220
-                                        }
-                                      },
-                                      "next": {
-                                        "block": {
-                                          "type": "ob_move_stop",
-                                          "next": {
-                                            "block": {
-                                              "type": "variables_set",
-                                              "fields": {
-                                                "VAR": {
-                                                  "id": "v_threshold"
-                                                }
-                                              },
-                                              "inputs": {
-                                                "VALUE": {
-                                                  "block": {
-                                                    "type": "math_arithmetic",
-                                                    "fields": {
-                                                      "OP": "DIVIDE"
-                                                    },
-                                                    "inputs": {
-                                                      "A": {
-                                                        "block": {
-                                                          "type": "math_arithmetic",
-                                                          "fields": {
-                                                            "OP": "ADD"
-                                                          },
-                                                          "inputs": {
-                                                            "A": {
-                                                              "block": {
-                                                                "type": "variables_get",
-                                                                "fields": {
-                                                                  "VAR": {
-                                                                    "id": "v_brightest"
-                                                                  }
-                                                                }
-                                                              }
-                                                            },
-                                                            "B": {
-                                                              "block": {
-                                                                "type": "variables_get",
-                                                                "fields": {
-                                                                  "VAR": {
-                                                                    "id": "v_darkest"
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      },
-                                                      "B": {
+                                                      "S": {
                                                         "shadow": {
                                                           "type": "math_number",
                                                           "fields": {
-                                                            "NUM": 2
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              },
-                                              "icons": {
-                                                "comment": {
-                                                  "text": "門檻：最亮和最暗的中間；循線時把這個變數當目標值",
-                                                  "pinned": false,
-                                                  "height": 60,
-                                                  "width": 220
-                                                }
-                                              },
-                                              "next": {
-                                                "block": {
-                                                  "type": "ob_print",
-                                                  "inputs": {
-                                                    "T": {
-                                                      "block": {
-                                                        "type": "text_join",
-                                                        "inputs": {
-                                                          "ADD0": {
-                                                            "shadow": {
-                                                              "type": "text",
-                                                              "fields": {
-                                                                "TEXT": "最亮 "
-                                                              }
-                                                            }
-                                                          },
-                                                          "ADD1": {
-                                                            "block": {
-                                                              "type": "variables_get",
-                                                              "fields": {
-                                                                "VAR": {
-                                                                  "id": "v_brightest"
-                                                                }
-                                                              }
-                                                            }
-                                                          },
-                                                          "ADD2": {
-                                                            "shadow": {
-                                                              "type": "text",
-                                                              "fields": {
-                                                                "TEXT": "，最暗 "
-                                                              }
-                                                            }
-                                                          },
-                                                          "ADD3": {
-                                                            "block": {
-                                                              "type": "variables_get",
-                                                              "fields": {
-                                                                "VAR": {
-                                                                  "id": "v_darkest"
-                                                                }
-                                                              }
-                                                            }
-                                                          },
-                                                          "ADD4": {
-                                                            "shadow": {
-                                                              "type": "text",
-                                                              "fields": {
-                                                                "TEXT": "，門檻 "
-                                                              }
-                                                            }
-                                                          },
-                                                          "ADD5": {
-                                                            "block": {
-                                                              "type": "variables_get",
-                                                              "fields": {
-                                                                "VAR": {
-                                                                  "id": "v_threshold"
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "extraState": {
-                                                          "itemCount": 6
-                                                        }
-                                                      }
-                                                    }
-                                                  },
-                                                  "next": {
-                                                    "block": {
-                                                      "type": "ob_display",
-                                                      "inputs": {
-                                                        "T": {
-                                                          "block": {
-                                                            "type": "text_join",
-                                                            "inputs": {
-                                                              "ADD0": {
-                                                                "shadow": {
-                                                                  "type": "text",
-                                                                  "fields": {
-                                                                    "TEXT": "門檻 "
-                                                                  }
-                                                                }
-                                                              },
-                                                              "ADD1": {
-                                                                "block": {
-                                                                  "type": "variables_get",
-                                                                  "fields": {
-                                                                    "VAR": {
-                                                                      "id": "v_threshold"
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            },
-                                                            "extraState": {
-                                                              "itemCount": 2
-                                                            }
-                                                          }
-                                                        }
-                                                      },
-                                                      "next": {
-                                                        "block": {
-                                                          "type": "ob_tone",
-                                                          "inputs": {
-                                                            "F": {
-                                                              "shadow": {
-                                                                "type": "math_number",
-                                                                "fields": {
-                                                                  "NUM": 880
-                                                                }
-                                                              }
-                                                            },
-                                                            "D": {
-                                                              "shadow": {
-                                                                "type": "math_number",
-                                                                "fields": {
-                                                                  "NUM": 0.3
-                                                                }
-                                                              }
-                                                            }
+                                                            "NUM": 0.01
                                                           }
                                                         }
                                                       }
@@ -532,9 +376,229 @@
                                         }
                                       }
                                     }
+                                  },
+                                  "icons": {
+                                    "comment": {
+                                      "text": "掃 3 秒，記下最亮和最暗的反射光",
+                                      "pinned": false,
+                                      "height": 60,
+                                      "width": 220
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "ob_device_drive_stop",
+                                      "next": {
+                                        "block": {
+                                          "type": "variables_set",
+                                          "fields": {
+                                            "VAR": {
+                                              "id": "v_threshold"
+                                            }
+                                          },
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "math_arithmetic",
+                                                "fields": {
+                                                  "OP": "DIVIDE"
+                                                },
+                                                "inputs": {
+                                                  "A": {
+                                                    "block": {
+                                                      "type": "math_arithmetic",
+                                                      "fields": {
+                                                        "OP": "ADD"
+                                                      },
+                                                      "inputs": {
+                                                        "A": {
+                                                          "block": {
+                                                            "type": "variables_get",
+                                                            "fields": {
+                                                              "VAR": {
+                                                                "id": "v_brightest"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "B": {
+                                                          "block": {
+                                                            "type": "variables_get",
+                                                            "fields": {
+                                                              "VAR": {
+                                                                "id": "v_darkest"
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "B": {
+                                                    "shadow": {
+                                                      "type": "math_number",
+                                                      "fields": {
+                                                        "NUM": 2
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "icons": {
+                                            "comment": {
+                                              "text": "門檻：最亮和最暗的中間；循線時把這個變數當目標值",
+                                              "pinned": false,
+                                              "height": 60,
+                                              "width": 220
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "ob_print",
+                                              "inputs": {
+                                                "T": {
+                                                  "block": {
+                                                    "type": "text_join",
+                                                    "inputs": {
+                                                      "ADD0": {
+                                                        "shadow": {
+                                                          "type": "text",
+                                                          "fields": {
+                                                            "TEXT": "最亮 "
+                                                          }
+                                                        }
+                                                      },
+                                                      "ADD1": {
+                                                        "block": {
+                                                          "type": "variables_get",
+                                                          "fields": {
+                                                            "VAR": {
+                                                              "id": "v_brightest"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "ADD2": {
+                                                        "shadow": {
+                                                          "type": "text",
+                                                          "fields": {
+                                                            "TEXT": "，最暗 "
+                                                          }
+                                                        }
+                                                      },
+                                                      "ADD3": {
+                                                        "block": {
+                                                          "type": "variables_get",
+                                                          "fields": {
+                                                            "VAR": {
+                                                              "id": "v_darkest"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "ADD4": {
+                                                        "shadow": {
+                                                          "type": "text",
+                                                          "fields": {
+                                                            "TEXT": "，門檻 "
+                                                          }
+                                                        }
+                                                      },
+                                                      "ADD5": {
+                                                        "block": {
+                                                          "type": "variables_get",
+                                                          "fields": {
+                                                            "VAR": {
+                                                              "id": "v_threshold"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "extraState": {
+                                                      "itemCount": 6
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "ob_display",
+                                                  "inputs": {
+                                                    "T": {
+                                                      "block": {
+                                                        "type": "text_join",
+                                                        "inputs": {
+                                                          "ADD0": {
+                                                            "shadow": {
+                                                              "type": "text",
+                                                              "fields": {
+                                                                "TEXT": "門檻 "
+                                                              }
+                                                            }
+                                                          },
+                                                          "ADD1": {
+                                                            "block": {
+                                                              "type": "variables_get",
+                                                              "fields": {
+                                                                "VAR": {
+                                                                  "id": "v_threshold"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "extraState": {
+                                                          "itemCount": 2
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "ob_tone",
+                                                      "inputs": {
+                                                        "F": {
+                                                          "shadow": {
+                                                            "type": "math_number",
+                                                            "fields": {
+                                                              "NUM": 880
+                                                            }
+                                                          }
+                                                        },
+                                                        "D": {
+                                                          "shadow": {
+                                                            "type": "math_number",
+                                                            "fields": {
+                                                              "NUM": 0.3
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "fields": {
+                                        "DEV": {
+                                          "id": "dev_robot"
+                                        }
+                                      }
+                                    }
                                   }
                                 }
                               }
+                            }
+                          },
+                          "fields": {
+                            "DEV": {
+                              "id": "dev_robot"
                             }
                           }
                         }
@@ -568,6 +632,26 @@
       {
         "name": "started",
         "id": "v_started"
+      },
+      {
+        "name": "motor_b",
+        "id": "dev_B",
+        "type": "Device:motor"
+      },
+      {
+        "name": "motor_c",
+        "id": "dev_C",
+        "type": "Device:motor"
+      },
+      {
+        "name": "robot",
+        "id": "dev_robot",
+        "type": "Device:drive"
+      },
+      {
+        "name": "light",
+        "id": "dev_light",
+        "type": "Device:color"
       }
     ]
   }

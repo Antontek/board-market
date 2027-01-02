@@ -6,6 +6,67 @@
       "languageVersion": 0,
       "blocks": [
         {
+          "type": "ob_setup",
+          "id": "setup",
+          "x": 40,
+          "y": 40,
+          "next": {
+            "block": {
+              "type": "ob_device_motor",
+              "id": "dev_B_setup",
+              "fields": {
+                "DEV": {
+                  "id": "dev_B"
+                },
+                "P": "B",
+                "DIR": "COUNTERCLOCKWISE"
+              },
+              "next": {
+                "block": {
+                  "type": "ob_device_motor",
+                  "id": "dev_C_setup",
+                  "fields": {
+                    "DEV": {
+                      "id": "dev_C"
+                    },
+                    "P": "C",
+                    "DIR": "CLOCKWISE"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "ob_device_drive",
+                      "id": "dev_robot_setup",
+                      "fields": {
+                        "DEV": {
+                          "id": "dev_robot"
+                        },
+                        "L": {
+                          "id": "dev_B"
+                        },
+                        "R": {
+                          "id": "dev_C"
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "ob_device_ultrasonic",
+                          "id": "dev_sonar_setup",
+                          "fields": {
+                            "DEV": {
+                              "id": "dev_sonar"
+                            },
+                            "P": "2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
           "type": "ob_start",
           "icons": {
             "comment": {
@@ -16,252 +77,265 @@
             }
           },
           "x": 40,
-          "y": 40,
+          "y": 355,
           "next": {
             "block": {
-              "type": "ob_drive_motors",
+              "type": "variables_set",
               "fields": {
-                "L": "B",
-                "R": "C"
+                "VAR": {
+                  "id": "v_threshold"
+                }
+              },
+              "inputs": {
+                "VALUE": {
+                  "shadow": {
+                    "type": "math_number",
+                    "fields": {
+                      "NUM": 20
+                    }
+                  }
+                }
+              },
+              "icons": {
+                "comment": {
+                  "text": "距離門檻（公分）",
+                  "pinned": false,
+                  "height": 60,
+                  "width": 220
+                }
               },
               "next": {
                 "block": {
-                  "type": "variables_set",
-                  "fields": {
-                    "VAR": {
-                      "id": "v_threshold"
-                    }
-                  },
+                  "type": "ob_forever",
                   "inputs": {
-                    "VALUE": {
-                      "shadow": {
-                        "type": "math_number",
+                    "DO": {
+                      "block": {
+                        "type": "variables_set",
                         "fields": {
-                          "NUM": 20
-                        }
-                      }
-                    }
-                  },
-                  "icons": {
-                    "comment": {
-                      "text": "距離門檻（公分）",
-                      "pinned": false,
-                      "height": 60,
-                      "width": 220
-                    }
-                  },
-                  "next": {
-                    "block": {
-                      "type": "ob_forever",
-                      "inputs": {
-                        "DO": {
-                          "block": {
-                            "type": "variables_set",
-                            "fields": {
-                              "VAR": {
-                                "id": "v_distance"
-                              }
-                            },
-                            "inputs": {
-                              "VALUE": {
-                                "block": {
-                                  "type": "ob_ultra",
-                                  "fields": {
-                                    "P": "2"
-                                  }
+                          "VAR": {
+                            "id": "v_distance"
+                          }
+                        },
+                        "inputs": {
+                          "VALUE": {
+                            "block": {
+                              "type": "ob_device_ultrasonic_distance",
+                              "fields": {
+                                "DEV": {
+                                  "id": "dev_sonar"
                                 }
                               }
-                            },
-                            "next": {
-                              "block": {
-                                "type": "controls_if",
-                                "inputs": {
-                                  "IF0": {
-                                    "block": {
-                                      "type": "logic_compare",
-                                      "fields": {
-                                        "OP": "LT"
-                                      },
-                                      "inputs": {
-                                        "A": {
-                                          "block": {
-                                            "type": "variables_get",
-                                            "fields": {
-                                              "VAR": {
-                                                "id": "v_distance"
-                                              }
-                                            }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "controls_if",
+                            "inputs": {
+                              "IF0": {
+                                "block": {
+                                  "type": "logic_compare",
+                                  "fields": {
+                                    "OP": "LT"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v_distance"
                                           }
-                                        },
-                                        "B": {
-                                          "block": {
-                                            "type": "variables_get",
-                                            "fields": {
-                                              "VAR": {
-                                                "id": "v_threshold"
-                                              }
-                                            }
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "variables_get",
+                                        "fields": {
+                                          "VAR": {
+                                            "id": "v_threshold"
                                           }
                                         }
                                       }
                                     }
-                                  },
-                                  "DO0": {
+                                  }
+                                }
+                              },
+                              "DO0": {
+                                "block": {
+                                  "type": "ob_device_drive_stop",
+                                  "next": {
                                     "block": {
-                                      "type": "ob_move_stop",
+                                      "type": "ob_tone",
+                                      "inputs": {
+                                        "F": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "fields": {
+                                              "NUM": 440
+                                            }
+                                          }
+                                        },
+                                        "D": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "fields": {
+                                              "NUM": 0.2
+                                            }
+                                          }
+                                        }
+                                      },
                                       "next": {
                                         "block": {
-                                          "type": "ob_tone",
+                                          "type": "ob_device_drive_tank",
                                           "inputs": {
-                                            "F": {
+                                            "L": {
                                               "shadow": {
                                                 "type": "math_number",
                                                 "fields": {
-                                                  "NUM": 440
+                                                  "NUM": -40
                                                 }
                                               }
                                             },
-                                            "D": {
+                                            "R": {
                                               "shadow": {
                                                 "type": "math_number",
                                                 "fields": {
-                                                  "NUM": 0.2
+                                                  "NUM": -40
                                                 }
                                               }
                                             }
                                           },
+                                          "icons": {
+                                            "comment": {
+                                              "text": "後退",
+                                              "pinned": false,
+                                              "height": 60,
+                                              "width": 220
+                                            }
+                                          },
                                           "next": {
                                             "block": {
-                                              "type": "ob_tank",
+                                              "type": "ob_wait",
                                               "inputs": {
-                                                "L": {
+                                                "S": {
                                                   "shadow": {
                                                     "type": "math_number",
                                                     "fields": {
-                                                      "NUM": -40
+                                                      "NUM": 0.4
                                                     }
                                                   }
-                                                },
-                                                "R": {
-                                                  "shadow": {
-                                                    "type": "math_number",
-                                                    "fields": {
-                                                      "NUM": -40
-                                                    }
-                                                  }
-                                                }
-                                              },
-                                              "icons": {
-                                                "comment": {
-                                                  "text": "後退",
-                                                  "pinned": false,
-                                                  "height": 60,
-                                                  "width": 220
                                                 }
                                               },
                                               "next": {
                                                 "block": {
-                                                  "type": "ob_wait",
+                                                  "type": "ob_device_drive_tank",
                                                   "inputs": {
-                                                    "S": {
+                                                    "L": {
                                                       "shadow": {
                                                         "type": "math_number",
                                                         "fields": {
-                                                          "NUM": 0.4
+                                                          "NUM": 40
+                                                        }
+                                                      }
+                                                    },
+                                                    "R": {
+                                                      "shadow": {
+                                                        "type": "math_number",
+                                                        "fields": {
+                                                          "NUM": -40
                                                         }
                                                       }
                                                     }
                                                   },
+                                                  "icons": {
+                                                    "comment": {
+                                                      "text": "右轉繞開",
+                                                      "pinned": false,
+                                                      "height": 60,
+                                                      "width": 220
+                                                    }
+                                                  },
                                                   "next": {
                                                     "block": {
-                                                      "type": "ob_tank",
+                                                      "type": "ob_wait",
                                                       "inputs": {
-                                                        "L": {
+                                                        "S": {
                                                           "shadow": {
                                                             "type": "math_number",
                                                             "fields": {
-                                                              "NUM": 40
-                                                            }
-                                                          }
-                                                        },
-                                                        "R": {
-                                                          "shadow": {
-                                                            "type": "math_number",
-                                                            "fields": {
-                                                              "NUM": -40
-                                                            }
-                                                          }
-                                                        }
-                                                      },
-                                                      "icons": {
-                                                        "comment": {
-                                                          "text": "右轉繞開",
-                                                          "pinned": false,
-                                                          "height": 60,
-                                                          "width": 220
-                                                        }
-                                                      },
-                                                      "next": {
-                                                        "block": {
-                                                          "type": "ob_wait",
-                                                          "inputs": {
-                                                            "S": {
-                                                              "shadow": {
-                                                                "type": "math_number",
-                                                                "fields": {
-                                                                  "NUM": 0.5
-                                                                }
-                                                              }
+                                                              "NUM": 0.5
                                                             }
                                                           }
                                                         }
                                                       }
                                                     }
+                                                  },
+                                                  "fields": {
+                                                    "DEV": {
+                                                      "id": "dev_robot"
+                                                    }
                                                   }
                                                 }
                                               }
+                                            }
+                                          },
+                                          "fields": {
+                                            "DEV": {
+                                              "id": "dev_robot"
                                             }
                                           }
                                         }
                                       }
                                     }
                                   },
-                                  "ELSE": {
-                                    "block": {
-                                      "type": "ob_tank",
-                                      "inputs": {
-                                        "L": {
-                                          "shadow": {
-                                            "type": "math_number",
-                                            "fields": {
-                                              "NUM": 50
-                                            }
-                                          }
-                                        },
-                                        "R": {
-                                          "shadow": {
-                                            "type": "math_number",
-                                            "fields": {
-                                              "NUM": 50
-                                            }
-                                          }
+                                  "fields": {
+                                    "DEV": {
+                                      "id": "dev_robot"
+                                    }
+                                  }
+                                }
+                              },
+                              "ELSE": {
+                                "block": {
+                                  "type": "ob_device_drive_tank",
+                                  "inputs": {
+                                    "L": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "fields": {
+                                          "NUM": 50
+                                        }
+                                      }
+                                    },
+                                    "R": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "fields": {
+                                          "NUM": 50
                                         }
                                       }
                                     }
+                                  },
+                                  "fields": {
+                                    "DEV": {
+                                      "id": "dev_robot"
+                                    }
                                   }
-                                },
-                                "icons": {
-                                  "comment": {
-                                    "text": "前方太近：停下、後退、轉向",
-                                    "pinned": false,
-                                    "height": 60,
-                                    "width": 220
-                                  }
-                                },
-                                "extraState": {
-                                  "hasElse": true
                                 }
                               }
+                            },
+                            "icons": {
+                              "comment": {
+                                "text": "前方太近：停下、後退、轉向",
+                                "pinned": false,
+                                "height": 60,
+                                "width": 220
+                              }
+                            },
+                            "extraState": {
+                              "hasElse": true
                             }
                           }
                         }
@@ -283,6 +357,26 @@
       {
         "name": "distance",
         "id": "v_distance"
+      },
+      {
+        "name": "motor_b",
+        "id": "dev_B",
+        "type": "Device:motor"
+      },
+      {
+        "name": "motor_c",
+        "id": "dev_C",
+        "type": "Device:motor"
+      },
+      {
+        "name": "robot",
+        "id": "dev_robot",
+        "type": "Device:drive"
+      },
+      {
+        "name": "sonar",
+        "id": "dev_sonar",
+        "type": "Device:ultrasonic"
       }
     ]
   }
